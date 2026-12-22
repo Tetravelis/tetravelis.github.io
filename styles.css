@@ -24,10 +24,12 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   min-height: 100vh;
+  overflow-x: clip;
   background: radial-gradient(circle at 18% 0%, rgba(34, 167, 240, 0.12), transparent 42%),
               radial-gradient(circle at 86% 10%, rgba(45, 212, 191, 0.08), transparent 36%),
               var(--bg);
@@ -513,15 +515,39 @@ footer {
 }
 
 @media (max-width: 720px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+  .nav {
+    height: auto;
+    padding: 12px 0;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+  .nav-links {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 13px;
+  }
   .grid-2 {
     grid-template-columns: 1fr;
   }
-  .nav-links {
-    gap: 14px;
-    font-size: 13px;
-  }
   .hero {
     padding: 46px 0 28px;
+  }
+  .status-page {
+    padding: 28px 0 48px;
+  }
+  .status-banner {
+    padding: 18px 18px;
+  }
+  .status-banner-title {
+    font-size: 18px;
+  }
+  .status-meta {
+    width: 100%;
+    justify-content: space-between;
   }
   .status-bars {
     gap: 2px;
