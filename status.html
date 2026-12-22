@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Service Status | Tetravelis</title>
+  <meta name="description" content="Live operational status, latency, and uptime history for Tetravelis Discord bots." />
+  <link rel="icon" type="image/png" href="assets/Tetravelis.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <img src="assets/Tetravelis.png" alt="Tetravelis logo" />
+        <span>Tetravelis</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="status.html" class="active">Status</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/Tetravelis">GitHub</a>
+        <a href="https://discord.gg/U7dYrdTNHj">Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap status-page">
+    <div id="overall-banner" class="status-banner">
+      <div class="status-banner-title">
+        <span id="overall-dot" class="status-dot"></span>
+        <span id="overall-text">Checking live service status...</span>
+      </div>
+      <div class="status-meta">
+        <span id="updated-at">Loading feed...</span>
+        <button id="refresh-btn" class="btn" type="button" style="height:34px;padding:0 14px;font-size:13px;">Refresh</button>
+      </div>
+    </div>
+
+    <div id="stale-warning" class="status-stale" style="display:none;"></div>
+
+    <section style="padding-top:8px;">
+      <h2>Services</h2>
+      <p class="section-sub">Automated heartbeats are collected directly from each running bot every 30 seconds and published to this public feed. No private user or server data is included.</p>
+      <div id="services-grid" class="grid-2">
+        <div class="empty-state">Loading services...</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Active incidents</h2>
+      <div id="active-incidents" class="incident-list">
+        <div class="empty-state">Checking active incidents...</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Recent resolved incidents</h2>
+      <div id="recent-incidents" class="incident-list">
+        <div class="empty-state">No recent incidents recorded.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>Tetravelis &middot; <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a></span>
+      <div class="foot-links">
+        <a href="status.html">Status</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="https://discord.gg/U7dYrdTNHj">Discord Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const RAW_URL = "https://raw.githubusercontent.com/Tetravelis/tetravelis.github.io/status-data/status.json";
+    const API_URL = "https://api.github.com/repos/Tetravelis/tetravelis.github.io/contents/status.json?ref=status-data";
+    const ICONS = {
+      monitor: "assets/Monitor.png",
+      partners: "assets/Partners.png",
+      economy: "assets/Economy.png",
+      events: "assets/Events.png"
+    };
+    const STATUS_LABELS = {
+      operational: "Operational",
+      degraded: "Degraded",
+      outage: "Outage"
+    };
+    const OVERALL_LABELS = {
+      operational: "All systems operational",
+      degraded: "Partial service degradation",
+      outage: "Major service outage"
+    };
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function relativeTime(iso) {
+      if (!iso) return "unknown";
+      const diffSec = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 1000));
+      if (diffSec < 60) return diffSec + "s ago";
+      const min = Math.round(diffSec / 60);
+      if (min < 60) return min + "m ago";
+      const hrs = Math.round(min / 60);
+      if (hrs < 48) return hrs + "h ago";
+      return Math.round(hrs / 24) + "d ago";
+    }
+
+    function renderBars(bars) {
+      const target = 30;
+      const list = Array.isArray(bars) ? bars.slice(-target) : [];
+      const pad = Math.max(0, target - list.length);
+      let html = "";
+      for (let i = 0; i < pad; i++) {
+        html += '<span class="status-bar" title="No data yet"></span>';
+      }
+      for (const b of list) {
+        const st = STATUS_LABELS[b.status] ? b.status : "";
+        const dt = b.ts ? new Date(b.ts * 1000).toLocaleString() : "";
+        html += '<span class="status-bar ' + st + '" title="' + escapeHtml((STATUS_LABELS[st] || "Unknown") + (dt ? " · " + dt : "")) + '"></span>';
+      }
+      return html;
+    }
+
+    function renderIncidents(el, items, emptyText) {
+      if (!Array.isArray(items) || items.length === 0) {
+        el.innerHTML = '<div class="empty-state">' + escapeHtml(emptyText) + '</div>';
+        return;
+      }
+      el.innerHTML = items.map(function (inc) {
+        const pillClass = inc.status === "resolved" ? "operational" : (inc.severity === "CRITICAL" ? "outage" : "degraded");
+        const pillText = inc.status === "resolved" ? "Resolved" : (inc.status === "investigating" ? "Investigating" : "Identified");
+        const serviceName = inc.service ? (inc.service.charAt(0).toUpperCase() + inc.service.slice(1)) : "Infrastructure";
+        const timePart = inc.resolved_at
+          ? "Resolved " + relativeTime(inc.resolved_at)
+          : "Started " + relativeTime(inc.started_at);
+        return (
+          '<div class="incident-item">' +
+            '<div class="incident-item-main">' +
+              '<h3>' + escapeHtml(inc.code) + ' &middot; ' + escapeHtml(inc.title) + '</h3>' +
+              '<p>' + escapeHtml(serviceName) + ' &middot; ' + escapeHtml(timePart) + '</p>' +
+            '</div>' +
+            '<span class="status-pill ' + pillClass + '">' + escapeHtml(pillText) + '</span>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function renderStatus(data) {
+      const overall = OVERALL_LABELS[data.overall] ? data.overall : "degraded";
+      const banner = document.getElementById("overall-banner");
+      banner.className = "status-banner " + overall;
+      document.getElementById("overall-dot").className = "status-dot " + overall;
+      document.getElementById("overall-text").textContent = OVERALL_LABELS[overall];
+      document.getElementById("updated-at").textContent = "Updated " + relativeTime(data.generated_at);
+
+      const ageMin = data.generated_at ? (Date.now() - Date.parse(data.generated_at)) / 60000 : 999;
+      const staleEl = document.getElementById("stale-warning");
+      if (ageMin > 12) {
+        staleEl.style.display = "block";
+        staleEl.textContent = "Status feed has not updated for " + Math.round(ageMin) + " minutes. Monitoring data may be delayed.";
+      } else {
+        staleEl.style.display = "none";
+      }
+
+      const grid = document.getElementById("services-grid");
+      grid.innerHTML = (data.services || []).map(function (svc) {
+        const st = STATUS_LABELS[svc.status] ? svc.status : "degraded";
+        const icon = ICONS[svc.id] || "assets/Tetravelis.png";
+        const latency = typeof svc.latency_ms === "number" ? svc.latency_ms + " ms" : "n/a";
+        const uptime = typeof svc.uptime_pct === "number" ? svc.uptime_pct.toFixed(2) + "%" : "n/a";
+        return (
+          '<div class="card ' + escapeHtml(svc.id) + '">' +
+            '<div class="card-head">' +
+              '<img src="' + icon + '" alt="' + escapeHtml(svc.name) + ' icon" />' +
+              '<h3>' + escapeHtml(svc.name) + '</h3>' +
+              '<span class="status-pill ' + st + '">' + escapeHtml(STATUS_LABELS[st]) + '</span>' +
+            '</div>' +
+            '<p>' + escapeHtml(svc.description) + '</p>' +
+            '<div class="status-bars">' + renderBars(svc.bars) + '</div>' +
+            '<div class="status-metrics">' +
+              '<span>Uptime (7d): <strong>' + escapeHtml(uptime) + '</strong></span>' +
+              '<span>Gateway: <strong>' + escapeHtml(latency) + '</strong></span>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      renderIncidents(
+        document.getElementById("active-incidents"),
+        data.active_incidents,
+        "No active incidents. All monitored services are healthy."
+      );
+      renderIncidents(
+        document.getElementById("recent-incidents"),
+        data.recent_incidents,
+        "No recent critical incidents in the recorded window."
+      );
+    }
+
+    async function fetchJson(url, headers) {
+      const resp = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), {
+        cache: "no-store",
+        headers: headers || {}
+      });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      return await resp.json();
+    }
+
+    async function loadStatus() {
+      const btn = document.getElementById("refresh-btn");
+      btn.disabled = true;
+      btn.textContent = "Loading...";
+      try {
+        let best = null;
+        const results = await Promise.allSettled([
+          fetchJson(RAW_URL),
+          fetchJson(API_URL, { Accept: "application/vnd.github.raw+json" })
+        ]);
+        for (const r of results) {
+          if (r.status === "fulfilled" && r.value && r.value.services) {
+            if (!best || Date.parse(r.value.generated_at || 0) > Date.parse(best.generated_at || 0)) {
+              best = r.value;
+            }
+          }
+        }
+        if (!best) throw new Error("Status feed unavailable");
+        renderStatus(best);
+      } catch (err) {
+        document.getElementById("overall-banner").className = "status-banner degraded";
+        document.getElementById("overall-dot").className = "status-dot degraded";
+        document.getElementById("overall-text").textContent = "Unable to load live status feed";
+        document.getElementById("updated-at").textContent = "Retrying shortly";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Refresh";
+      }
+    }
+
+    document.getElementById("refresh-btn").addEventListener("click", loadStatus);
+    loadStatus();
+    setInterval(loadStatus, 60000);
+  </script>
+</body>
+</html>
