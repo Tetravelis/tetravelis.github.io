@@ -27,7 +27,7 @@
 
   <main class="wrap doc">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 21, 2026</p>
+    <p class="updated">Last updated: December 22, 2026</p>
 
     <p>This policy explains what data Tetravelis collects, why we store it, and how you can have it removed. It applies to the four Tetravelis Discord bots (<strong>Monitor</strong>, <strong>Partners</strong>, <strong>Economy</strong>, and <strong>Events</strong>), this website, and our desktop tool <strong>shotpot</strong>.</p>
 
@@ -47,13 +47,21 @@
     <h2>3. This website</h2>
     <p>This static website is hosted on GitHub Pages. It does not set tracking cookies, run analytics scripts, or collect personal forms. GitHub may process standard web server access logs under its own privacy statement.</p>
 
-    <h2>4. Data retention and removal</h2>
-    <p>Bot data is kept only while a server uses the bot or as needed to maintain leaderboards, audit logs, and partnership history. You can request removal of your user data or your server's data at any time by:</p>
+    <h2>4. Data retention, export, and removal</h2>
+    <p>Bot data is kept only while needed to provide enabled server features, maintain leaderboards, and operate security and audit controls:</p>
     <ul>
-      <li>Emailing <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a> with your Discord user ID or server ID; or</li>
-      <li>Opening a post in the support forum at <a href="https://discord.gg/U7dYrdTNHj">discord.gg/U7dYrdTNHj</a>.</li>
+      <li><strong>Active feature data:</strong> balances, profiles, inventory, XP/levels, preferences, event entries, and partner stats remain stored until you delete them or the server requests removal.</li>
+      <li><strong>Operational audit logs:</strong> execution audit records are retained up to 90 days (read-only/internal records up to 14 days).</li>
+      <li><strong>Resolved technical incidents:</strong> error diagnostics (with secrets automatically scrubbed) are retained up to 60 days after resolution.</li>
+      <li><strong>Compliance receipts:</strong> when you run a data export or erasure, we store only a one-way SHA-256 hash of the ID, the action type, row counts, and a timestamp to verify request fulfillment without keeping your plaintext ID.</li>
     </ul>
-    <p>We aim to process valid deletion requests within 14 days.</p>
+    <p>You can access or remove your data directly at any time:</p>
+    <ul>
+      <li><strong>Self-service export in Discord:</strong> run <code>/privacy export</code> in Monitor to receive a private JSON file containing your stored records across all four bots (rate-limited to once every 10 minutes).</li>
+      <li><strong>Self-service deletion in Discord:</strong> run <code>/privacy delete</code> in Monitor and confirm the action. Personal profile, balance, inventory, progress, preference, and activity records are permanently deleted. Shared integrity records (moderation cases, transaction ledgers, bug/suggestion entries, and technical audit/incident rows) have your <code>user_id</code> and display name anonymized (replaced with <code>[deleted]</code>, <code>0</code>, or <code>NULL</code>) so server history and ledgers remain consistent.</li>
+      <li><strong>Server data or manual requests:</strong> server owners or users may email <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a> with their Discord user ID or server ID, or open a post at <a href="https://discord.gg/U7dYrdTNHj">discord.gg/U7dYrdTNHj</a>. We aim to process manual deletion requests within 14 days.</li>
+    </ul>
+    <p>Backups containing previously stored snapshots automatically rotate out under our backup schedule. Once a deletion is completed, your removed identifiers are not restored into active databases.</p>
 
     <h2>5. Age requirement</h2>
     <p>Our Discord bots and community spaces are intended for users who meet Discord's minimum age requirement (at least 13 years old, or higher where required by local law). We do not knowingly collect data from children under 13.</p>
