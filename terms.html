@@ -5,175 +5,315 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Terms of Service | Tetravelis</title>
   <meta name="description" content="Terms of Service for Tetravelis Discord bots (Sivrek, Avruni, Iskivu, Lynvok), website, and open-source tools." />
-  <meta name="theme-color" content="#050b12" />
-  <link rel="icon" type="image/png" href="assets/Tetravelis.png" />
+  <meta name="theme-color" content="#071824" />
+  <link rel="icon" type="image/svg+xml" href="assets/symbol.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand" href="index.html">
-        <img src="assets/Tetravelis.png" alt="Tetravelis logo" />
-        <span>Tetravelis</span>
+  <header class="coast-head">
+    <div class="wrap coast-bar">
+      <a class="coast-brand-link" href="index.html" aria-label="Tetravelis home">
+        <img src="assets/brand.svg" alt="Tetravelis" class="coast-brand" />
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="status.html">Status</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html" class="active">Terms</a>
-        <a href="https://github.com/Tetravelis">GitHub</a>
-        <a href="https://discord.gg/U7dYrdTNHj">Discord</a>
+      <span class="coast-wake" aria-hidden="true">
+        <svg class="wave" viewBox="0 0 430 24" preserveAspectRatio="none" fill="none">
+          <defs>
+            <linearGradient id="wake-current">
+              <stop stop-color="#38e3d0" stop-opacity="0" />
+              <stop offset=".42" stop-color="#78f6e7" />
+              <stop offset=".65" stop-color="#56c7da" />
+              <stop offset="1" stop-color="#338ebc" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M0 11Q24 20 47 11T94 11T141 11T188 11T235 11T282 11T329 11T376 11T423 11" stroke="url(#wake-current)" stroke-width="2" />
+          <path d="M0 16Q22 24 47 16T94 16T141 16T188 16T235 16T282 16T329 16T376 16T423 16" stroke="url(#wake-current)" stroke-width="1.5" opacity=".35" />
+        </svg>
+        <svg class="cutter" viewBox="0 0 48 44">
+          <path d="M21 34V3" stroke="#f3ebc4" stroke-width="1.6" />
+          <path d="M21 2L32 4L21 7Z" fill="#ff895b" />
+          <path d="M19 8L5 30L19 28Z" fill="#fffae3" />
+          <path d="M24 9Q37 17 41 30L24 27Z" fill="#29dac8" />
+          <path d="M2 32H46L37 39H10Z" fill="#f7bd59" />
+          <path d="M8 36H41L35 40H12Z" fill="#0886b1" />
+        </svg>
+      </span>
+      <nav class="coast-nav" aria-label="Primary navigation">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="status.html" data-i18n="nav.status">Status</a>
+        <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+        <a href="terms.html" class="active" data-i18n="nav.terms">Terms</a>
+        <a href="https://github.com/Tetravelis" target="_blank" rel="noopener" data-i18n="nav.github">GitHub</a>
+        <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener" data-i18n="nav.discord">Discord</a>
       </nav>
-    </div>
-  </header>
-
-  <div class="wrap legal-shell">
-    <div class="doc-hero">
-      <div class="doc-hero-main">
-        <div class="doc-identity">
-          <span class="doc-badge-icon" aria-hidden="true">
-            <img src="assets/Tetravelis.png" alt="" />
-          </span>
-          <span id="doc-identity-label">Tetravelis Documentation</span>
-        </div>
-        <h1 id="doc-title">Terms of Service</h1>
-        <div class="doc-meta">
-          <span id="doc-updated">Effective from December 23, 2026</span>
-          <a id="doc-related-link" href="privacy.html">Privacy Policy</a>
-        </div>
-      </div>
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="ru" aria-pressed="false">RU</button>
       </div>
     </div>
+  </header>
 
-    <nav class="toc" aria-label="Contents">
-      <div class="toc-heading" id="toc-heading">Contents</div>
-      <ol id="toc">
-        <li><a href="#scope">Scope and covered services</a></li>
-        <li><a href="#eligibility">Eligibility and Discord rules</a></li>
-        <li><a href="#acceptable-use">Acceptable use</a></li>
-        <li><a href="#admin-responsibility">Server administration and permissions</a></li>
-        <li><a href="#virtual-items">Virtual items and metrics</a></li>
-        <li><a href="#availability">Availability and updates</a></li>
-        <li><a href="#licenses">Open-source licenses and brand assets</a></li>
-        <li><a href="#liability">Suspension, termination, and liability</a></li>
-        <li><a href="#contact">Changes and contact</a></li>
-      </ol>
-    </nav>
+  <main id="top">
+    <section class="at-ocean doc-mast">
+      <div class="wrap doc-mast-inner">
+        <div class="doc-mast-head">
+          <div>
+            <div class="doc-identity">
+              <img src="assets/symbol.svg" alt="" />
+              <span id="doc-identity-label">Tetravelis Harbor Charter</span>
+            </div>
+            <h1 id="doc-title">Terms of Service</h1>
+          </div>
+          <div class="doc-meta" id="doc-updated">Effective from December 23, 2026</div>
+        </div>
 
-    <main class="doc-body" id="doc-content">
-      <p class="doc-lead">By inviting a Tetravelis Discord bot to your server, accessing our website or upcoming web dashboard, joining our community spaces, or using our open-source tools, you agree to these terms.</p>
-
-      <section class="doc-section" id="scope">
-        <h2>Scope and covered services</h2>
-        <p>These terms govern all official services published under <strong>Tetravelis</strong>, including this website, our upcoming web dashboard, the offline Windows utility <code>shotpot</code>, and our four Discord applications:</p>
-        <div class="bot-roster">
-          <div class="bot-mini monitor">
-            <span class="bot-avatar"><img src="assets/Monitor.png" alt="Sivrek icon" /><span class="role-dot" aria-hidden="true"></span></span>
-            <div class="bot-mini-copy">
-              <div class="bot-mini-name">Sivrek <span class="bot-mini-role">Monitor</span></div>
-              <div class="bot-mini-desc">Analytics, moderation workflows, role hygiene, audit logs, and privacy controls.</div>
-            </div>
+        <div class="glance-grid" id="glance-grid">
+          <div class="glance-tile">
+            <div class="glance-label">4 SAIL bots + shotpot</div>
+            <div class="glance-val">Covers bots, website, dashboard, and desktop tool.</div>
           </div>
-          <div class="bot-mini economy">
-            <span class="bot-avatar"><img src="assets/Economy.png" alt="Avruni icon" /><span class="role-dot" aria-hidden="true"></span></span>
-            <div class="bot-mini-copy">
-              <div class="bot-mini-name">Avruni <span class="bot-mini-role">Economy</span></div>
-              <div class="bot-mini-desc">Virtual currency, progression, shop roles, inventories, and member profile cards.</div>
-            </div>
+          <div class="glance-tile">
+            <div class="glance-label">13+ Discord age</div>
+            <div class="glance-val">Follows Discord Terms and Community Guidelines.</div>
           </div>
-          <div class="bot-mini events">
-            <span class="bot-avatar"><img src="assets/Events.png" alt="Iskivu icon" /><span class="role-dot" aria-hidden="true"></span></span>
-            <div class="bot-mini-copy">
-              <div class="bot-mini-name">Iskivu <span class="bot-mini-role">Events</span></div>
-              <div class="bot-mini-desc">Event scheduling, timezone conversion, RSVP tracking, teams, and tournaments.</div>
-            </div>
+          <div class="glance-tile">
+            <div class="glance-label">No cash value</div>
+            <div class="glance-val">Virtual currency, items, and ranks stay in-game.</div>
           </div>
-          <div class="bot-mini partners">
-            <span class="bot-avatar"><img src="assets/Partners.png" alt="Lynvok icon" /><span class="role-dot" aria-hidden="true"></span></span>
-            <div class="bot-mini-copy">
-              <div class="bot-mini-name">Lynvok <span class="bot-mini-role">Partners</span></div>
-              <div class="bot-mini-desc">Partnership tracking, activity scoring, reputation decay, and tier progression.</div>
-            </div>
+          <div class="glance-tile">
+            <div class="glance-label">MIT open-source</div>
+            <div class="glance-val">Repos use their license; SAIL branding stays protected.</div>
           </div>
         </div>
-        <p>Data handling practices are detailed separately in our <a href="privacy.html">Privacy Policy</a>.</p>
-      </section>
 
-      <section class="doc-section" id="eligibility">
-        <h2>Eligibility and Discord rules</h2>
-        <p>You must meet Discord's minimum age requirement in your country (at least 13 years old, or higher where required by local law) to use our Discord applications or join our support server.</p>
-        <p>When interacting with any Tetravelis bot, you must comply with the <a href="https://discord.com/terms" target="_blank" rel="noopener">Discord Terms of Service</a> and <a href="https://discord.com/guidelines" target="_blank" rel="noopener">Discord Community Guidelines</a>.</p>
-      </section>
-
-      <section class="doc-section" id="acceptable-use">
-        <h2>Acceptable use</h2>
-        <p>You agree to use our bots and services responsibly. You may not:</p>
-        <ul>
-          <li>Exploit bugs, bypass rate limits, or use automated scripts to farm currency, spam commands, or disrupt service stability.</li>
-          <li>Use our bots to raid servers, harass users, distribute malware, run phishing campaigns, or promote scams.</li>
-          <li>Attempt to gain unauthorized access to private databases, tokens, infrastructure, or another server's data.</li>
-          <li>Reverse-engineer private backend APIs or impersonate official Tetravelis staff or bots.</li>
-          <li>Submit unlawful, infringing, or abusive content into partnership listings, event cards, or support requests.</li>
-        </ul>
-      </section>
-
-      <section class="doc-section" id="admin-responsibility">
-        <h2>Server administration and permissions</h2>
-        <p>Server owners and administrators remain responsible for how they configure Tetravelis bots inside their own communities, including assigned permissions, automated moderation rules, role shop rewards, log channels, and published partner descriptions.</p>
-        <p>We aim to request only the permissions required for each bot's features. Administrators should review granted permissions and channel overrides periodically to match their server's security needs.</p>
-      </section>
-
-      <section class="doc-section" id="virtual-items">
-        <h2>Virtual items and metrics</h2>
-        <p>Virtual currency balances, items, badges, roles, XP, levels, reputation scores, and tournament standings inside Avruni, Lynvok, or Iskivu have <strong>no real-world monetary value</strong> and cannot be sold, redeemed, or exchanged for cash.</p>
-        <p>We may rebalance values, fix exploits, roll back corrupted transactions, or reset seasonal metrics when necessary to keep servers fair and functional.</p>
-      </section>
-
-      <section class="doc-section" id="availability">
-        <h2>Availability and updates</h2>
-        <p>Tetravelis bots, web surfaces, and desktop tools are provided "as is" and "as available" without guarantees of uninterrupted uptime or fitness for a particular purpose. Features may be added, modified, paused, or removed during updates, maintenance, or our transition to public multi-server releases.</p>
-        <p>Live operational telemetry and recent incidents are published on our <a href="status.html">Service Status</a> page.</p>
-      </section>
-
-      <section class="doc-section" id="licenses">
-        <h2>Open-source licenses and brand assets</h2>
-        <p>Public open-source repositories maintained under Tetravelis (including <code>shotpot</code>) are governed by the license file included in each repository (such as the MIT License).</p>
-        <p>The Tetravelis name, the four SAIL bot identities (Sivrek, Avruni, Iskivu, Lynvok), custom logos, banners, website copy, and custom emoji packs remain the property of Tetravelis unless explicitly licensed otherwise.</p>
-      </section>
-
-      <section class="doc-section" id="liability">
-        <h2>Suspension, termination, and liability</h2>
-        <p>We reserve the right to restrict, suspend, or block access for any user or server that violates these terms, harms service stability, or breaks applicable law. You may stop using any bot at any time by removing it from your Discord server. For deletion of stored personal records, see our <a href="privacy.html#rights">Privacy Policy</a>.</p>
-        <p>To the maximum extent permitted by law, Tetravelis and its maintainers are not liable for indirect, incidental, special, or consequential losses resulting from downtime, third-party outages, administrator misconfiguration, or data loss arising from use of our software or bots.</p>
-      </section>
-
-      <section class="doc-section" id="contact">
-        <h2>Changes and contact</h2>
-        <p>We may revise these terms as our products evolve. Updates take effect when published on this page with the revised date at the top; major changes will also be announced in the <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">Tetravelis Support Server</a>. Continued use after an update indicates acceptance of the revised terms.</p>
-        <p>Questions about these terms: <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a> or the <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">Tetravelis Support Server</a>. Related document: <a href="privacy.html">Privacy Policy</a>.</p>
-      </section>
-    </main>
-  </div>
-
-  <footer>
-    <div class="wrap foot-inner">
-      <div class="foot-meta">
-        <span>&copy; 2026 Tetravelis &middot; <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a></span>
-        <span class="foot-disclaimer" id="footer-disclaimer">Not affiliated with or endorsed by Discord Inc.</span>
+        <nav class="charter-tabs" aria-label="Legal documents">
+          <a href="privacy.html" class="charter-tab" data-i18n="doc.tabPrivacy">Privacy Policy</a>
+          <a href="terms.html" class="charter-tab active" data-i18n="doc.tabTerms">Terms of Service</a>
+        </nav>
       </div>
-      <div class="foot-links">
-        <a href="index.html">Home</a>
-        <a href="status.html">Status</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="https://github.com/Tetravelis">GitHub</a>
-        <a href="https://discord.gg/U7dYrdTNHj">Discord</a>
+    </section>
+
+    <div class="wrap charter-layout">
+      <div>
+        <details class="toc-drawer">
+          <summary>
+            <span data-i18n="doc.tocLabel">Course</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <ol class="compass-list">
+            <li><a href="#scope">Scope and covered services</a></li>
+            <li><a href="#eligibility">Eligibility and Discord rules</a></li>
+            <li><a href="#acceptable-use">Acceptable use</a></li>
+            <li><a href="#admin-responsibility">Server administration and permissions</a></li>
+            <li><a href="#virtual-items">Virtual items and metrics</a></li>
+            <li><a href="#availability">Availability and updates</a></li>
+            <li><a href="#licenses">Open-source licenses and brand assets</a></li>
+            <li><a href="#liability">Suspension, termination, and liability</a></li>
+            <li><a href="#contact">Changes and contact</a></li>
+          </ol>
+        </details>
+
+        <article class="doc-body" id="doc-content">
+          <p class="doc-lead">By inviting a Tetravelis Discord bot to your server, accessing our website or upcoming web dashboard, joining our community spaces, or using our open-source tools, you agree to these terms.</p>
+
+          <section class="doc-section" id="scope">
+            <h2>Scope and covered services</h2>
+            <p>These terms govern all official services published under <strong>Tetravelis</strong>, including this website, our upcoming web dashboard, the offline Windows utility <code>shotpot</code>, and our four Discord applications:</p>
+            <div class="bot-roster">
+              <div class="bot-mini monitor">
+                <img src="assets/Monitor-Glyph.svg" alt="Sivrek glyph" />
+                <div>
+                  <div class="bot-mini-name">Sivrek<span class="bot-mini-role">Monitor</span></div>
+                  <div class="bot-mini-desc">Analytics, moderation workflows, role hygiene, audit logs, and privacy controls.</div>
+                </div>
+              </div>
+              <div class="bot-mini economy">
+                <img src="assets/Economy-Glyph.svg" alt="Avruni glyph" />
+                <div>
+                  <div class="bot-mini-name">Avruni<span class="bot-mini-role">Economy</span></div>
+                  <div class="bot-mini-desc">Virtual currency, progression, shop roles, inventories, and member profile cards.</div>
+                </div>
+              </div>
+              <div class="bot-mini events">
+                <img src="assets/Events-Glyph.svg" alt="Iskivu glyph" />
+                <div>
+                  <div class="bot-mini-name">Iskivu<span class="bot-mini-role">Events</span></div>
+                  <div class="bot-mini-desc">Event scheduling, timezone conversion, RSVP tracking, teams, and tournaments.</div>
+                </div>
+              </div>
+              <div class="bot-mini partners">
+                <img src="assets/Partners-Glyph.svg" alt="Lynvok glyph" />
+                <div>
+                  <div class="bot-mini-name">Lynvok<span class="bot-mini-role">Partners</span></div>
+                  <div class="bot-mini-desc">Partnership tracking, activity scoring, reputation decay, and tier progression.</div>
+                </div>
+              </div>
+            </div>
+            <p>Data handling practices are detailed separately in our <a href="privacy.html">Privacy Policy</a>.</p>
+          </section>
+
+          <section class="doc-section" id="eligibility">
+            <h2>Eligibility and Discord rules</h2>
+            <p>You must meet Discord's minimum age requirement in your country (at least 13 years old, or higher where required by local law) to use our Discord applications or join our support server.</p>
+            <p>When interacting with any Tetravelis bot, you must comply with the <a href="https://discord.com/terms" target="_blank" rel="noopener">Discord Terms of Service</a> and <a href="https://discord.com/guidelines" target="_blank" rel="noopener">Discord Community Guidelines</a>.</p>
+          </section>
+
+          <section class="doc-section" id="acceptable-use">
+            <h2>Acceptable use</h2>
+            <p>You agree to use our bots and services responsibly. You may not:</p>
+            <ul>
+              <li>Exploit bugs, bypass rate limits, or use automated scripts to farm currency, spam commands, or disrupt service stability.</li>
+              <li>Use our bots to raid servers, harass users, distribute malware, run phishing campaigns, or promote scams.</li>
+              <li>Attempt to gain unauthorized access to private databases, tokens, infrastructure, or another server's data.</li>
+              <li>Reverse-engineer private backend APIs or impersonate official Tetravelis staff or bots.</li>
+              <li>Submit unlawful, infringing, or abusive content into partnership listings, event cards, or support requests.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section" id="admin-responsibility">
+            <h2>Server administration and permissions</h2>
+            <p>Server owners and administrators remain responsible for how they configure Tetravelis bots inside their own communities, including assigned permissions, automated moderation rules, role shop rewards, log channels, and published partner descriptions.</p>
+            <p>We aim to request only the permissions required for each bot's features. Administrators should review granted permissions and channel overrides periodically to match their server's security needs.</p>
+          </section>
+
+          <section class="doc-section" id="virtual-items">
+            <h2>Virtual items and metrics</h2>
+            <p>Virtual currency balances, items, badges, roles, XP, levels, reputation scores, and tournament standings inside Avruni, Lynvok, or Iskivu have <strong>no real-world monetary value</strong> and cannot be sold, redeemed, or exchanged for cash.</p>
+            <p>We may rebalance values, fix exploits, roll back corrupted transactions, or reset seasonal metrics when necessary to keep servers fair and functional.</p>
+          </section>
+
+          <section class="doc-section" id="availability">
+            <h2>Availability and updates</h2>
+            <p>Tetravelis bots, web surfaces, and desktop tools are provided "as is" and "as available" without guarantees of uninterrupted uptime or fitness for a particular purpose. Features may be added, modified, paused, or removed during updates, maintenance, or our transition to public multi-server releases.</p>
+            <p>Live operational telemetry and recent incidents are published on our <a href="status.html">Service Status</a> page.</p>
+          </section>
+
+          <section class="doc-section" id="licenses">
+            <h2>Open-source licenses and brand assets</h2>
+            <p>Public open-source repositories maintained under Tetravelis (including <code>shotpot</code>) are governed by the license file included in each repository (such as the MIT License).</p>
+            <p>The Tetravelis name, the four SAIL bot identities (Sivrek, Avruni, Iskivu, Lynvok), custom logos, banners, website copy, and custom emoji packs remain the property of Tetravelis unless explicitly licensed otherwise.</p>
+          </section>
+
+          <section class="doc-section" id="liability">
+            <h2>Suspension, termination, and liability</h2>
+            <p>We reserve the right to restrict, suspend, or block access for any user or server that violates these terms, harms service stability, or breaks applicable law. You may stop using any bot at any time by removing it from your Discord server. For deletion of stored personal records, see our <a href="privacy.html#rights">Privacy Policy</a>.</p>
+            <p>To the maximum extent permitted by law, Tetravelis and its maintainers are not liable for indirect, incidental, special, or consequential losses resulting from downtime, third-party outages, administrator misconfiguration, or data loss arising from use of our software or bots.</p>
+          </section>
+
+          <section class="doc-section" id="contact">
+            <h2>Changes and contact</h2>
+            <p>We may revise these terms as our products evolve. Updates take effect when published on this page with the revised date at the top; major changes will also be announced in the <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">Tetravelis Support Server</a>. Continued use after an update indicates acceptance of the revised terms.</p>
+            <p>Questions about these terms: <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a> or the <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">Tetravelis Support Server</a>. Related document: <a href="privacy.html">Privacy Policy</a>.</p>
+          </section>
+        </article>
+      </div>
+
+      <aside class="compass-rail" aria-label="Section navigation">
+        <div class="compass-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span data-i18n="doc.tocLabel">Course</span>
+        </div>
+        <ol class="compass-list">
+          <li><a href="#scope">Scope and covered services</a></li>
+          <li><a href="#eligibility">Eligibility and Discord rules</a></li>
+          <li><a href="#acceptable-use">Acceptable use</a></li>
+          <li><a href="#admin-responsibility">Server administration and permissions</a></li>
+          <li><a href="#virtual-items">Virtual items and metrics</a></li>
+          <li><a href="#availability">Availability and updates</a></li>
+          <li><a href="#licenses">Open-source licenses and brand assets</a></li>
+          <li><a href="#liability">Suspension, termination, and liability</a></li>
+          <li><a href="#contact">Changes and contact</a></li>
+        </ol>
+        <div class="compass-actions">
+          <a href="#top">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+            <span data-i18n="doc.backToTop">Back to top</span>
+          </a>
+          <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span data-i18n="doc.supportLink">Support Server</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="coast-end">
+    <svg class="shore-art" viewBox="0 0 1440 252" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <clipPath id="lit-sky">
+          <path d="M719 11L1205 56L719 154Z" />
+        </clipPath>
+        <linearGradient id="light-fan">
+          <stop stop-color="#ffdea0" stop-opacity="0" />
+          <stop offset="1" stop-color="#ffebac" stop-opacity=".62" />
+        </linearGradient>
+        <radialGradient id="lamp-glow">
+          <stop stop-color="#fff9c6" />
+          <stop offset=".25" stop-color="#ffd77d" stop-opacity=".55" />
+          <stop offset="1" stop-color="#f7d66c" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <path fill="#104055" d="M0 145L70 144L163 172L304 178L356 189L580 203L746 181L877 177L967 142L1076 150L1131 117L1264 125L1364 63L1440 84V252H0Z" />
+      <path fill="#0c3044" d="M0 171L206 190L430 212L699 209L826 185L975 171L1042 163L1101 118L1177 159L1338 118L1440 109V252H0Z" />
+      <path fill="#146076" d="M0 201H1440V252H0Z" />
+      <g fill="none" stroke-linecap="round">
+        <path stroke="#78e5d4" stroke-opacity=".52" d="M377 206h19M631 223h45M885 240h18M504 214h32M758 231h55M631 211h24M885 228h41M440 245h30M580 236h22M710 216h38" />
+        <path stroke="#78e5d4" stroke-opacity=".24" d="M310 220h42M465 230h16M550 242h51M690 240h28M810 219h33M920 212h44M340 237h26M770 247h36" />
+      </g>
+      <path fill="#092231" d="M0 236L176 206L316 204L445 217L421 225L214 252H0ZM939 222L1015 214L1100 182L1130 158L1178 157L1295 127L1440 147V252H1076Z" />
+      <path fill="#061926" d="M0 217L174 210L241 220L156 227L112 252H0ZM1043 235L1124 214L1160 171L1222 153L1350 159L1440 101V252H1112Z" />
+      <path transform="translate(1027 190) scale(0.5)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path transform="translate(1063 185) scale(0.8)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path transform="translate(1092 180) scale(0.66)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path transform="translate(1295 157) scale(1)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path transform="translate(1320 153) scale(0.6)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path transform="translate(1362 149) scale(1.3)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path transform="translate(1396 145) scale(0.83)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path transform="translate(1420 119) scale(1.45)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path d="M719 11L1205 56L719 154Z" fill="url(#light-fan)" opacity=".7" />
+      <g transform="translate(1205 56)">
+        <path fill="#ede8ce" d="M-12 10H12L24 103L-22 107Z" />
+        <path fill="#d15f48" d="M-14 29H14L17 51H-16ZM-10-12L0-25L16-10H-16Z" />
+        <path fill="#08283c" d="M-16 9H16V17H-16ZM-11-10H11V9H-11ZM-6 104V88Q0 78 6 88V104Z" />
+        <path fill="#ffecad" d="M-8-7H8V7H-8Z" />
+        <circle r="38" fill="url(#lamp-glow)" />
+        <circle r="5" fill="#fffada" />
+        <path fill="#08283c" opacity=".32" d="M5 12H12L24 103H12Z" />
+      </g>
+      <g fill="none" stroke-linecap="round" stroke-width="2">
+        <g stroke="#48788a">
+          <path transform="translate(913 105)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+          <path transform="translate(947 98)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+          <path transform="translate(970 122)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+          <path transform="translate(1100 54)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+        </g>
+        <g clip-path="url(#lit-sky)" stroke="#fff3ce">
+          <path transform="translate(913 105)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+          <path transform="translate(947 98)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+          <path transform="translate(970 122)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+          <path transform="translate(1100 54)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+        </g>
+      </g>
+    </svg>
+    <div class="wrap shore-inner">
+      <nav class="shore-links" aria-label="Footer links">
+        <a href="status.html" data-i18n="footer.status">Status</a>
+        <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+        <a href="terms.html" data-i18n="footer.terms">Terms of Service</a>
+        <a href="https://github.com/Tetravelis" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener" data-i18n="footer.support">Discord Support</a>
+      </nav>
+      <div class="shore-bottom">
+        <div class="shore-brand">
+          <img src="assets/brand.svg" alt="Tetravelis" />
+        </div>
+        <div class="shore-meta">
+          <span>&copy; 2026 Tetravelis &middot; <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a></span>
+          <span class="shore-disclaimer" data-i18n="footer.disclaimer">Not affiliated with or endorsed by Discord Inc.</span>
+        </div>
       </div>
     </div>
   </footer>
@@ -182,12 +322,15 @@
     window.TETRAVELIS_DOC = {
       en: {
         pageTitle: "Terms of Service | Tetravelis",
-        identityLabel: "Tetravelis Documentation",
+        identityLabel: "Tetravelis Harbor Charter",
         title: "Terms of Service",
         updated: "Effective from December 23, 2026",
-        relatedLabel: "Privacy Policy",
-        tocLabel: "Contents",
-        footerDisclaimer: "Not affiliated with or endorsed by Discord Inc.",
+        glance: [
+          { label: "4 SAIL bots + shotpot", val: "Covers bots, website, dashboard, and desktop tool." },
+          { label: "13+ Discord age", val: "Follows Discord Terms and Community Guidelines." },
+          { label: "No cash value", val: "Virtual currency, items, and ranks stay in-game." },
+          { label: "MIT open-source", val: "Repos use their license; SAIL branding stays protected." }
+        ],
         lead: "By inviting a Tetravelis Discord bot to your server, accessing our website or upcoming web dashboard, joining our community spaces, or using our open-source tools, you agree to these terms.",
         sections: [
           {
@@ -197,30 +340,30 @@
               <p>These terms govern all official services published under <strong>Tetravelis</strong>, including this website, our upcoming web dashboard, the offline Windows utility <code>shotpot</code>, and our four Discord applications:</p>
               <div class="bot-roster">
                 <div class="bot-mini monitor">
-                  <span class="bot-avatar"><img src="assets/Monitor.png" alt="Sivrek icon" /><span class="role-dot" aria-hidden="true"></span></span>
-                  <div class="bot-mini-copy">
-                    <div class="bot-mini-name">Sivrek <span class="bot-mini-role">Monitor</span></div>
+                  <img src="assets/Monitor-Glyph.svg" alt="Sivrek glyph" />
+                  <div>
+                    <div class="bot-mini-name">Sivrek<span class="bot-mini-role">Monitor</span></div>
                     <div class="bot-mini-desc">Analytics, moderation workflows, role hygiene, audit logs, and privacy controls.</div>
                   </div>
                 </div>
                 <div class="bot-mini economy">
-                  <span class="bot-avatar"><img src="assets/Economy.png" alt="Avruni icon" /><span class="role-dot" aria-hidden="true"></span></span>
-                  <div class="bot-mini-copy">
-                    <div class="bot-mini-name">Avruni <span class="bot-mini-role">Economy</span></div>
+                  <img src="assets/Economy-Glyph.svg" alt="Avruni glyph" />
+                  <div>
+                    <div class="bot-mini-name">Avruni<span class="bot-mini-role">Economy</span></div>
                     <div class="bot-mini-desc">Virtual currency, progression, shop roles, inventories, and member profile cards.</div>
                   </div>
                 </div>
                 <div class="bot-mini events">
-                  <span class="bot-avatar"><img src="assets/Events.png" alt="Iskivu icon" /><span class="role-dot" aria-hidden="true"></span></span>
-                  <div class="bot-mini-copy">
-                    <div class="bot-mini-name">Iskivu <span class="bot-mini-role">Events</span></div>
+                  <img src="assets/Events-Glyph.svg" alt="Iskivu glyph" />
+                  <div>
+                    <div class="bot-mini-name">Iskivu<span class="bot-mini-role">Events</span></div>
                     <div class="bot-mini-desc">Event scheduling, timezone conversion, RSVP tracking, teams, and tournaments.</div>
                   </div>
                 </div>
                 <div class="bot-mini partners">
-                  <span class="bot-avatar"><img src="assets/Partners.png" alt="Lynvok icon" /><span class="role-dot" aria-hidden="true"></span></span>
-                  <div class="bot-mini-copy">
-                    <div class="bot-mini-name">Lynvok <span class="bot-mini-role">Partners</span></div>
+                  <img src="assets/Partners-Glyph.svg" alt="Lynvok glyph" />
+                  <div>
+                    <div class="bot-mini-name">Lynvok<span class="bot-mini-role">Partners</span></div>
                     <div class="bot-mini-desc">Partnership tracking, activity scoring, reputation decay, and tier progression.</div>
                   </div>
                 </div>
@@ -302,12 +445,15 @@
       },
       ru: {
         pageTitle: "Условия использования | Tetravelis",
-        identityLabel: "Документация Tetravelis",
+        identityLabel: "Регламент гавани Tetravelis",
         title: "Условия использования",
         updated: "Действует с 23 декабря 2026 года",
-        relatedLabel: "Политика конфиденциальности",
-        tocLabel: "Содержание",
-        footerDisclaimer: "Проект не связан с Discord Inc. и не одобрен ею.",
+        glance: [
+          { label: "4 бота SAIL + shotpot", val: "Охватывает ботов, сайт, панель и утилиту." },
+          { label: "Возраст 13+", val: "Действуют правила и условия самого Discord." },
+          { label: "Без денежной ценности", val: "Валюта, предметы и ранги остаются игровыми." },
+          { label: "MIT open-source", val: "Репозитории по лицензии, бренд SAIL защищён." }
+        ],
         lead: "Приглашая любого Discord-бота Tetravelis на свой сервер, открывая наш сайт или будущую веб-панель, вступая в сообщество или используя наши open-source утилиты, вы соглашаетесь с этими условиями.",
         sections: [
           {
@@ -317,30 +463,30 @@
               <p>Эти условия распространяются на все официальные продукты под брендом <strong>Tetravelis</strong>, включая данный сайт, разрабатываемую веб-панель, офлайн-приложение <code>shotpot</code> и четыре Discord-приложения:</p>
               <div class="bot-roster">
                 <div class="bot-mini monitor">
-                  <span class="bot-avatar"><img src="assets/Monitor.png" alt="Иконка Sivrek" /><span class="role-dot" aria-hidden="true"></span></span>
-                  <div class="bot-mini-copy">
-                    <div class="bot-mini-name">Sivrek <span class="bot-mini-role">Monitor</span></div>
+                  <img src="assets/Monitor-Glyph.svg" alt="Иконка Sivrek" />
+                  <div>
+                    <div class="bot-mini-name">Sivrek<span class="bot-mini-role">Мониторинг</span></div>
                     <div class="bot-mini-desc">Аналитика, модерация, гигиена ролей, журнал аудита и управление приватностью.</div>
                   </div>
                 </div>
                 <div class="bot-mini economy">
-                  <span class="bot-avatar"><img src="assets/Economy.png" alt="Иконка Avruni" /><span class="role-dot" aria-hidden="true"></span></span>
-                  <div class="bot-mini-copy">
-                    <div class="bot-mini-name">Avruni <span class="bot-mini-role">Economy</span></div>
+                  <img src="assets/Economy-Glyph.svg" alt="Иконка Avruni" />
+                  <div>
+                    <div class="bot-mini-name">Avruni<span class="bot-mini-role">Экономика</span></div>
                     <div class="bot-mini-desc">Виртуальная валюта, прогресс, магазин ролей, инвентари и карточки профиля.</div>
                   </div>
                 </div>
                 <div class="bot-mini events">
-                  <span class="bot-avatar"><img src="assets/Events.png" alt="Иконка Iskivu" /><span class="role-dot" aria-hidden="true"></span></span>
-                  <div class="bot-mini-copy">
-                    <div class="bot-mini-name">Iskivu <span class="bot-mini-role">Events</span></div>
+                  <img src="assets/Events-Glyph.svg" alt="Иконка Iskivu" />
+                  <div>
+                    <div class="bot-mini-name">Iskivu<span class="bot-mini-role">События</span></div>
                     <div class="bot-mini-desc">Расписание событий, часовые пояса, запись участников, команды и турниры.</div>
                   </div>
                 </div>
                 <div class="bot-mini partners">
-                  <span class="bot-avatar"><img src="assets/Partners.png" alt="Иконка Lynvok" /><span class="role-dot" aria-hidden="true"></span></span>
-                  <div class="bot-mini-copy">
-                    <div class="bot-mini-name">Lynvok <span class="bot-mini-role">Partners</span></div>
+                  <img src="assets/Partners-Glyph.svg" alt="Иконка Lynvok" />
+                  <div>
+                    <div class="bot-mini-name">Lynvok<span class="bot-mini-role">Партнёрства</span></div>
                     <div class="bot-mini-desc">Учёт партнёрств, оценка активности, затухание репутации и уровни партнёров.</div>
                   </div>
                 </div>
@@ -422,6 +568,6 @@
       }
     };
   </script>
-  <script src="legal.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

@@ -5,256 +5,474 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Service Status | Tetravelis</title>
   <meta name="description" content="Live operational status, latency, and uptime history for Tetravelis Discord bots." />
-  <meta name="theme-color" content="#050b12" />
-  <link rel="icon" type="image/png" href="assets/Tetravelis.png" />
+  <meta name="theme-color" content="#071824" />
+  <link rel="icon" type="image/svg+xml" href="assets/symbol.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand" href="index.html">
-        <img src="assets/Tetravelis.png" alt="Tetravelis logo" />
-        <span>Tetravelis</span>
+  <header class="coast-head">
+    <div class="wrap coast-bar">
+      <a class="coast-brand-link" href="index.html" aria-label="Tetravelis home">
+        <img src="assets/brand.svg" alt="Tetravelis" class="coast-brand" />
       </a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="status.html" class="active">Status</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="https://github.com/Tetravelis">GitHub</a>
-        <a href="https://discord.gg/U7dYrdTNHj">Discord</a>
+      <span class="coast-wake" aria-hidden="true">
+        <svg class="wave" viewBox="0 0 430 24" preserveAspectRatio="none" fill="none">
+          <defs>
+            <linearGradient id="wake-current">
+              <stop stop-color="#38e3d0" stop-opacity="0" />
+              <stop offset=".42" stop-color="#78f6e7" />
+              <stop offset=".65" stop-color="#56c7da" />
+              <stop offset="1" stop-color="#338ebc" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M0 11Q24 20 47 11T94 11T141 11T188 11T235 11T282 11T329 11T376 11T423 11" stroke="url(#wake-current)" stroke-width="2" />
+          <path d="M0 16Q22 24 47 16T94 16T141 16T188 16T235 16T282 16T329 16T376 16T423 16" stroke="url(#wake-current)" stroke-width="1.5" opacity=".35" />
+        </svg>
+        <svg class="cutter" viewBox="0 0 48 44">
+          <path d="M21 34V3" stroke="#f3ebc4" stroke-width="1.6" />
+          <path d="M21 2L32 4L21 7Z" fill="#ff895b" />
+          <path d="M19 8L5 30L19 28Z" fill="#fffae3" />
+          <path d="M24 9Q37 17 41 30L24 27Z" fill="#29dac8" />
+          <path d="M2 32H46L37 39H10Z" fill="#f7bd59" />
+          <path d="M8 36H41L35 40H12Z" fill="#0886b1" />
+        </svg>
+      </span>
+      <nav class="coast-nav" aria-label="Primary navigation">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="status.html" class="active" data-i18n="nav.status">Status</a>
+        <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+        <a href="terms.html" data-i18n="nav.terms">Terms</a>
+        <a href="https://github.com/Tetravelis" target="_blank" rel="noopener" data-i18n="nav.github">GitHub</a>
+        <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener" data-i18n="nav.discord">Discord</a>
       </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
     </div>
   </header>
 
-  <main class="wrap status-page">
-    <div id="overall-banner" class="status-banner">
-      <div class="status-banner-title">
-        <span id="overall-dot" class="status-dot"></span>
-        <span id="overall-text">Checking live service status...</span>
-      </div>
-      <div class="status-meta">
-        <span id="updated-at">Loading feed...</span>
-        <button id="refresh-btn" class="btn" type="button" style="height:34px;padding:0 14px;font-size:13px;">Refresh</button>
+  <main>
+    <div class="at-ocean">
+      <div class="wrap status-page" style="padding-bottom: 10px;">
+        <div id="overall-banner" class="status-banner" style="position: relative; z-index: 1;">
+          <div class="status-banner-title">
+            <span id="overall-dot" class="status-dot"></span>
+            <span id="overall-text">Checking live service status...</span>
+          </div>
+          <div class="status-meta">
+            <span id="updated-at">Loading feed...</span>
+            <button id="refresh-btn" class="btn-shore btn-shore-sm" type="button">Refresh</button>
+          </div>
+        </div>
+        <div id="stale-warning" class="status-stale" style="display:none; position: relative; z-index: 1;"></div>
       </div>
     </div>
 
-    <div id="stale-warning" class="status-stale" style="display:none;"></div>
+    <div class="wrap status-page" style="padding-top: 8px;">
+      <section>
+        <h2 data-i18n="status.servicesTitle">Services</h2>
+        <p class="section-sub" data-i18n="status.servicesSub">Automated heartbeats are collected directly from each running bot every 30 seconds and published to this public feed. No private user or server data is included.</p>
+        <div id="services-grid" class="status-grid">
+          <div class="empty-state" data-i18n="status.loadingServices">Loading services...</div>
+        </div>
+      </section>
 
-    <section style="padding-top:8px;">
-      <h2>Services</h2>
-      <p class="section-sub">Automated heartbeats are collected directly from each running bot every 30 seconds and published to this public feed. No private user or server data is included.</p>
-      <div id="services-grid" class="grid-2">
-        <div class="empty-state">Loading services...</div>
-      </div>
-    </section>
+      <section>
+        <h2 data-i18n="status.activeTitle">Active incidents</h2>
+        <div id="active-incidents" class="incident-list">
+          <div class="empty-state" data-i18n="status.checkingIncidents">Checking active incidents...</div>
+        </div>
+      </section>
 
-    <section>
-      <h2>Active incidents</h2>
-      <div id="active-incidents" class="incident-list">
-        <div class="empty-state">Checking active incidents...</div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Recent resolved incidents</h2>
-      <div id="recent-incidents" class="incident-list">
-        <div class="empty-state">No recent incidents recorded.</div>
-      </div>
-    </section>
+      <section>
+        <h2 data-i18n="status.recentTitle">Recent resolved incidents</h2>
+        <div id="recent-incidents" class="incident-list">
+          <div class="empty-state" data-i18n="status.noRecent">No recent critical incidents in the recorded window.</div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer>
-    <div class="wrap foot-inner">
-      <div class="foot-meta">
-        <span>&copy; 2026 Tetravelis &middot; <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a></span>
-        <span class="foot-disclaimer">Not affiliated with or endorsed by Discord Inc.</span>
-      </div>
-      <div class="foot-links">
-        <a href="status.html">Status</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="https://discord.gg/U7dYrdTNHj">Discord Support</a>
+  <footer class="coast-end">
+    <svg class="shore-art" viewBox="0 0 1440 252" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <clipPath id="lit-sky">
+          <path d="M719 11L1205 56L719 154Z" />
+        </clipPath>
+        <linearGradient id="light-fan">
+          <stop stop-color="#ffdea0" stop-opacity="0" />
+          <stop offset="1" stop-color="#ffebac" stop-opacity=".62" />
+        </linearGradient>
+        <radialGradient id="lamp-glow">
+          <stop stop-color="#fff9c6" />
+          <stop offset=".25" stop-color="#ffd77d" stop-opacity=".55" />
+          <stop offset="1" stop-color="#f7d66c" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <path fill="#104055" d="M0 145L70 144L163 172L304 178L356 189L580 203L746 181L877 177L967 142L1076 150L1131 117L1264 125L1364 63L1440 84V252H0Z" />
+      <path fill="#0c3044" d="M0 171L206 190L430 212L699 209L826 185L975 171L1042 163L1101 118L1177 159L1338 118L1440 109V252H0Z" />
+      <path fill="#146076" d="M0 201H1440V252H0Z" />
+      <g fill="none" stroke-linecap="round">
+        <path stroke="#78e5d4" stroke-opacity=".52" d="M377 206h19M631 223h45M885 240h18M504 214h32M758 231h55M631 211h24M885 228h41M440 245h30M580 236h22M710 216h38" />
+        <path stroke="#78e5d4" stroke-opacity=".24" d="M310 220h42M465 230h16M550 242h51M690 240h28M810 219h33M920 212h44M340 237h26M770 247h36" />
+      </g>
+      <path fill="#092231" d="M0 236L176 206L316 204L445 217L421 225L214 252H0ZM939 222L1015 214L1100 182L1130 158L1178 157L1295 127L1440 147V252H1076Z" />
+      <path fill="#061926" d="M0 217L174 210L241 220L156 227L112 252H0ZM1043 235L1124 214L1160 171L1222 153L1350 159L1440 101V252H1112Z" />
+      <path transform="translate(1027 190) scale(0.5)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path transform="translate(1063 185) scale(0.8)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path transform="translate(1092 180) scale(0.66)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path transform="translate(1295 157) scale(1)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path transform="translate(1320 153) scale(0.6)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path transform="translate(1362 149) scale(1.3)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path transform="translate(1396 145) scale(0.83)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path transform="translate(1420 119) scale(1.45)" fill="#061925" d="M-4 5V-11H-25L-13-36H-19L-10-53H-14L0-89L15-53H10L18-36H13L25-11H4V5Z" />
+      <path d="M719 11L1205 56L719 154Z" fill="url(#light-fan)" opacity=".7" />
+      <g transform="translate(1205 56)">
+        <path fill="#ede8ce" d="M-12 10H12L24 103L-22 107Z" />
+        <path fill="#d15f48" d="M-14 29H14L17 51H-16ZM-10-12L0-25L16-10H-16Z" />
+        <path fill="#08283c" d="M-16 9H16V17H-16ZM-11-10H11V9H-11ZM-6 104V88Q0 78 6 88V104Z" />
+        <path fill="#ffecad" d="M-8-7H8V7H-8Z" />
+        <circle r="38" fill="url(#lamp-glow)" />
+        <circle r="5" fill="#fffada" />
+        <path fill="#08283c" opacity=".32" d="M5 12H12L24 103H12Z" />
+      </g>
+      <g fill="none" stroke-linecap="round" stroke-width="2">
+        <g stroke="#48788a">
+          <path transform="translate(913 105)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+          <path transform="translate(947 98)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+          <path transform="translate(970 122)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+          <path transform="translate(1100 54)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+        </g>
+        <g clip-path="url(#lit-sky)" stroke="#fff3ce">
+          <path transform="translate(913 105)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+          <path transform="translate(947 98)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+          <path transform="translate(970 122)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+          <path transform="translate(1100 54)" d="M-10-3Q-4-4 0 2Q3-4 10-3" />
+        </g>
+      </g>
+    </svg>
+    <div class="wrap shore-inner">
+      <nav class="shore-links" aria-label="Footer links">
+        <a href="status.html" data-i18n="footer.status">Status</a>
+        <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+        <a href="terms.html" data-i18n="footer.terms">Terms of Service</a>
+        <a href="https://github.com/Tetravelis" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener" data-i18n="footer.support">Discord Support</a>
+      </nav>
+      <div class="shore-bottom">
+        <div class="shore-brand">
+          <img src="assets/brand.svg" alt="Tetravelis" />
+        </div>
+        <div class="shore-meta">
+          <span>&copy; 2026 Tetravelis &middot; <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a></span>
+          <span class="shore-disclaimer" data-i18n="footer.disclaimer">Not affiliated with or endorsed by Discord Inc.</span>
+        </div>
       </div>
     </div>
   </footer>
 
   <script>
-    const RAW_URL = "https://raw.githubusercontent.com/Tetravelis/tetravelis.github.io/status-data/status.json";
-    const API_URL = "https://api.github.com/repos/Tetravelis/tetravelis.github.io/contents/status.json?ref=status-data";
-    const ICONS = {
-      monitor: "assets/Monitor.png",
-      partners: "assets/Partners.png",
-      economy: "assets/Economy.png",
-      events: "assets/Events.png"
+    window.TETRAVELIS_I18N = {
+      en: {
+        "meta.title": "Service Status | Tetravelis",
+        "status.servicesTitle": "Services",
+        "status.servicesSub": "Automated heartbeats are collected directly from each running bot every 30 seconds and published to this public feed. No private user or server data is included.",
+        "status.loadingServices": "Loading services...",
+        "status.activeTitle": "Active incidents",
+        "status.checkingIncidents": "Checking active incidents...",
+        "status.recentTitle": "Recent resolved incidents",
+        "status.noRecent": "No recent critical incidents in the recorded window."
+      },
+      ru: {
+        "meta.title": "Статус сервисов | Tetravelis",
+        "status.servicesTitle": "Сервисы",
+        "status.servicesSub": "Автоматические сигналы собираются напрямую с каждого работающего бота каждые 30 секунд и публикуются в эту открытую ленту. Личные данные пользователей и серверов сюда не попадают.",
+        "status.loadingServices": "Загрузка сервисов...",
+        "status.activeTitle": "Активные инциденты",
+        "status.checkingIncidents": "Проверка активных инцидентов...",
+        "status.recentTitle": "Недавние закрытые инциденты",
+        "status.noRecent": "За зафиксированный период критических инцидентов не было."
+      }
     };
-    const STATUS_LABELS = {
-      operational: "Operational",
-      degraded: "Degraded",
-      outage: "Outage"
-    };
-    const OVERALL_LABELS = {
-      operational: "All systems operational",
-      degraded: "Partial service degradation",
-      outage: "Major service outage"
-    };
-
-    function escapeHtml(value) {
-      return String(value || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function relativeTime(iso) {
-      if (!iso) return "unknown";
-      const diffSec = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 1000));
-      if (diffSec < 60) return diffSec + "s ago";
-      const min = Math.round(diffSec / 60);
-      if (min < 60) return min + "m ago";
-      const hrs = Math.round(min / 60);
-      if (hrs < 48) return hrs + "h ago";
-      return Math.round(hrs / 24) + "d ago";
-    }
-
-    function renderBars(bars) {
-      const target = 30;
-      const list = Array.isArray(bars) ? bars.slice(-target) : [];
-      const pad = Math.max(0, target - list.length);
-      let html = "";
-      for (let i = 0; i < pad; i++) {
-        html += '<span class="status-bar" title="No data yet"></span>';
-      }
-      for (const b of list) {
-        const st = STATUS_LABELS[b.status] ? b.status : "";
-        const dt = b.ts ? new Date(b.ts * 1000).toLocaleString() : "";
-        html += '<span class="status-bar ' + st + '" title="' + escapeHtml((STATUS_LABELS[st] || "Unknown") + (dt ? " · " + dt : "")) + '"></span>';
-      }
-      return html;
-    }
-
-    function renderIncidents(el, items, emptyText) {
-      if (!Array.isArray(items) || items.length === 0) {
-        el.innerHTML = '<div class="empty-state">' + escapeHtml(emptyText) + '</div>';
-        return;
-      }
-      el.innerHTML = items.map(function (inc) {
-        const pillClass = inc.status === "resolved" ? "operational" : (inc.severity === "CRITICAL" ? "outage" : "degraded");
-        const pillText = inc.status === "resolved" ? "Resolved" : (inc.status === "investigating" ? "Investigating" : "Identified");
-        const serviceName = inc.service ? (inc.service.charAt(0).toUpperCase() + inc.service.slice(1)) : "Infrastructure";
-        const timePart = inc.resolved_at
-          ? "Resolved " + relativeTime(inc.resolved_at)
-          : "Started " + relativeTime(inc.started_at);
-        return (
-          '<div class="incident-item">' +
-            '<div class="incident-item-main">' +
-              '<h3>' + escapeHtml(inc.code) + ' &middot; ' + escapeHtml(inc.title) + '</h3>' +
-              '<p>' + escapeHtml(serviceName) + ' &middot; ' + escapeHtml(timePart) + '</p>' +
-            '</div>' +
-            '<span class="status-pill ' + pillClass + '">' + escapeHtml(pillText) + '</span>' +
-          '</div>'
-        );
-      }).join("");
-    }
-
-    function renderStatus(data) {
-      const overall = OVERALL_LABELS[data.overall] ? data.overall : "degraded";
-      const banner = document.getElementById("overall-banner");
-      banner.className = "status-banner " + overall;
-      document.getElementById("overall-dot").className = "status-dot " + overall;
-      document.getElementById("overall-text").textContent = OVERALL_LABELS[overall];
-      document.getElementById("updated-at").textContent = "Updated " + relativeTime(data.generated_at);
-
-      const ageMin = data.generated_at ? (Date.now() - Date.parse(data.generated_at)) / 60000 : 999;
-      const staleEl = document.getElementById("stale-warning");
-      if (ageMin > 12) {
-        staleEl.style.display = "block";
-        staleEl.textContent = "Status feed has not updated for " + Math.round(ageMin) + " minutes. Monitoring data may be delayed.";
-      } else {
-        staleEl.style.display = "none";
-      }
-
-      const grid = document.getElementById("services-grid");
-      grid.innerHTML = (data.services || []).map(function (svc) {
-        const st = STATUS_LABELS[svc.status] ? svc.status : "degraded";
-        const icon = ICONS[svc.id] || "assets/Tetravelis.png";
-        const latency = typeof svc.latency_ms === "number" ? svc.latency_ms + " ms" : "n/a";
-        const uptime = typeof svc.uptime_pct === "number" ? svc.uptime_pct.toFixed(2) + "%" : "n/a";
-        return (
-          '<div class="card ' + escapeHtml(svc.id) + '">' +
-            '<div class="card-head">' +
-              '<span class="bot-avatar"><img src="' + icon + '" alt="' + escapeHtml(svc.name) + ' icon" /><span class="role-dot" aria-hidden="true"></span></span>' +
-              '<h3>' + escapeHtml(svc.name) + '</h3>' +
-              '<span class="status-pill ' + st + '">' + escapeHtml(STATUS_LABELS[st]) + '</span>' +
-            '</div>' +
-            '<p>' + escapeHtml(svc.description) + '</p>' +
-            '<div class="status-bars">' + renderBars(svc.bars) + '</div>' +
-            '<div class="status-metrics">' +
-              '<span>Uptime (7d): <strong>' + escapeHtml(uptime) + '</strong></span>' +
-              '<span>Gateway: <strong>' + escapeHtml(latency) + '</strong></span>' +
-            '</div>' +
-          '</div>'
-        );
-      }).join("");
-
-      renderIncidents(
-        document.getElementById("active-incidents"),
-        data.active_incidents,
-        "No active incidents. All monitored services are healthy."
-      );
-      renderIncidents(
-        document.getElementById("recent-incidents"),
-        data.recent_incidents,
-        "No recent critical incidents in the recorded window."
-      );
-    }
-
-    async function fetchJson(url, headers) {
-      const resp = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), {
-        cache: "no-store",
-        headers: headers || {}
-      });
-      if (!resp.ok) throw new Error("HTTP " + resp.status);
-      return await resp.json();
-    }
-
-    async function loadStatus() {
-      const btn = document.getElementById("refresh-btn");
-      btn.disabled = true;
-      btn.textContent = "Loading...";
-      try {
-        let best = null;
-        const results = await Promise.allSettled([
-          fetchJson(RAW_URL),
-          fetchJson(API_URL, { Accept: "application/vnd.github.raw+json" })
-        ]);
-        for (const r of results) {
-          if (r.status === "fulfilled" && r.value && r.value.services) {
-            if (!best || Date.parse(r.value.generated_at || 0) > Date.parse(best.generated_at || 0)) {
-              best = r.value;
-            }
+  </script>
+  <script src="site.js"></script>
+  <script>
+    (function () {
+      const RAW_URL = "https://raw.githubusercontent.com/Tetravelis/tetravelis.github.io/status-data/status.json";
+      const API_URL = "https://api.github.com/repos/Tetravelis/tetravelis.github.io/contents/status.json?ref=status-data";
+      const ICONS = {
+        monitor: "assets/Monitor-Glyph.svg",
+        partners: "assets/Partners-Glyph.svg",
+        economy: "assets/Economy-Glyph.svg",
+        events: "assets/Events-Glyph.svg"
+      };
+      const COPY = {
+        en: {
+          status: { operational: "Operational", degraded: "Degraded", outage: "Outage" },
+          overall: {
+            operational: "All systems operational",
+            degraded: "Partial service degradation",
+            outage: "Major service outage"
+          },
+          desc: {
+            monitor: "Analytics, moderation, role hygiene, and channel tools",
+            partners: "Partnership tracking, scoring, and tier cards",
+            economy: "Server currency, progression, shop, and profiles",
+            events: "Event scheduling, RSVP, and seasonal workflows"
+          },
+          refresh: "Refresh",
+          loading: "Loading...",
+          updated: function (t) { return "Updated " + t; },
+          checking: "Checking live service status...",
+          feedLoad: "Loading feed...",
+          stale: function (m) { return "Status feed has not updated for " + m + " minutes. Monitoring data may be delayed."; },
+          noData: "No data yet",
+          uptime: "Uptime (7d):",
+          gateway: "Gateway:",
+          noActive: "No active incidents. All monitored services are healthy.",
+          noRecent: "No recent critical incidents in the recorded window.",
+          resolved: "Resolved",
+          investigating: "Investigating",
+          identified: "Identified",
+          infra: "Infrastructure",
+          startedAt: function (t) { return "Started " + t; },
+          resolvedAt: function (t) { return "Resolved " + t; },
+          errorTitle: "Unable to load live status feed",
+          errorSub: "Retrying shortly",
+          unknown: "unknown",
+          ago: function (n, u) { return n + u + " ago"; }
+        },
+        ru: {
+          status: { operational: "Работает", degraded: "Деградация", outage: "Сбой" },
+          overall: {
+            operational: "Все системы работают",
+            degraded: "Частичная деградация",
+            outage: "Серьёзный сбой"
+          },
+          desc: {
+            monitor: "Аналитика, модерация, гигиена ролей и управление каналами",
+            partners: "Учёт партнёрств, скоринг активности и уровни",
+            economy: "Валюта сервера, прогресс, магазин и профили",
+            events: "Расписание событий, запись и сезонные механики"
+          },
+          refresh: "Обновить",
+          loading: "Загрузка...",
+          updated: function (t) { return "Обновлено " + t; },
+          checking: "Проверяем состояние сервисов...",
+          feedLoad: "Загрузка ленты...",
+          stale: function (m) { return "Лента статуса не обновлялась " + m + " мин. Данные мониторинга могут запаздывать."; },
+          noData: "Пока нет данных",
+          uptime: "Аптайм (7д):",
+          gateway: "Пинг:",
+          noActive: "Активных инцидентов нет. Все отслеживаемые сервисы работают штатно.",
+          noRecent: "За зафиксированный период критических инцидентов не было.",
+          resolved: "Решён",
+          investigating: "Расследование",
+          identified: "Причина найдена",
+          infra: "Инфраструктура",
+          startedAt: function (t) { return "Начало: " + t; },
+          resolvedAt: function (t) { return "Закрыт: " + t; },
+          errorTitle: "Не удалось загрузить ленту статуса",
+          errorSub: "Повторная попытка скоро",
+          unknown: "неизвестно",
+          ago: function (n, u) {
+            const map = { s: " сек", m: " мин", h: " ч", d: " д" };
+            return n + (map[u] || u) + " назад";
           }
         }
-        if (!best) throw new Error("Status feed unavailable");
-        renderStatus(best);
-      } catch (err) {
+      };
+
+      let lastData = null;
+      let lastError = false;
+      let isLoading = false;
+
+      function lang() {
+        return (window.TetravelisLang && window.TetravelisLang.get()) || "en";
+      }
+
+      function t() {
+        return COPY[lang()] || COPY.en;
+      }
+
+      function escapeHtml(value) {
+        return String(value || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function relativeTime(iso) {
+        const c = t();
+        if (!iso) return c.unknown;
+        const diffSec = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 1000));
+        if (diffSec < 60) return c.ago(diffSec, "s");
+        const min = Math.round(diffSec / 60);
+        if (min < 60) return c.ago(min, "m");
+        const hrs = Math.round(min / 60);
+        if (hrs < 48) return c.ago(hrs, "h");
+        return c.ago(Math.round(hrs / 24), "d");
+      }
+
+      function renderBars(bars) {
+        const c = t();
+        const target = 30;
+        const list = Array.isArray(bars) ? bars.slice(-target) : [];
+        const pad = Math.max(0, target - list.length);
+        let html = "";
+        for (let i = 0; i < pad; i++) {
+          html += '<span class="status-bar" title="' + escapeHtml(c.noData) + '"></span>';
+        }
+        for (const b of list) {
+          const st = c.status[b.status] ? b.status : "";
+          const dt = b.ts ? new Date(b.ts * 1000).toLocaleString(lang() === "ru" ? "ru-RU" : "en-US") : "";
+          html += '<span class="status-bar ' + st + '" title="' + escapeHtml((c.status[st] || c.unknown) + (dt ? " | " + dt : "")) + '"></span>';
+        }
+        return html;
+      }
+
+      function renderIncidents(el, items, emptyText) {
+        const c = t();
+        if (!Array.isArray(items) || items.length === 0) {
+          el.innerHTML = '<div class="empty-state">' + escapeHtml(emptyText) + "</div>";
+          return;
+        }
+        el.innerHTML = items.map(function (inc) {
+          const pillClass = inc.status === "resolved" ? "operational" : (inc.severity === "CRITICAL" ? "outage" : "degraded");
+          const pillText = inc.status === "resolved" ? c.resolved : (inc.status === "investigating" ? c.investigating : c.identified);
+          const serviceName = inc.service ? (inc.service.charAt(0).toUpperCase() + inc.service.slice(1)) : c.infra;
+          const timePart = inc.resolved_at ? c.resolvedAt(relativeTime(inc.resolved_at)) : c.startedAt(relativeTime(inc.started_at));
+          return (
+            '<div class="incident-item">' +
+              '<div class="incident-item-main">' +
+                "<h3>" + escapeHtml(inc.code) + " &middot; " + escapeHtml(inc.title) + "</h3>" +
+                "<p>" + escapeHtml(serviceName) + " &middot; " + escapeHtml(timePart) + "</p>" +
+              "</div>" +
+              '<span class="status-pill ' + pillClass + '">' + escapeHtml(pillText) + "</span>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function renderStatus(data) {
+        const c = t();
+        const overall = c.overall[data.overall] ? data.overall : "degraded";
+        document.getElementById("overall-banner").className = "status-banner " + overall;
+        document.getElementById("overall-dot").className = "status-dot " + overall;
+        document.getElementById("overall-text").textContent = c.overall[overall];
+        document.getElementById("updated-at").textContent = c.updated(relativeTime(data.generated_at));
+
+        const ageMin = data.generated_at ? (Date.now() - Date.parse(data.generated_at)) / 60000 : 999;
+        const staleEl = document.getElementById("stale-warning");
+        if (ageMin > 12) {
+          staleEl.style.display = "block";
+          staleEl.textContent = c.stale(Math.round(ageMin));
+        } else {
+          staleEl.style.display = "none";
+        }
+
+        const grid = document.getElementById("services-grid");
+        grid.innerHTML = (data.services || []).map(function (svc) {
+          const st = c.status[svc.status] ? svc.status : "degraded";
+          const icon = ICONS[svc.id] || "assets/symbol.svg";
+          const desc = c.desc[svc.id] || svc.description || "";
+          const latency = typeof svc.latency_ms === "number" ? svc.latency_ms + " ms" : "n/a";
+          const uptime = typeof svc.uptime_pct === "number" ? svc.uptime_pct.toFixed(2) + "%" : "n/a";
+          return (
+            '<article class="port status-card ' + escapeHtml(svc.id) + '">' +
+              '<div class="status-card-head">' +
+                '<img src="' + icon + '" alt="' + escapeHtml(svc.name) + ' icon" />' +
+                "<h3>" + escapeHtml(svc.name) + "</h3>" +
+                '<span class="status-pill ' + st + '">' + escapeHtml(c.status[st]) + "</span>" +
+              "</div>" +
+              "<p>" + escapeHtml(desc) + "</p>" +
+              '<div class="status-bars">' + renderBars(svc.bars) + "</div>" +
+              '<div class="status-metrics">' +
+                "<span>" + escapeHtml(c.uptime) + " <strong>" + escapeHtml(uptime) + "</strong></span>" +
+                "<span>" + escapeHtml(c.gateway) + " <strong>" + escapeHtml(latency) + "</strong></span>" +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+
+        renderIncidents(document.getElementById("active-incidents"), data.active_incidents, c.noActive);
+        renderIncidents(document.getElementById("recent-incidents"), data.recent_incidents, c.noRecent);
+      }
+
+      function renderError() {
+        const c = t();
         document.getElementById("overall-banner").className = "status-banner degraded";
         document.getElementById("overall-dot").className = "status-dot degraded";
-        document.getElementById("overall-text").textContent = "Unable to load live status feed";
-        document.getElementById("updated-at").textContent = "Retrying shortly";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Refresh";
+        document.getElementById("overall-text").textContent = c.errorTitle;
+        document.getElementById("updated-at").textContent = c.errorSub;
       }
-    }
 
-    document.getElementById("refresh-btn").addEventListener("click", loadStatus);
-    loadStatus();
-    setInterval(loadStatus, 60000);
+      function syncButton() {
+        const c = t();
+        const btn = document.getElementById("refresh-btn");
+        btn.disabled = isLoading;
+        btn.textContent = isLoading ? c.loading : c.refresh;
+      }
+
+      async function fetchJson(url, headers) {
+        const resp = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), {
+          cache: "no-store",
+          headers: headers || {}
+        });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        return await resp.json();
+      }
+
+      async function loadStatus() {
+        isLoading = true;
+        syncButton();
+        try {
+          let best = null;
+          const results = await Promise.allSettled([
+            fetchJson(RAW_URL),
+            fetchJson(API_URL, { Accept: "application/vnd.github.raw+json" })
+          ]);
+          for (const r of results) {
+            if (r.status === "fulfilled" && r.value && r.value.services) {
+              if (!best || Date.parse(r.value.generated_at || 0) > Date.parse(best.generated_at || 0)) {
+                best = r.value;
+              }
+            }
+          }
+          if (!best) throw new Error("Status feed unavailable");
+          lastData = best;
+          lastError = false;
+          renderStatus(best);
+        } catch (err) {
+          lastError = true;
+          renderError();
+        } finally {
+          isLoading = false;
+          syncButton();
+        }
+      }
+
+      window.addEventListener("tv:langchange", function () {
+        syncButton();
+        if (lastData) {
+          renderStatus(lastData);
+        } else if (lastError) {
+          renderError();
+        } else {
+          document.getElementById("overall-text").textContent = t().checking;
+          document.getElementById("updated-at").textContent = t().feedLoad;
+        }
+      });
+
+      document.getElementById("refresh-btn").addEventListener("click", loadStatus);
+      syncButton();
+      loadStatus();
+      setInterval(loadStatus, 60000);
+    })();
   </script>
 </body>
 </html>
