@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tetravelis | Discord bots and offline tools</title>
   <meta name="description" content="Official hub for Tetravelis Discord bots (Sivrek, Lynvok, Avruni, Iskivu) and open-source desktop tools like shotpot." />
+  <meta name="theme-color" content="#050b12" />
   <link rel="icon" type="image/png" href="assets/Tetravelis.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href="index.html">
         <img src="assets/Tetravelis.png" alt="Tetravelis logo" />
@@ -47,7 +51,7 @@
       <div class="grid-2">
         <div class="card monitor">
           <div class="card-head">
-            <img src="assets/Monitor.png" alt="Sivrek icon" />
+            <span class="bot-avatar"><img src="assets/Monitor.png" alt="Sivrek icon" /><span class="role-dot" aria-hidden="true"></span></span>
             <h3>Sivrek &middot; Monitor</h3>
             <span class="status-tag">Migrating</span>
           </div>
@@ -55,7 +59,7 @@
         </div>
         <div class="card partners">
           <div class="card-head">
-            <img src="assets/Partners.png" alt="Lynvok icon" />
+            <span class="bot-avatar"><img src="assets/Partners.png" alt="Lynvok icon" /><span class="role-dot" aria-hidden="true"></span></span>
             <h3>Lynvok &middot; Partners</h3>
             <span class="status-tag">Migrating</span>
           </div>
@@ -63,7 +67,7 @@
         </div>
         <div class="card economy">
           <div class="card-head">
-            <img src="assets/Economy.png" alt="Avruni icon" />
+            <span class="bot-avatar"><img src="assets/Economy.png" alt="Avruni icon" /><span class="role-dot" aria-hidden="true"></span></span>
             <h3>Avruni &middot; Economy</h3>
             <span class="status-tag">Migrating</span>
           </div>
@@ -71,7 +75,7 @@
         </div>
         <div class="card events">
           <div class="card-head">
-            <img src="assets/Events.png" alt="Iskivu icon" />
+            <span class="bot-avatar"><img src="assets/Events.png" alt="Iskivu icon" /><span class="role-dot" aria-hidden="true"></span></span>
             <h3>Iskivu &middot; Events</h3>
             <span class="status-tag">Migrating</span>
           </div>
@@ -94,7 +98,10 @@
 
   <footer>
     <div class="wrap foot-inner">
-      <span>Tetravelis &middot; <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a></span>
+      <div class="foot-meta">
+        <span>&copy; 2026 Tetravelis &middot; <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a></span>
+        <span class="foot-disclaimer">Not affiliated with or endorsed by Discord Inc.</span>
+      </div>
       <div class="foot-links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>

@@ -4,18 +4,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy Policy | Tetravelis</title>
-  <meta name="description" content="How Tetravelis Discord bots, website, and desktop tools handle data." />
+  <meta name="description" content="How Tetravelis Discord bots (Sivrek, Avruni, Iskivu, Lynvok), this website, and shotpot handle, retain, export, and delete data." />
+  <meta name="theme-color" content="#050b12" />
   <link rel="icon" type="image/png" href="assets/Tetravelis.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href="index.html">
         <img src="assets/Tetravelis.png" alt="Tetravelis logo" />
         <span>Tetravelis</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html">Home</a>
         <a href="status.html">Status</a>
         <a href="privacy.html" class="active">Privacy</a>
@@ -26,63 +30,752 @@
     </div>
   </header>
 
-  <main class="wrap doc">
-    <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 22, 2026</p>
+  <div class="wrap legal-shell">
+    <div class="doc-hero">
+      <div class="doc-hero-main">
+        <div class="doc-identity">
+          <span class="doc-badge-icon" aria-hidden="true">
+            <img src="assets/Tetravelis.png" alt="" />
+          </span>
+          <span id="doc-identity-label">Tetravelis Documentation</span>
+        </div>
+        <h1 id="doc-title">Privacy Policy</h1>
+        <div class="doc-meta">
+          <span id="doc-updated">Effective from December 23, 2026</span>
+          <a id="doc-related-link" href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+    </div>
 
-    <p>This policy explains what data Tetravelis collects, why we store it, and how you can have it removed. It applies to the four Tetravelis Discord bots (<strong>Sivrek &middot; Monitor</strong>, <strong>Lynvok &middot; Partners</strong>, <strong>Avruni &middot; Economy</strong>, and <strong>Iskivu &middot; Events</strong>), this website, and our desktop tool <strong>shotpot</strong>.</p>
+    <nav class="toc" aria-label="Contents">
+      <div class="toc-heading" id="toc-heading">Contents</div>
+      <ol id="toc">
+        <li><a href="#who">Who processes the data</a></li>
+        <li><a href="#data">What data is used</a></li>
+        <li><a href="#purpose">Why the data is needed</a></li>
+        <li><a href="#messages">Message content</a></li>
+        <li><a href="#voice">Voice and presence</a></li>
+        <li><a href="#third-parties">Automated actions and third parties</a></li>
+        <li><a href="#storage">Where and how long data is kept</a></li>
+        <li><a href="#rights">Access, export, and deletion</a></li>
+        <li><a href="#choices">Your choices</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#desktop-site">shotpot, website, and age</a></li>
+        <li><a href="#contact">Changes and contact</a></li>
+      </ol>
+    </nav>
 
-    <h2>1. Discord bots</h2>
-    <p>Our bots only store the minimum data needed to run the features a server administrator enables:</p>
-    <ul>
-      <li><strong>Identifiers:</strong> Discord server IDs (<code>guild_id</code>), user IDs (<code>user_id</code>), channel IDs, and role IDs.</li>
-      <li><strong>Server configuration:</strong> bot settings chosen by server staff (such as log channels, thresholds, language preferences, and partnership tiers).</li>
-      <li><strong>Feature records:</strong> virtual currency balances, inventory items, XP/level progress, partner activity metrics, event registrations, and moderation/audit entries triggered by bot commands.</li>
-      <li><strong>User-supplied content:</strong> text you intentionally submit to a bot command (for example, a partner description, event title, or support ticket note).</li>
-    </ul>
-    <p>We do <strong>not</strong> sell, rent, or trade your data. We do <strong>not</strong> serve ads or share bot databases with third-party data brokers. We do not archive ordinary chat messages outside features that explicitly require tracking activity counts or executing a command.</p>
+    <main class="doc-body" id="doc-content">
+      <p class="doc-lead">This policy explains what data the Tetravelis Discord bots, this website, and the shotpot desktop app process, why it is needed, how long it is kept, and how you can export or delete it at any time.</p>
 
-    <h2>2. shotpot desktop app</h2>
-    <p><code>shotpot</code> runs 100% locally on your computer. It makes zero network requests, contains no analytics or telemetry, and stores your layout preferences locally on your device. Its Blur and Pixelate redaction tools synthesize replacement pixels from your border area and a random cryptographic seed without reading hidden interior pixels.</p>
+      <section class="doc-section" id="who">
+        <h2>Who processes the data</h2>
+        <p><strong>Tetravelis</strong> operates four modular Discord applications, this static website, and the offline desktop utility <code>shotpot</code>. Covered Discord applications:</p>
+        <div class="bot-roster">
+          <div class="bot-mini monitor">
+            <span class="bot-avatar"><img src="assets/Monitor.png" alt="Sivrek icon" /><span class="role-dot" aria-hidden="true"></span></span>
+            <div class="bot-mini-copy">
+              <div class="bot-mini-name">Sivrek <span class="bot-mini-role">Monitor</span></div>
+              <div class="bot-mini-desc">Analytics, moderation workflows, role hygiene, audit logs, and privacy controls.</div>
+            </div>
+          </div>
+          <div class="bot-mini economy">
+            <span class="bot-avatar"><img src="assets/Economy.png" alt="Avruni icon" /><span class="role-dot" aria-hidden="true"></span></span>
+            <div class="bot-mini-copy">
+              <div class="bot-mini-name">Avruni <span class="bot-mini-role">Economy</span></div>
+              <div class="bot-mini-desc">Virtual currency, progression, shop roles, inventories, and member profile cards.</div>
+            </div>
+          </div>
+          <div class="bot-mini events">
+            <span class="bot-avatar"><img src="assets/Events.png" alt="Iskivu icon" /><span class="role-dot" aria-hidden="true"></span></span>
+            <div class="bot-mini-copy">
+              <div class="bot-mini-name">Iskivu <span class="bot-mini-role">Events</span></div>
+              <div class="bot-mini-desc">Event scheduling, timezone conversion, RSVP tracking, teams, and tournaments.</div>
+            </div>
+          </div>
+          <div class="bot-mini partners">
+            <span class="bot-avatar"><img src="assets/Partners.png" alt="Lynvok icon" /><span class="role-dot" aria-hidden="true"></span></span>
+            <div class="bot-mini-copy">
+              <div class="bot-mini-name">Lynvok <span class="bot-mini-role">Partners</span></div>
+              <div class="bot-mini-desc">Partnership tracking, activity scoring, reputation decay, and tier progression.</div>
+            </div>
+          </div>
+        </div>
+        <p>Each application processes only the data required for its own enabled features. Sharing core infrastructure does not automatically grant unrelated permissions or expose one feature's records to another beyond what is required for coordinated commands (such as cross-bot <code>/privacy</code> export and deletion).</p>
+        <p>Discord processes your account independently under the <a href="https://discord.com/privacy" target="_blank" rel="noopener">Discord Privacy Policy</a>. Our <a href="terms.html">Terms of Service</a> are published separately.</p>
+      </section>
 
-    <h2>3. This website</h2>
-    <p>This static website is hosted on GitHub Pages. It does not set tracking cookies, run analytics scripts, or collect personal forms. GitHub may process standard web server access logs under its own privacy statement.</p>
+      <section class="doc-section" id="data">
+        <h2>What data is used</h2>
+        <p>Depending on the application and the modules enabled by a server's administrators, our bots only store the minimum data received through the Discord API or supplied directly by you:</p>
+        <ul>
+          <li><strong>Identifiers:</strong> Discord server IDs (<code>guild_id</code>), user IDs (<code>user_id</code>), channel IDs, role IDs, message IDs, and interaction IDs.</li>
+          <li><strong>Public profile fields:</strong> username, display name, avatar hash, server roles, and membership details (such as join date) where needed for cards, rosters, or moderation context.</li>
+          <li><strong>Server configuration:</strong> settings chosen by server staff, including log channels, thresholds, language preferences, whitelists, and partnership tiers.</li>
+          <li><strong>Command and audit records:</strong> command usage metadata, moderation cases, and action logs triggered by bot workflows so staff can review history and resolve errors.</li>
+          <li><strong>Feature records:</strong> virtual currency balances, inventories, XP and levels, partner activity metrics, event registrations, and tournament standings.</li>
+          <li><strong>User-supplied content:</strong> text you intentionally submit to a bot command, such as a partner description, event title, bug report, suggestion, or support note.</li>
+        </ul>
+        <p>Never send passwords, authentication codes, or personal Discord tokens to any bot or support channel.</p>
+      </section>
 
-    <h2>4. Data retention, export, and removal</h2>
-    <p>Bot data is kept only while needed to provide enabled server features, maintain leaderboards, and operate security and audit controls:</p>
-    <ul>
-      <li><strong>Active feature data:</strong> balances, profiles, inventory, XP/levels, preferences, event entries, and partner stats remain stored until you delete them or the server requests removal.</li>
-      <li><strong>Operational audit logs:</strong> execution audit records are retained up to 90 days (read-only/internal records up to 14 days).</li>
-      <li><strong>Resolved technical incidents:</strong> error diagnostics (with secrets automatically scrubbed) are retained up to 60 days after resolution.</li>
-      <li><strong>Compliance receipts:</strong> when you run a data export or erasure, we store only a one-way SHA-256 hash of the ID, the action type, row counts, and a timestamp to verify request fulfillment without keeping your plaintext ID.</li>
-    </ul>
-    <p>You can access or remove your data directly at any time:</p>
-    <ul>
-      <li><strong>Self-service export in Discord:</strong> run <code>/privacy export</code> in Monitor to receive a private JSON file containing your stored records across all four bots (rate-limited to once every 10 minutes).</li>
-      <li><strong>Self-service deletion in Discord:</strong> run <code>/privacy delete</code> in Monitor and confirm the action. Personal profile, balance, inventory, progress, preference, and activity records are permanently deleted. Shared integrity records (moderation cases, transaction ledgers, bug/suggestion entries, and technical audit/incident rows) have your <code>user_id</code> and display name anonymized (replaced with <code>[deleted]</code>, <code>0</code>, or <code>NULL</code>) so server history and ledgers remain consistent.</li>
-      <li><strong>Server data or manual requests:</strong> server owners or users may email <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a> with their Discord user ID or server ID, or open a post at <a href="https://discord.gg/U7dYrdTNHj">discord.gg/U7dYrdTNHj</a>. We aim to process manual deletion requests within 14 days.</li>
-    </ul>
-    <p>Backups containing previously stored snapshots automatically rotate out under our backup schedule. Once a deletion is completed, your removed identifiers are not restored into active databases.</p>
+      <section class="doc-section" id="purpose">
+        <h2>Why the data is needed</h2>
+        <p>Data is processed solely to run the features a server enables, apply administrator settings, protect communities from abuse, diagnose errors, maintain fair leaderboards and ledgers, and respond to support or privacy requests.</p>
+        <p>We do <strong>not</strong> sell, rent, or trade user data. We do <strong>not</strong> serve ads, share databases with data brokers, or build advertising profiles.</p>
+      </section>
 
-    <h2>5. Age requirement</h2>
-    <p>Our Discord bots and community spaces are intended for users who meet Discord's minimum age requirement (at least 13 years old, or higher where required by local law). We do not knowingly collect data from children under 13.</p>
+      <section class="doc-section" id="messages">
+        <h2>Message content</h2>
+        <p>Where an application has access to message content, it is processed strictly inside channels the bot can view and only in these scenarios:</p>
+        <ul>
+          <li><strong>Commands:</strong> reading text or prefix commands addressed to a bot, where enabled.</li>
+          <li><strong>Automated moderation and protection:</strong> checking messages against server rules such as spam, phishing, unauthorized invites, or rate limits.</li>
+          <li><strong>Server audit logs:</strong> recording edited or deleted messages to a server's configured log channel, only when administrators enable logging.</li>
+          <li><strong>Activity and support flows:</strong> updating message counters or handling text submitted to support, event, or partnership forms.</li>
+        </ul>
+        <p>Outside these scenarios, message content is checked in memory and immediately discarded without archiving ordinary chat history. Where storage is necessary, it is limited to the feature's purpose and the retention periods in section 7.</p>
+        <div class="callout callout-shield">
+          <span class="callout-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <div class="callout-body">
+            <div class="callout-title">No AI training</div>
+            <p>Message content and any other data received through the Discord API are never used to train, fine-tune, or evaluate machine learning or AI models.</p>
+          </div>
+        </div>
+        <p>Our bots cannot access private direct messages between other Discord users. Direct messages sent to a bot are processed only by commands or workflows built for that interaction.</p>
+      </section>
 
-    <h2>6. Changes to this policy</h2>
-    <p>If we change how data is handled, we will update this page and adjust the date at the top. Major updates will also be announced in our Discord server.</p>
+      <section class="doc-section" id="voice">
+        <h2>Voice and presence</h2>
+        <p>Applications may read voice channel join, leave, and move events to power features such as temporary voice rooms or voice activity metrics. <strong>Voice audio and conversations are never recorded or transcribed.</strong></p>
+        <p>Unless a specific feature explicitly requires it and is enabled by server staff, our bots do not track individual online status, games played, or presence history.</p>
+      </section>
 
-    <h2>7. Contact</h2>
-    <p>Questions about privacy? Reach us at <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a> or in the <a href="https://discord.gg/U7dYrdTNHj">Tetravelis Support Server</a>.</p>
-  </main>
+      <section class="doc-section" id="third-parties">
+        <h2>Automated actions and third parties</h2>
+        <p>Automated rules (such as moderation thresholds, anti-spam checks, or reputation decay) act strictly according to server administrator settings. If you believe an automated action was made in error, contact the server's staff or reach us using section 12.</p>
+        <p>Data is handled only by the infrastructure providers required to operate Tetravelis:</p>
+        <ul>
+          <li><strong>Discord:</strong> API access, message delivery, and slash command interactions.</li>
+          <li><strong>Cloud VPS and database hosting:</strong> running the bot processes, PostgreSQL databases, and local SQLite journals.</li>
+          <li><strong>Google Drive (encrypted offsite backups):</strong> storing AES-256 encrypted backup archives created for disaster recovery.</li>
+          <li><strong>GitHub Pages:</strong> hosting this static website and the sanitized public service feed on <a href="status.html">status.html</a> (which contains no private user or server data).</li>
+        </ul>
+        <p>Each external provider processes data on its own side under its respective privacy terms. We may also disclose data when required by law or by Discord to enforce the Discord Developer Terms of Service and Developer Policy.</p>
+      </section>
+
+      <section class="doc-section" id="storage">
+        <h2>Where and how long data is kept</h2>
+        <p>Bot data is stored outside Discord on restricted-access servers managed by Tetravelis. We keep each category only as long as necessary:</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Data category</th>
+                <th>What is included</th>
+                <th>Retention period</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Active feature data</td>
+                <td>Balances, profiles, inventories, XP/levels, preferences, event entries, and partner statistics.</td>
+                <td>Until you delete it or the server requests removal.</td>
+              </tr>
+              <tr>
+                <td>Server settings &amp; whitelists</td>
+                <td>Enabled modules, log channel IDs, limits, role mappings, and whitelists.</td>
+                <td>While the bot is on the server; deleted within 30 days after removal.</td>
+              </tr>
+              <tr>
+                <td>Operational audit logs</td>
+                <td>Command execution and moderation audit records.</td>
+                <td>Up to 90 days (read-only/internal records up to 14 days).</td>
+              </tr>
+              <tr>
+                <td>Centralized technical logs</td>
+                <td>Service runtime logs with secrets automatically scrubbed.</td>
+                <td>Up to 14 days.</td>
+              </tr>
+              <tr>
+                <td>Technical incidents</td>
+                <td>Error diagnostics with secrets automatically scrubbed.</td>
+                <td>Up to 60 days after resolution.</td>
+              </tr>
+              <tr>
+                <td>Encrypted offsite backups</td>
+                <td>AES-256 encrypted database snapshots stored on Google Drive.</td>
+                <td>Automatically rotate out within 30 days.</td>
+              </tr>
+              <tr>
+                <td>Compliance receipts</td>
+                <td>One-way SHA-256 hash of the ID, action type, row counts, and timestamp (no plaintext ID).</td>
+                <td>Retained as proof of fulfillment without personal identifiers.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Deleted identifiers are never restored from rotated backup snapshots into active databases. Data that is no longer needed for its original purpose is removed.</p>
+      </section>
+
+      <section class="doc-section" id="rights">
+        <h2>Access, export, and deletion</h2>
+        <p>You can inspect, export, or permanently remove your personal data directly inside Discord without waiting for manual support:</p>
+        <div class="callout callout-cmd">
+          <span class="callout-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </span>
+          <div class="callout-body">
+            <div class="callout-title">Self-service commands in Sivrek (Monitor)</div>
+            <div class="cmd-row">
+              <code>/privacy info</code>
+              <code>/privacy export</code>
+              <code>/privacy delete</code>
+            </div>
+            <p><strong>Export</strong> delivers a private JSON file containing your stored records across all four bots (limited to once every 10 minutes). <strong>Delete</strong> asks for explicit button confirmation, then permanently deletes personal profile, balance, inventory, progress, preference, and activity records. Shared integrity records (moderation cases, transaction ledgers, bug/suggestion entries, and audit/incident rows) have your <code>user_id</code> and display name anonymized to <code>[deleted]</code>, <code>0</code>, or <code>NULL</code> so server ledgers remain consistent.</p>
+          </div>
+        </div>
+        <p>For server-wide deletion, correction requests, or if you no longer share a server with our bots, contact <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a> or open a request in the <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">Tetravelis Support Server</a>. Please include:</p>
+        <ol>
+          <li>Your Discord User ID (or Server ID for server owners) and which bot or feature is involved.</li>
+          <li>Whether you want a copy, correction, deletion, or clarification of stored data.</li>
+          <li>Any relevant details that help locate specific records.</li>
+        </ol>
+        <p>We aim to complete manual requests within <strong>14 days</strong>. We may ask you to confirm account ownership, but we will never ask for your password or token. In line with the Discord Developer Policy, data received through the Discord API is deleted upon request from the user or Discord, when an application shuts down, or when it is no longer needed, unless retention is required by law.</p>
+      </section>
+
+      <section class="doc-section" id="choices">
+        <h2>Your choices</h2>
+        <p>Optional features (such as economy, events, partnerships, or support submissions) can simply not be used. Server administrators can disable individual modules, limit channel permissions, or remove any bot at any time.</p>
+        <p>Removing a bot from a server, restricting its permissions, or blocking DMs stops future data processing, but does not by itself trigger immediate deletion of previously stored personal records. Use the self-service commands or contact instructions in section 8 for confirmed erasure.</p>
+      </section>
+
+      <section class="doc-section" id="security">
+        <h2>Security</h2>
+        <p>Access to servers, databases, and operational tools is restricted to authorized Tetravelis maintainers using personal credentials. Our bots use only official Discord APIs and never ask for passwords or personal tokens.</p>
+        <p>Centralized logs and incident diagnostics automatically scrub tokens, keys, and sensitive strings before storage. Offsite backups are encrypted with AES-256 symmetric encryption before upload. If unauthorized access to stored data is ever detected, we will act promptly to contain the impact and notify Discord and affected users where required.</p>
+      </section>
+
+      <section class="doc-section" id="desktop-site">
+        <h2>shotpot, website, and age</h2>
+        <p><strong>shotpot desktop app:</strong> <code>shotpot</code> runs 100% locally on your Windows device. It makes zero network requests, contains no analytics or telemetry, and saves preferences only on your computer. Its Blur and Pixelate redaction tools synthesize replacement pixels from the surrounding border and a cryptographic seed without reading hidden interior pixels.</p>
+        <p><strong>This website:</strong> Hosted as static pages on GitHub Pages without login, tracking cookies, advertising scripts, or personal forms. GitHub may process standard web access logs (such as IP address and browser user-agent) under its own privacy statement.</p>
+        <p><strong>Age requirement:</strong> Our Discord bots and community spaces are intended for users who meet Discord's minimum age requirement (at least 13 years old, or higher where required by local law). If you believe data from a younger user has been collected, contact us so it can be deleted promptly.</p>
+      </section>
+
+      <section class="doc-section" id="contact">
+        <h2>Changes and contact</h2>
+        <p>When our features or data practices change, we update this page and adjust the effective date at the top. Major updates are announced in the <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">Tetravelis Support Server</a>.</p>
+        <p>Questions or privacy requests: <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a> or the <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">Tetravelis Support Server</a>. Related document: <a href="terms.html">Terms of Service</a>.</p>
+      </section>
+    </main>
+  </div>
 
   <footer>
     <div class="wrap foot-inner">
-      <span>Tetravelis &middot; <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a></span>
+      <div class="foot-meta">
+        <span>&copy; 2026 Tetravelis &middot; <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a></span>
+        <span class="foot-disclaimer" id="footer-disclaimer">Not affiliated with or endorsed by Discord Inc.</span>
+      </div>
       <div class="foot-links">
         <a href="index.html">Home</a>
+        <a href="status.html">Status</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
+        <a href="https://github.com/Tetravelis">GitHub</a>
+        <a href="https://discord.gg/U7dYrdTNHj">Discord</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    window.TETRAVELIS_DOC = {
+      en: {
+        pageTitle: "Privacy Policy | Tetravelis",
+        identityLabel: "Tetravelis Documentation",
+        title: "Privacy Policy",
+        updated: "Effective from December 23, 2026",
+        relatedLabel: "Terms of Service",
+        tocLabel: "Contents",
+        footerDisclaimer: "Not affiliated with or endorsed by Discord Inc.",
+        lead: "This policy explains what data the Tetravelis Discord bots, this website, and the shotpot desktop app process, why it is needed, how long it is kept, and how you can export or delete it at any time.",
+        sections: [
+          {
+            id: "who",
+            title: "Who processes the data",
+            html: `
+              <p><strong>Tetravelis</strong> operates four modular Discord applications, this static website, and the offline desktop utility <code>shotpot</code>. Covered Discord applications:</p>
+              <div class="bot-roster">
+                <div class="bot-mini monitor">
+                  <span class="bot-avatar"><img src="assets/Monitor.png" alt="Sivrek icon" /><span class="role-dot" aria-hidden="true"></span></span>
+                  <div class="bot-mini-copy">
+                    <div class="bot-mini-name">Sivrek <span class="bot-mini-role">Monitor</span></div>
+                    <div class="bot-mini-desc">Analytics, moderation workflows, role hygiene, audit logs, and privacy controls.</div>
+                  </div>
+                </div>
+                <div class="bot-mini economy">
+                  <span class="bot-avatar"><img src="assets/Economy.png" alt="Avruni icon" /><span class="role-dot" aria-hidden="true"></span></span>
+                  <div class="bot-mini-copy">
+                    <div class="bot-mini-name">Avruni <span class="bot-mini-role">Economy</span></div>
+                    <div class="bot-mini-desc">Virtual currency, progression, shop roles, inventories, and member profile cards.</div>
+                  </div>
+                </div>
+                <div class="bot-mini events">
+                  <span class="bot-avatar"><img src="assets/Events.png" alt="Iskivu icon" /><span class="role-dot" aria-hidden="true"></span></span>
+                  <div class="bot-mini-copy">
+                    <div class="bot-mini-name">Iskivu <span class="bot-mini-role">Events</span></div>
+                    <div class="bot-mini-desc">Event scheduling, timezone conversion, RSVP tracking, teams, and tournaments.</div>
+                  </div>
+                </div>
+                <div class="bot-mini partners">
+                  <span class="bot-avatar"><img src="assets/Partners.png" alt="Lynvok icon" /><span class="role-dot" aria-hidden="true"></span></span>
+                  <div class="bot-mini-copy">
+                    <div class="bot-mini-name">Lynvok <span class="bot-mini-role">Partners</span></div>
+                    <div class="bot-mini-desc">Partnership tracking, activity scoring, reputation decay, and tier progression.</div>
+                  </div>
+                </div>
+              </div>
+              <p>Each application processes only the data required for its own enabled features. Sharing core infrastructure does not automatically grant unrelated permissions or expose one feature's records to another beyond what is required for coordinated commands (such as cross-bot <code>/privacy</code> export and deletion).</p>
+              <p>Discord processes your account independently under the <a href="https://discord.com/privacy" target="_blank" rel="noopener">Discord Privacy Policy</a>. Our <a href="terms.html">Terms of Service</a> are published separately.</p>
+            `
+          },
+          {
+            id: "data",
+            title: "What data is used",
+            html: `
+              <p>Depending on the application and the modules enabled by a server's administrators, our bots only store the minimum data received through the Discord API or supplied directly by you:</p>
+              <ul>
+                <li><strong>Identifiers:</strong> Discord server IDs (<code>guild_id</code>), user IDs (<code>user_id</code>), channel IDs, role IDs, message IDs, and interaction IDs.</li>
+                <li><strong>Public profile fields:</strong> username, display name, avatar hash, server roles, and membership details (such as join date) where needed for cards, rosters, or moderation context.</li>
+                <li><strong>Server configuration:</strong> settings chosen by server staff, including log channels, thresholds, language preferences, whitelists, and partnership tiers.</li>
+                <li><strong>Command and audit records:</strong> command usage metadata, moderation cases, and action logs triggered by bot workflows so staff can review history and resolve errors.</li>
+                <li><strong>Feature records:</strong> virtual currency balances, inventories, XP and levels, partner activity metrics, event registrations, and tournament standings.</li>
+                <li><strong>User-supplied content:</strong> text you intentionally submit to a bot command, such as a partner description, event title, bug report, suggestion, or support note.</li>
+              </ul>
+              <p>Never send passwords, authentication codes, or personal Discord tokens to any bot or support channel.</p>
+            `
+          },
+          {
+            id: "purpose",
+            title: "Why the data is needed",
+            html: `
+              <p>Data is processed solely to run the features a server enables, apply administrator settings, protect communities from abuse, diagnose errors, maintain fair leaderboards and ledgers, and respond to support or privacy requests.</p>
+              <p>We do <strong>not</strong> sell, rent, or trade user data. We do <strong>not</strong> serve ads, share databases with data brokers, or build advertising profiles.</p>
+            `
+          },
+          {
+            id: "messages",
+            title: "Message content",
+            html: `
+              <p>Where an application has access to message content, it is processed strictly inside channels the bot can view and only in these scenarios:</p>
+              <ul>
+                <li><strong>Commands:</strong> reading text or prefix commands addressed to a bot, where enabled.</li>
+                <li><strong>Automated moderation and protection:</strong> checking messages against server rules such as spam, phishing, unauthorized invites, or rate limits.</li>
+                <li><strong>Server audit logs:</strong> recording edited or deleted messages to a server's configured log channel, only when administrators enable logging.</li>
+                <li><strong>Activity and support flows:</strong> updating message counters or handling text submitted to support, event, or partnership forms.</li>
+              </ul>
+              <p>Outside these scenarios, message content is checked in memory and immediately discarded without archiving ordinary chat history. Where storage is necessary, it is limited to the feature's purpose and the retention periods in section 7.</p>
+              <div class="callout callout-shield">
+                <span class="callout-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <div class="callout-body">
+                  <div class="callout-title">No AI training</div>
+                  <p>Message content and any other data received through the Discord API are never used to train, fine-tune, or evaluate machine learning or AI models.</p>
+                </div>
+              </div>
+              <p>Our bots cannot access private direct messages between other Discord users. Direct messages sent to a bot are processed only by commands or workflows built for that interaction.</p>
+            `
+          },
+          {
+            id: "voice",
+            title: "Voice and presence",
+            html: `
+              <p>Applications may read voice channel join, leave, and move events to power features such as temporary voice rooms or voice activity metrics. <strong>Voice audio and conversations are never recorded or transcribed.</strong></p>
+              <p>Unless a specific feature explicitly requires it and is enabled by server staff, our bots do not track individual online status, games played, or presence history.</p>
+            `
+          },
+          {
+            id: "third-parties",
+            title: "Automated actions and third parties",
+            html: `
+              <p>Automated rules (such as moderation thresholds, anti-spam checks, or reputation decay) act strictly according to server administrator settings. If you believe an automated action was made in error, contact the server's staff or reach us using section 12.</p>
+              <p>Data is handled only by the infrastructure providers required to operate Tetravelis:</p>
+              <ul>
+                <li><strong>Discord:</strong> API access, message delivery, and slash command interactions.</li>
+                <li><strong>Cloud VPS and database hosting:</strong> running the bot processes, PostgreSQL databases, and local SQLite journals.</li>
+                <li><strong>Google Drive (encrypted offsite backups):</strong> storing AES-256 encrypted backup archives created for disaster recovery.</li>
+                <li><strong>GitHub Pages:</strong> hosting this static website and the sanitized public service feed on <a href="status.html">status.html</a> (which contains no private user or server data).</li>
+              </ul>
+              <p>Each external provider processes data on its own side under its respective privacy terms. We may also disclose data when required by law or by Discord to enforce the Discord Developer Terms of Service and Developer Policy.</p>
+            `
+          },
+          {
+            id: "storage",
+            title: "Where and how long data is kept",
+            html: `
+              <p>Bot data is stored outside Discord on restricted-access servers managed by Tetravelis. We keep each category only as long as necessary:</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Data category</th>
+                      <th>What is included</th>
+                      <th>Retention period</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Active feature data</td>
+                      <td>Balances, profiles, inventories, XP/levels, preferences, event entries, and partner statistics.</td>
+                      <td>Until you delete it or the server requests removal.</td>
+                    </tr>
+                    <tr>
+                      <td>Server settings &amp; whitelists</td>
+                      <td>Enabled modules, log channel IDs, limits, role mappings, and whitelists.</td>
+                      <td>While the bot is on the server; deleted within 30 days after removal.</td>
+                    </tr>
+                    <tr>
+                      <td>Operational audit logs</td>
+                      <td>Command execution and moderation audit records.</td>
+                      <td>Up to 90 days (read-only/internal records up to 14 days).</td>
+                    </tr>
+                    <tr>
+                      <td>Centralized technical logs</td>
+                      <td>Service runtime logs with secrets automatically scrubbed.</td>
+                      <td>Up to 14 days.</td>
+                    </tr>
+                    <tr>
+                      <td>Technical incidents</td>
+                      <td>Error diagnostics with secrets automatically scrubbed.</td>
+                      <td>Up to 60 days after resolution.</td>
+                    </tr>
+                    <tr>
+                      <td>Encrypted offsite backups</td>
+                      <td>AES-256 encrypted database snapshots stored on Google Drive.</td>
+                      <td>Automatically rotate out within 30 days.</td>
+                    </tr>
+                    <tr>
+                      <td>Compliance receipts</td>
+                      <td>One-way SHA-256 hash of the ID, action type, row counts, and timestamp (no plaintext ID).</td>
+                      <td>Retained as proof of fulfillment without personal identifiers.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Deleted identifiers are never restored from rotated backup snapshots into active databases. Data that is no longer needed for its original purpose is removed.</p>
+            `
+          },
+          {
+            id: "rights",
+            title: "Access, export, and deletion",
+            html: `
+              <p>You can inspect, export, or permanently remove your personal data directly inside Discord without waiting for manual support:</p>
+              <div class="callout callout-cmd">
+                <span class="callout-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                </span>
+                <div class="callout-body">
+                  <div class="callout-title">Self-service commands in Sivrek (Monitor)</div>
+                  <div class="cmd-row">
+                    <code>/privacy info</code>
+                    <code>/privacy export</code>
+                    <code>/privacy delete</code>
+                  </div>
+                  <p><strong>Export</strong> delivers a private JSON file containing your stored records across all four bots (limited to once every 10 minutes). <strong>Delete</strong> asks for explicit button confirmation, then permanently deletes personal profile, balance, inventory, progress, preference, and activity records. Shared integrity records (moderation cases, transaction ledgers, bug/suggestion entries, and audit/incident rows) have your <code>user_id</code> and display name anonymized to <code>[deleted]</code>, <code>0</code>, or <code>NULL</code> so server ledgers remain consistent.</p>
+                </div>
+              </div>
+              <p>For server-wide deletion, correction requests, or if you no longer share a server with our bots, contact <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a> or open a request in the <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">Tetravelis Support Server</a>. Please include:</p>
+              <ol>
+                <li>Your Discord User ID (or Server ID for server owners) and which bot or feature is involved.</li>
+                <li>Whether you want a copy, correction, deletion, or clarification of stored data.</li>
+                <li>Any relevant details that help locate specific records.</li>
+              </ol>
+              <p>We aim to complete manual requests within <strong>14 days</strong>. We may ask you to confirm account ownership, but we will never ask for your password or token. In line with the Discord Developer Policy, data received through the Discord API is deleted upon request from the user or Discord, when an application shuts down, or when it is no longer needed, unless retention is required by law.</p>
+            `
+          },
+          {
+            id: "choices",
+            title: "Your choices",
+            html: `
+              <p>Optional features (such as economy, events, partnerships, or support submissions) can simply not be used. Server administrators can disable individual modules, limit channel permissions, or remove any bot at any time.</p>
+              <p>Removing a bot from a server, restricting its permissions, or blocking DMs stops future data processing, but does not by itself trigger immediate deletion of previously stored personal records. Use the self-service commands or contact instructions in section 8 for confirmed erasure.</p>
+            `
+          },
+          {
+            id: "security",
+            title: "Security",
+            html: `
+              <p>Access to servers, databases, and operational tools is restricted to authorized Tetravelis maintainers using personal credentials. Our bots use only official Discord APIs and never ask for passwords or personal tokens.</p>
+              <p>Centralized logs and incident diagnostics automatically scrub tokens, keys, and sensitive strings before storage. Offsite backups are encrypted with AES-256 symmetric encryption before upload. If unauthorized access to stored data is ever detected, we will act promptly to contain the impact and notify Discord and affected users where required.</p>
+            `
+          },
+          {
+            id: "desktop-site",
+            title: "shotpot, website, and age",
+            html: `
+              <p><strong>shotpot desktop app:</strong> <code>shotpot</code> runs 100% locally on your Windows device. It makes zero network requests, contains no analytics or telemetry, and saves preferences only on your computer. Its Blur and Pixelate redaction tools synthesize replacement pixels from the surrounding border and a cryptographic seed without reading hidden interior pixels.</p>
+              <p><strong>This website:</strong> Hosted as static pages on GitHub Pages without login, tracking cookies, advertising scripts, or personal forms. GitHub may process standard web access logs (such as IP address and browser user-agent) under its own privacy statement.</p>
+              <p><strong>Age requirement:</strong> Our Discord bots and community spaces are intended for users who meet Discord's minimum age requirement (at least 13 years old, or higher where required by local law). If you believe data from a younger user has been collected, contact us so it can be deleted promptly.</p>
+            `
+          },
+          {
+            id: "contact",
+            title: "Changes and contact",
+            html: `
+              <p>When our features or data practices change, we update this page and adjust the effective date at the top. Major updates are announced in the <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">Tetravelis Support Server</a>.</p>
+              <p>Questions or privacy requests: <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a> or the <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">Tetravelis Support Server</a>. Related document: <a href="terms.html">Terms of Service</a>.</p>
+            `
+          }
+        ]
+      },
+      ru: {
+        pageTitle: "Политика конфиденциальности | Tetravelis",
+        identityLabel: "Документация Tetravelis",
+        title: "Политика конфиденциальности",
+        updated: "Действует с 23 декабря 2026 года",
+        relatedLabel: "Условия использования",
+        tocLabel: "Содержание",
+        footerDisclaimer: "Проект не связан с Discord Inc. и не одобрен ею.",
+        lead: "Эта политика объясняет, какие данные обрабатывают Discord-боты Tetravelis, этот сайт и приложение shotpot, зачем они нужны, сколько хранятся и как вы можете в любой момент выгрузить или удалить их.",
+        sections: [
+          {
+            id: "who",
+            title: "Кто обрабатывает данные",
+            html: `
+              <p><strong>Tetravelis</strong> управляет четырьмя модульными приложениями Discord, этим статическим сайтом и офлайн-утилитой <code>shotpot</code>. Политика охватывает приложения:</p>
+              <div class="bot-roster">
+                <div class="bot-mini monitor">
+                  <span class="bot-avatar"><img src="assets/Monitor.png" alt="Иконка Sivrek" /><span class="role-dot" aria-hidden="true"></span></span>
+                  <div class="bot-mini-copy">
+                    <div class="bot-mini-name">Sivrek <span class="bot-mini-role">Monitor</span></div>
+                    <div class="bot-mini-desc">Аналитика, модерация, гигиена ролей, журнал аудита и управление приватностью.</div>
+                  </div>
+                </div>
+                <div class="bot-mini economy">
+                  <span class="bot-avatar"><img src="assets/Economy.png" alt="Иконка Avruni" /><span class="role-dot" aria-hidden="true"></span></span>
+                  <div class="bot-mini-copy">
+                    <div class="bot-mini-name">Avruni <span class="bot-mini-role">Economy</span></div>
+                    <div class="bot-mini-desc">Виртуальная валюта, прогресс, магазин ролей, инвентари и карточки профиля.</div>
+                  </div>
+                </div>
+                <div class="bot-mini events">
+                  <span class="bot-avatar"><img src="assets/Events.png" alt="Иконка Iskivu" /><span class="role-dot" aria-hidden="true"></span></span>
+                  <div class="bot-mini-copy">
+                    <div class="bot-mini-name">Iskivu <span class="bot-mini-role">Events</span></div>
+                    <div class="bot-mini-desc">Расписание событий, часовые пояса, запись участников, команды и турниры.</div>
+                  </div>
+                </div>
+                <div class="bot-mini partners">
+                  <span class="bot-avatar"><img src="assets/Partners.png" alt="Иконка Lynvok" /><span class="role-dot" aria-hidden="true"></span></span>
+                  <div class="bot-mini-copy">
+                    <div class="bot-mini-name">Lynvok <span class="bot-mini-role">Partners</span></div>
+                    <div class="bot-mini-desc">Учёт партнёрств, оценка активности, затухание репутации и уровни партнёров.</div>
+                  </div>
+                </div>
+              </div>
+              <p>Каждое приложение обрабатывает только данные, необходимые для его включённых функций. Общая инфраструктура не даёт приложениям лишних прав и не открывает данные одного модуля другому сверх того, что нужно для совместных команд (например, общей выгрузки и удаления через <code>/privacy</code>).</p>
+              <p>Discord обрабатывает ваш аккаунт самостоятельно по собственной <a href="https://discord.com/privacy" target="_blank" rel="noopener">политике конфиденциальности</a>. Наши <a href="terms.html">условия использования</a> опубликованы отдельно.</p>
+            `
+          },
+          {
+            id: "data",
+            title: "Какие данные используются",
+            html: `
+              <p>В зависимости от приложения и модулей, включённых администраторами сервера, боты хранят только минимальный объём данных из Discord API или переданных вами напрямую:</p>
+              <ul>
+                <li><strong>Идентификаторы:</strong> ID серверов (<code>guild_id</code>), пользователей (<code>user_id</code>), каналов, ролей, сообщений и взаимодействий.</li>
+                <li><strong>Публичные поля профиля:</strong> имя пользователя, отображаемое имя, хеш аватара, роли на сервере и дата вступления, если это нужно для карточек, составов или модерации.</li>
+                <li><strong>Настройки сервера:</strong> параметры, выбранные администрацией (каналы логов, лимиты, язык, белые списки и уровни партнёрств).</li>
+                <li><strong>Команды и аудит:</strong> метаданные использования команд, кейсы модерации и записи аудита, необходимые для контроля истории и разбора ошибок.</li>
+                <li><strong>Игровые и рабочие данные:</strong> балансы виртуальной валюты, инвентарь, опыт и уровни, статистика партнёрств, записи на события и турнирные таблицы.</li>
+                <li><strong>Текст от пользователя:</strong> содержимое, которое вы сами отправляете в команду (описание партнёрства, название события, баг-репорт, предложение или заметка в поддержку).</li>
+              </ul>
+              <p>Никогда не отправляйте пароли, коды подтверждения или личные токены Discord ботам или в каналы поддержки.</p>
+            `
+          },
+          {
+            id: "purpose",
+            title: "Зачем нужны данные",
+            html: `
+              <p>Данные обрабатываются исключительно для работы включённых функций, применения настроек сервера, защиты сообществ от злоупотреблений, диагностики сбоев, честного ведения таблиц и ответа на запросы пользователей.</p>
+              <p>Мы <strong>не</strong> продаём, не сдаём в аренду и не обмениваем пользовательские данные. Мы <strong>не</strong> показываем рекламу, не передаём базы брокерам данных и не строим рекламные профили.</p>
+            `
+          },
+          {
+            id: "messages",
+            title: "Содержимое сообщений",
+            html: `
+              <p>Если приложение имеет доступ к тексту сообщений, обработка происходит строго в доступных боту каналах и только в следующих сценариях:</p>
+              <ul>
+                <li><strong>Команды:</strong> чтение текстовых или префиксных команд, адресованных боту, если они включены.</li>
+                <li><strong>Автоматическая защита и модерация:</strong> проверка сообщений по правилам сервера (спам, фишинг, сторонние приглашения, лимиты частоты).</li>
+                <li><strong>Журнал аудита сервера:</strong> запись изменённых и удалённых сообщений в настроенный канал логов, только если администрация включила логирование.</li>
+                <li><strong>Активность и формы:</strong> обновление счётчиков активности и обработка текстов, отправленных в формы поддержки, событий или партнёрств.</li>
+              </ul>
+              <p>Вне этих сценариев содержимое сообщений проверяется в памяти и сразу отбрасывается без архивирования обычной переписки. Если сохранение нужно, оно ограничено назначением функции и сроками из раздела 7.</p>
+              <div class="callout callout-shield">
+                <span class="callout-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <div class="callout-body">
+                  <div class="callout-title">Без обучения ИИ</div>
+                  <p>Содержимое сообщений и любые другие данные из Discord API никогда не используются для обучения, дообучения или оценки моделей машинного обучения и ИИ.</p>
+                </div>
+              </div>
+              <p>Боты не имеют доступа к личным перепискам между другими пользователями Discord. Личные сообщения самому боту обрабатываются только командами, созданными для этого сценария.</p>
+            `
+          },
+          {
+            id: "voice",
+            title: "Голос и статус",
+            html: `
+              <p>Приложения могут использовать события входа, выхода и перемещения в голосовых каналах для временных комнат или учёта голосовой активности. <strong>Голосовой звук и разговоры никогда не записываются и не расшифровываются.</strong></p>
+              <p>Если конкретная функция не требует этого напрямую и не включена администрацией, боты не отслеживают онлайн-статус, запущенные игры и историю присутствия.</p>
+            `
+          },
+          {
+            id: "third-parties",
+            title: "Автоматические действия и третьи лица",
+            html: `
+              <p>Автоматические правила (пороги модерации, анти-спам или затухание репутации) срабатывают строго по настройкам администрации сервера. Если вы считаете действие ошибочным, свяжитесь со стаффом сервера или с нами по контактам из раздела 12.</p>
+              <p>Данные проходят только через инфраструктуру, необходимую для работы Tetravelis:</p>
+              <ul>
+                <li><strong>Discord:</strong> доступ к API, доставка сообщений и обработка slash-команд.</li>
+                <li><strong>Облачный VPS и базы данных:</strong> запуск процессов ботов, баз PostgreSQL и локальных журналов SQLite.</li>
+                <li><strong>Google Drive (шифрованные резервные копии):</strong> хранение архивов восстановления с шифрованием AES-256.</li>
+                <li><strong>GitHub Pages:</strong> хостинг этого статического сайта и очищенной публичной ленты статуса на <a href="status.html">status.html</a> (без приватных данных пользователей и серверов).</li>
+              </ul>
+              <p>Каждый провайдер обрабатывает данные на своей стороне по собственным условиям. Мы также можем раскрыть данные по требованию закона или Discord для соблюдения правил разработчика Discord.</p>
+            `
+          },
+          {
+            id: "storage",
+            title: "Где и сколько хранятся данные",
+            html: `
+              <p>Данные ботов хранятся вне Discord на серверах с ограниченным доступом. Каждая категория хранится не дольше необходимого срока:</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Категория данных</th>
+                      <th>Что входит</th>
+                      <th>Срок хранения</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Активные данные функций</td>
+                      <td>Балансы, профили, инвентарь, опыт и уровни, настройки профиля, события и статистика партнёрств.</td>
+                      <td>До удаления пользователем или запроса от сервера.</td>
+                    </tr>
+                    <tr>
+                      <td>Настройки и белые списки</td>
+                      <td>Включённые модули, ID каналов логов, лимиты, привязки ролей и белые списки.</td>
+                      <td>Пока бот на сервере; удаляются в течение 30 дней после удаления бота.</td>
+                    </tr>
+                    <tr>
+                      <td>Операционный аудит</td>
+                      <td>Записи о выполнении команд и действиях модерации.</td>
+                      <td>До 90 дней (read-only и внутренние записи до 14 дней).</td>
+                    </tr>
+                    <tr>
+                      <td>Централизованные логи</td>
+                      <td>Технические журналы сервисов с автоочисткой секретов.</td>
+                      <td>До 14 дней.</td>
+                    </tr>
+                    <tr>
+                      <td>Технические инциденты</td>
+                      <td>Диагностика ошибок с автоочисткой секретов.</td>
+                      <td>До 60 дней после закрытия инцидента.</td>
+                    </tr>
+                    <tr>
+                      <td>Резервные копии</td>
+                      <td>Снимки баз данных с шифрованием AES-256 на Google Drive.</td>
+                      <td>Автоматическая ротация в течение 30 дней.</td>
+                    </tr>
+                    <tr>
+                      <td>Квитанции операций</td>
+                      <td>Односторонний хеш SHA-256 от ID, тип действия, количество строк и метка времени (без исходного ID).</td>
+                      <td>Хранятся для подтверждения выполнения без персональных идентификаторов.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Удалённые идентификаторы не восстанавливаются из ротируемых резервных копий обратно в активные базы. Данные, утратившие необходимость, удаляются.</p>
+            `
+          },
+          {
+            id: "rights",
+            title: "Доступ, выгрузка и удаление",
+            html: `
+              <p>Вы можете посмотреть, выгрузить или безвозвратно удалить свои персональные данные прямо в Discord без ожидания ответа поддержки:</p>
+              <div class="callout callout-cmd">
+                <span class="callout-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                </span>
+                <div class="callout-body">
+                  <div class="callout-title">Команды самообслуживания в Sivrek (Monitor)</div>
+                  <div class="cmd-row">
+                    <code>/privacy info</code>
+                    <code>/privacy export</code>
+                    <code>/privacy delete</code>
+                  </div>
+                  <p><strong>Export</strong> отправляет приватный JSON-файл с вашими записями по всем четырём ботам (не чаще одного раза в 10 минут). <strong>Delete</strong> запрашивает подтверждение кнопкой и полностью удаляет профили, балансы, инвентарь, прогресс, предпочтения и историю активности. В общих журналах целостности (кейсы модерации, реестры транзакций, баг-репорты, предложения, аудит и инциденты) ваш <code>user_id</code> и отображаемое имя обезличиваются (<code>[deleted]</code>, <code>0</code> или <code>NULL</code>), чтобы история сервера оставалась согласованной.</p>
+                </div>
+              </div>
+              <p>Для полного удаления данных сервера, исправления записей или если вы больше не состоите на серверах с нашими ботами, напишите на <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a> или обратитесь на <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">сервер поддержки Tetravelis</a>. Укажите:</p>
+              <ol>
+                <li>Ваш Discord User ID (или ID сервера для владельцев) и название нужного бота или функции.</li>
+                <li>Что требуется: копия, исправление, удаление или пояснение по обработке.</li>
+                <li>Дополнительные детали для поиска конкретных записей.</li>
+              </ol>
+              <p>Ручные запросы мы стараемся обрабатывать в течение <strong>14 дней</strong>. Мы можем попросить подтвердить владение аккаунтом, но никогда не запросим пароль или токен. Согласно Политике разработчика Discord, данные из API удаляются по запросу пользователя или Discord, при остановке приложения или когда они больше не нужны, если хранение не требуется законом.</p>
+            `
+          },
+          {
+            id: "choices",
+            title: "Ваш выбор",
+            html: `
+              <p>Необязательными функциями (экономикой, событиями, партнёрствами или формами поддержки) можно просто не пользоваться. Администраторы сервера могут отключать отдельные модули, ограничивать доступ к каналам или удалить бота в любой момент.</p>
+              <p>Удаление бота с сервера, ограничение прав или блокировка личных сообщений прекращают дальнейшую обработку, но сами по себе не запускают немедленное удаление уже сохранённых личных данных. Для подтверждённого удаления используйте команды или контакты из раздела 8.</p>
+            `
+          },
+          {
+            id: "security",
+            title: "Защита данных",
+            html: `
+              <p>Доступ к серверам, базам данных и инструментам управления есть только у уполномоченных разработчиков Tetravelis по личным учётным данным. Боты используют только официальный API Discord и никогда не просят пароли и личные токены.</p>
+              <p>Централизованные логи и диагностика инцидентов автоматически очищают токены, ключи и чувствительные строки перед сохранением. Внешние резервные копии шифруются алгоритмом AES-256 до отправки в хранилище. При обнаружении несанкционированного доступа мы оперативно ограничим последствия и уведомим Discord и затронутых пользователей, если это потребуется.</p>
+            `
+          },
+          {
+            id: "desktop-site",
+            title: "shotpot, сайт и возраст",
+            html: `
+              <p><strong>Приложение shotpot:</strong> <code>shotpot</code> работает на 100% локально на вашем устройстве Windows. Программа не выполняет сетевых запросов, не содержит аналитики и телеметрии и хранит настройки только на вашем компьютере. Инструменты размытия и пикселизации синтезируют замещающие пиксели из внешней рамки и криптографического seed, не читая скрытое содержимое внутри выделенной области.</p>
+              <p><strong>Этот сайт:</strong> Статические страницы на GitHub Pages без авторизации, трекинг-cookie, рекламных скриптов и форм сбора данных. GitHub может обрабатывать стандартные логи доступа (например, IP-адрес и user-agent браузера) по собственной политике.</p>
+              <p><strong>Возрастные ограничения:</strong> Боты и каналы сообщества предназначены для пользователей, достигших минимального возраста Discord (от 13 лет или выше, если того требует местный закон). Если вы считаете, что собраны данные пользователя младше этого возраста, свяжитесь с нами для быстрого удаления.</p>
+            `
+          },
+          {
+            id: "contact",
+            title: "Изменения и контакты",
+            html: `
+              <p>При изменении функций или порядка обработки данных мы обновляем эту страницу и дату вступления в силу вверху документа. Крупные изменения публикуются на <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">сервере поддержки Tetravelis</a>.</p>
+              <p>Вопросы и запросы по приватности: <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a> или <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">сервер поддержки Tetravelis</a>. Связанный документ: <a href="terms.html">условия использования</a>.</p>
+            `
+          }
+        ]
+      }
+    };
+  </script>
+  <script src="legal.js"></script>
 </body>
 </html>
