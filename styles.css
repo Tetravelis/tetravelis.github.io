@@ -95,6 +95,22 @@ body {
 
 main {
   flex: 1 0 auto;
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(82px, 9vw, 136px);
+}
+
+main::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: clamp(110px, 16vw, 240px);
+  background: url("assets/headland.svg") center bottom / 100% 100% no-repeat;
 }
 
 a {
@@ -1371,10 +1387,10 @@ footer.coast-end {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  margin-top: 56px;
+  margin-top: -1px;
   min-height: max(245px, 17.5vw);
   padding: 42px 0 38px;
-  border-top: 1px solid rgba(145, 211, 207, 0.14);
+  border-top: 0;
   background: linear-gradient(#0b2c3f, #0b3045 77%, #08354c);
 }
 
@@ -1385,7 +1401,7 @@ footer.coast-end .shore-art {
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.96;
+  opacity: 1;
 }
 
 footer.coast-end::before {
@@ -1393,7 +1409,7 @@ footer.coast-end::before {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(90deg, rgba(11, 44, 63, 0.86) 0%, rgba(11, 44, 63, 0.58) 46%, rgba(11, 44, 63, 0.12) 72%, transparent 100%);
+  background: linear-gradient(90deg, rgba(11, 44, 63, 0.56) 0%, rgba(11, 44, 63, 0.24) 38%, transparent 62%);
   pointer-events: none;
 }
 
