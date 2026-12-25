@@ -1372,10 +1372,10 @@ footer.coast-end {
   isolation: isolate;
   overflow: hidden;
   margin-top: 56px;
-  min-height: 236px;
+  min-height: max(245px, 17.5vw);
   padding: 42px 0 38px;
   border-top: 1px solid rgba(145, 211, 207, 0.14);
-  background: linear-gradient(180deg, var(--deep) 0%, #0b3045 76%, #08354c 100%);
+  background: linear-gradient(#0b2c3f, #0b3045 77%, #08354c);
 }
 
 footer.coast-end .shore-art {
@@ -1385,7 +1385,7 @@ footer.coast-end .shore-art {
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.92;
+  opacity: 0.96;
 }
 
 footer.coast-end::before {
@@ -1393,7 +1393,7 @@ footer.coast-end::before {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(90deg, rgba(7, 24, 36, 0.9) 0%, rgba(7, 24, 36, 0.72) 52%, rgba(7, 24, 36, 0.14) 76%, transparent 100%);
+  background: linear-gradient(90deg, rgba(11, 44, 63, 0.86) 0%, rgba(11, 44, 63, 0.58) 46%, rgba(11, 44, 63, 0.12) 72%, transparent 100%);
   pointer-events: none;
 }
 
@@ -1482,6 +1482,21 @@ footer.coast-end::before {
     min-width: 0;
     overflow: hidden;
   }
+  .coast-wake .wave {
+    width: max(100%, 190px);
+    left: 50%;
+    transform: translateX(-50%);
+    mask-image: linear-gradient(
+      90deg,
+      transparent 25%,
+      black 42% 58%,
+      transparent 75%
+    );
+  }
+  footer.coast-end .shore-art {
+    width: 125%;
+    left: -22%;
+  }
   .ports {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1568,12 +1583,18 @@ footer.coast-end::before {
   .tool-dock {
     padding: 24px;
   }
-  footer.coast-end::before {
-    background: linear-gradient(180deg, rgba(7, 24, 36, 0.88) 0%, rgba(7, 24, 36, 0.72) 65%, rgba(7, 24, 36, 0.42) 100%);
+  footer.coast-end {
+    padding: 34px 0 166px;
   }
+  footer.coast-end::before {
+    background: linear-gradient(180deg, rgba(11, 44, 63, 0.94) 0%, rgba(11, 44, 63, 0.72) 52%, rgba(11, 44, 63, 0) 78%);
+  }
+  /* Keep the full lantern above the horizon as the coastline crops horizontally. */
   footer.coast-end .shore-art {
-    width: 170%;
-    left: -58%;
+    width: 900px;
+    height: 157.5px;
+    inset: auto min(0px, calc(18% - 147px)) 0 auto;
+    left: auto;
   }
 }
 
