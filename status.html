@@ -269,11 +269,12 @@
       };
       const COPY = {
         en: {
-          status: { operational: "Operational", degraded: "Degraded", outage: "Outage" },
+          status: { operational: "Operational", degraded: "Degraded", outage: "Outage", maintenance: "Maintenance" },
           overall: {
             operational: "All systems operational",
             degraded: "Partial service degradation",
-            outage: "Major service outage"
+            outage: "Major service outage",
+            maintenance: "Scheduled maintenance in progress"
           },
           desc: {
             monitor: "Analytics, moderation, role hygiene, and channel tools",
@@ -304,11 +305,12 @@
           ago: function (n, u) { return n + u + " ago"; }
         },
         ru: {
-          status: { operational: "Работает", degraded: "Деградация", outage: "Сбой" },
+          status: { operational: "Работает", degraded: "Деградация", outage: "Сбой", maintenance: "Техработы" },
           overall: {
             operational: "Все системы работают",
             degraded: "Частичная деградация",
-            outage: "Серьёзный сбой"
+            outage: "Серьёзный сбой",
+            maintenance: "Идут плановые техработы"
           },
           desc: {
             monitor: "Аналитика, модерация, гигиена ролей и управление каналами",

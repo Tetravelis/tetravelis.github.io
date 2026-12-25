@@ -1292,6 +1292,11 @@ header.coast-head {
   background: linear-gradient(125deg, rgba(255, 107, 114, 0.14), rgba(14, 38, 54, 0.96));
 }
 
+.status-banner.maintenance {
+  border-color: rgba(70, 189, 255, 0.46);
+  background: linear-gradient(125deg, rgba(70, 189, 255, 0.13), rgba(14, 38, 54, 0.96));
+}
+
 .status-banner-title {
   display: flex;
   align-items: center;
@@ -1314,6 +1319,7 @@ header.coast-head {
 .status-dot.operational { background: var(--ok); }
 .status-dot.degraded { background: var(--warn); }
 .status-dot.outage { background: var(--err); }
+.status-dot.maintenance { background: var(--blue); }
 
 .status-meta {
   display: flex;
@@ -1386,6 +1392,7 @@ header.coast-head {
 .status-pill.operational { color: #8af4c4; border-color: rgba(55, 217, 150, 0.38); background: rgba(55, 217, 150, 0.1); }
 .status-pill.degraded { color: #ffd98a; border-color: rgba(255, 188, 68, 0.42); background: rgba(255, 188, 68, 0.1); }
 .status-pill.outage { color: #ffb3b7; border-color: rgba(255, 107, 114, 0.44); background: rgba(255, 107, 114, 0.12); }
+.status-pill.maintenance { color: #9ce0ff; border-color: rgba(70, 189, 255, 0.44); background: rgba(70, 189, 255, 0.12); }
 
 .status-bars {
   display: grid;
@@ -1405,6 +1412,7 @@ header.coast-head {
 .status-bar.operational { background: var(--ok); }
 .status-bar.degraded { background: var(--warn); }
 .status-bar.outage { background: var(--err); }
+.status-bar.maintenance { background: var(--blue); }
 
 .status-metrics {
   display: flex;
