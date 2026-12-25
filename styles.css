@@ -1514,12 +1514,21 @@ footer.coast-end::before {
   gap: 22px;
 }
 
+.shore-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0 22px;
+  min-height: 36px;
+  max-width: 100%;
+}
+
 .shore-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 16px;
-  max-width: 820px;
+  flex-shrink: 0;
+  gap: 10px 14px;
 }
 
 .shore-links a {
@@ -1534,7 +1543,7 @@ footer.coast-end::before {
   border: 0;
   border-radius: 6px;
   color: #e6f4f8;
-  transition: transform 0.2s cubic-bezier(0.22, 0.75, 0.24, 1);
+  transition: transform 0.2s cubic-bezier(0.22, 0.75, 0.24, 1), opacity 0.2s ease;
 }
 
 .shore-links a svg {
@@ -1545,77 +1554,82 @@ footer.coast-end::before {
   transition: filter 0.22s ease, transform 0.22s cubic-bezier(0.22, 0.75, 0.24, 1);
 }
 
+/* Visually hidden inside link; live label displays in the shared inline .shore-readout slot */
 .shore-links a span {
   position: absolute;
-  left: 50%;
-  bottom: calc(100% + 10px);
-  z-index: 6;
-  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
-  padding: 5px 11px;
-  border-radius: 8px;
-  background: rgba(8, 31, 46, 0.96);
-  border: 1px solid color-mix(in srgb, var(--ic, var(--tide)) 48%, #285164);
-  box-shadow: 0 10px 24px rgba(1, 10, 18, 0.62);
-  color: #f6f5e6;
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.2;
-  opacity: 0;
-  transform: translateX(-50%) translateY(6px);
-  transition:
-    opacity 0.18s ease,
-    transform 0.2s cubic-bezier(0.22, 0.75, 0.24, 1);
 }
 
-.shore-links a span::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  width: 7px;
-  height: 7px;
-  background: rgba(8, 31, 46, 0.96);
-  border-right: 1px solid color-mix(in srgb, var(--ic, var(--tide)) 48%, #285164);
-  border-bottom: 1px solid color-mix(in srgb, var(--ic, var(--tide)) 48%, #285164);
-  transform: translate(-50%, -4px) rotate(45deg);
+.shore-links[data-has-active="true"] a:not([data-active="true"]) {
+  opacity: 0.56;
 }
 
-.shore-links a:first-child span {
-  left: 0;
-  transform: translateY(6px);
-}
-
-.shore-links a:first-child span::after {
-  left: 14px;
-}
-
-.shore-links a:hover,
-.shore-links a:focus-visible,
-.shore-links a:active {
+.shore-links a[data-active="true"],
+.shore-links a:focus-visible {
   text-decoration: none;
   transform: translateY(-2px);
   outline: none;
+  opacity: 1;
 }
 
-.shore-links a:hover svg,
-.shore-links a:focus-visible svg,
-.shore-links a:active svg {
-  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--ic, var(--tide)) 74%, transparent));
+.shore-links a[data-active="true"] svg,
+.shore-links a:focus-visible svg {
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--ic, var(--tide)) 76%, transparent));
   transform: scale(1.1);
 }
 
-.shore-links a:hover span,
-.shore-links a:focus-visible span,
-.shore-links a:active span {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
+.shore-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  height: 28px;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.24s cubic-bezier(0.22, 0.75, 0.24, 1);
 }
 
-.shore-links a:first-child:hover span,
-.shore-links a:first-child:focus-visible span,
-.shore-links a:first-child:active span {
-  transform: translateY(0);
+.shore-readout.is-entering,
+.shore-readout.is-shown {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.shore-readout.is-exiting {
+  opacity: 0;
+  transform: translateX(10px);
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+}
+
+.shore-readout-dash {
+  width: 18px;
+  height: 2px;
+  border-radius: 99px;
+  flex-shrink: 0;
+  background: var(--ic, var(--tide));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ic, var(--tide)) 70%, transparent);
+}
+
+.shore-readout-text {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #f6f5e6;
+  text-shadow: 0 1px 10px rgba(4, 18, 28, 0.8);
 }
 
 .shore-bottom {
@@ -1955,6 +1969,17 @@ footer.coast-end::before {
   .callout {
     padding: 16px;
     gap: 12px;
+  }
+  .shore-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .shore-readout {
+    height: 22px;
+  }
+  .shore-readout-text {
+    font-size: 13px;
   }
   .shore-links {
     gap: 10px 8px;

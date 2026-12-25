@@ -305,4 +305,140 @@
       hashEl.scrollIntoView();
     }
   }
+
+  // Smooth sequenced inline readout for footer icons (zero layout shift, no rapid flickering)
+  (function initShoreReadout() {
+    var nav = document.querySelector(".shore-links");
+    if (!nav || !nav.parentNode) return;
+    var links = nav.querySelectorAll("a");
+    if (!links.length) return;
+
+    var row = document.createElement("div");
+    row.className = "shore-row";
+    nav.parentNode.insertBefore(row, nav);
+    row.appendChild(nav);
+
+    var readout = document.createElement("div");
+    readout.className = "shore-readout";
+    readout.setAttribute("aria-live", "polite");
+    var dash = document.createElement("span");
+    dash.className = "shore-readout-dash";
+    var textEl = document.createElement("em");
+    textEl.className = "shore-readout-text";
+    readout.appendChild(dash);
+    readout.appendChild(textEl);
+    row.appendChild(readout);
+
+    var currentEl = null;
+    var pendingEl = null;
+    var phase = "idle"; // idle | entering | shown | exiting
+    var timer = null;
+    var intentTimer = null;
+
+    var ENTER_MS = 220;
+    var EXIT_MS = 165;
+    var INTENT_MS = 45;
+
+    function getMeta(el) {
+      var span = el.querySelector("span");
+      var label = span ? span.textContent.trim() : (el.getAttribute("aria-label") || "");
+      var ic = el.style.getPropertyValue("--ic").trim() || "#32e2cd";
+      return { label: label, color: ic };
+    }
+
+    function setVisualActive(el) {
+      for (var i = 0; i < links.length; i++) {
+        if (links[i] === el) {
+          links[i].setAttribute("data-active", "true");
+        } else {
+          links[i].removeAttribute("data-active");
+        }
+      }
+      if (el) {
+        nav.setAttribute("data-has-active", "true");
+      } else {
+        nav.removeAttribute("data-has-active");
+      }
+    }
+
+    function startEnter(el) {
+      currentEl = el;
+      var meta = getMeta(el);
+      readout.style.setProperty("--ic", meta.color);
+      textEl.textContent = meta.label;
+      readout.className = "shore-readout";
+      void readout.offsetWidth;
+      phase = "entering";
+      readout.className = "shore-readout is-entering";
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (pendingEl === currentEl) {
+          phase = "shown";
+          readout.className = "shore-readout is-shown";
+        } else {
+          startExit();
+        }
+      }, ENTER_MS);
+    }
+
+    function startExit() {
+      if (phase === "idle" || phase === "exiting") return;
+      phase = "exiting";
+      readout.className = "shore-readout is-exiting";
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        currentEl = null;
+        if (pendingEl) {
+          startEnter(pendingEl);
+        } else {
+          phase = "idle";
+          readout.className = "shore-readout";
+          textEl.textContent = "";
+        }
+      }, EXIT_MS);
+    }
+
+    function scheduleShow(el) {
+      pendingEl = el;
+      setVisualActive(el);
+      clearTimeout(intentTimer);
+      if (phase === "idle") {
+        intentTimer = setTimeout(function () {
+          if (pendingEl === el && phase === "idle") {
+            startEnter(el);
+          }
+        }, INTENT_MS);
+      } else if (phase === "shown" && currentEl !== el) {
+        startExit();
+      }
+      // If entering or exiting, wait cleanly for current animation to finish, then show latest pendingEl
+    }
+
+    function scheduleHide() {
+      pendingEl = null;
+      setVisualActive(null);
+      clearTimeout(intentTimer);
+      if (phase === "shown") {
+        startExit();
+      }
+    }
+
+    for (var i = 0; i < links.length; i++) {
+      (function (a) {
+        a.addEventListener("pointerenter", function () {
+          scheduleShow(a);
+        });
+        a.addEventListener("focus", function () {
+          scheduleShow(a);
+        });
+      })(links[i]);
+    }
+
+    nav.addEventListener("pointerleave", scheduleHide);
+    nav.addEventListener("focusout", function (ev) {
+      if (!nav.contains(ev.relatedTarget)) {
+        scheduleHide();
+      }
+    });
+  })();
 })();
