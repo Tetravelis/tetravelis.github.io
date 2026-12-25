@@ -1515,42 +1515,69 @@ footer.coast-end::before {
 .shore-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 22px;
+  align-items: center;
+  gap: 10px 14px;
   max-width: 820px;
 }
 
 .shore-links a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 32px;
-  padding: 2px 0;
+  gap: 0;
+  min-height: 36px;
+  padding: 4px 2px;
   background: none;
   border: 0;
   border-radius: 0;
-  color: #cfe3eb;
+  color: #e6f4f8;
   font-size: 14px;
   font-weight: 500;
-  transition: color 0.16s ease, transform 0.16s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .shore-links a svg {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
   color: var(--ic, var(--tide));
-  transition: filter 0.18s ease, transform 0.18s ease;
+  transition: filter 0.22s ease, transform 0.22s cubic-bezier(0.22, 0.75, 0.24, 1);
 }
 
-.shore-links a:hover {
+.shore-links a span {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  margin-left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width 0.28s cubic-bezier(0.22, 0.75, 0.24, 1),
+    opacity 0.2s ease,
+    margin-left 0.28s cubic-bezier(0.22, 0.75, 0.24, 1);
+}
+
+.shore-links a:hover,
+.shore-links a:focus-visible,
+.shore-links a:active {
   color: #ffffff;
   text-decoration: none;
   transform: translateY(-1px);
+  outline: none;
 }
 
-.shore-links a:hover svg {
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--ic, var(--tide)) 65%, transparent));
-  transform: scale(1.06);
+.shore-links a:hover svg,
+.shore-links a:focus-visible svg,
+.shore-links a:active svg {
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--ic, var(--tide)) 72%, transparent));
+  transform: scale(1.1);
+}
+
+.shore-links a:hover span,
+.shore-links a:focus-visible span,
+.shore-links a:active span {
+  max-width: 260px;
+  opacity: 1;
+  margin-left: 8px;
 }
 
 .shore-bottom {
@@ -1892,16 +1919,16 @@ footer.coast-end::before {
     gap: 12px;
   }
   .shore-links {
-    gap: 8px 16px;
+    gap: 10px 9px;
   }
   .shore-links a {
-    padding: 2px 0;
+    padding: 4px 0;
     font-size: 13.5px;
-    min-height: 30px;
+    min-height: 34px;
   }
   .shore-links a svg {
-    width: 17px;
-    height: 17px;
+    width: 22px;
+    height: 22px;
   }
 }
 
