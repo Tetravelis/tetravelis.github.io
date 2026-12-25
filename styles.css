@@ -447,6 +447,16 @@ header.coast-head {
   text-wrap: balance;
 }
 
+.discord-bloom {
+  background: linear-gradient(110deg, #8aa0ff 0%, #5865f2 48%, #3ba5ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 0 14px rgba(88, 101, 242, 0.52))
+    drop-shadow(0 0 28px rgba(59, 165, 255, 0.28));
+}
+
 .harbor-hero .lead {
   font-size: clamp(16.5px, 1.25vw, 19px);
   color: var(--ink-soft);
@@ -1615,6 +1625,20 @@ footer.coast-end::before {
 }
 
 @media (max-width: 560px) {
+  .coast-nav {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .coast-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .coast-nav a {
+    white-space: nowrap;
+  }
   body {
     font-size: 15.5px;
   }
