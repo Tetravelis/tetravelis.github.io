@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Service Status | Tetravelis</title>
-  <meta name="description" content="Live operational status, latency, and uptime history for Tetravelis Discord bots." />
+  <meta name="description" content="Live operational status, 90-day uptime history, maintenance log, and latency for Tetravelis Discord bots and Web Dashboard." />
   <meta name="theme-color" content="#071824" />
   <link rel="canonical" href="https://tetravelis.github.io/status.html" />
   <link rel="icon" href="favicon.ico" sizes="any" />
@@ -17,18 +17,18 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Tetravelis" />
   <meta property="og:title" content="Service Status | Tetravelis" />
-  <meta property="og:description" content="Live operational status, latency, and uptime history for Tetravelis Discord bots." />
+  <meta property="og:description" content="Live operational status, 90-day uptime history, maintenance log, and latency for Tetravelis Discord bots and Web Dashboard." />
   <meta property="og:url" content="https://tetravelis.github.io/status.html" />
   <meta property="og:image" content="https://tetravelis.github.io/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Service Status | Tetravelis" />
-  <meta name="twitter:description" content="Live operational status, latency, and uptime history for Tetravelis Discord bots." />
+  <meta name="twitter:description" content="Live operational status, 90-day uptime history, maintenance log, and latency for Tetravelis Discord bots and Web Dashboard." />
   <meta name="twitter:image" content="https://tetravelis.github.io/assets/og-card.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -74,47 +74,108 @@
     </div>
   </header>
 
-  <main>
-    <div class="at-ocean">
-      <div class="wrap status-page" style="padding-bottom: 10px;">
-        <div id="overall-banner" class="status-banner" style="position: relative; z-index: 1;">
-          <div class="status-banner-title">
-            <span id="overall-dot" class="status-dot"></span>
-            <span id="overall-text">Checking live service status...</span>
+  <main class="stv2-main">
+    <section class="at-ocean doc-mast stv2-mast">
+      <div class="wrap doc-mast-inner stv2-mast-inner">
+        <div id="overall-banner" class="stv2-hero operational" role="status" aria-live="polite">
+          <div class="stv2-hero-left">
+            <span id="overall-dot" class="stv2-hero-dot operational" aria-hidden="true"></span>
+            <div class="stv2-hero-copy">
+              <h1 id="overall-text">Checking live service status...</h1>
+              <p id="overall-summary" class="stv2-hero-sub">Collecting live health metrics from the Tetravelis fleet.</p>
+            </div>
           </div>
-          <div class="status-meta">
-            <span id="updated-at">Loading feed...</span>
+          <div class="stv2-hero-right">
+            <span id="updated-at" class="stv2-updated">Loading feed...</span>
             <button id="refresh-btn" class="btn-shore btn-shore-sm" type="button">Refresh</button>
           </div>
         </div>
-        <div id="stale-warning" class="status-stale" style="display:none; position: relative; z-index: 1;"></div>
+
+        <div id="stale-warning" class="status-stale" hidden></div>
+
+        <div class="charter-tabs stv2-tabs" role="tablist" aria-label="Status views">
+          <button id="tab-status" class="charter-tab active" type="button" role="tab" aria-selected="true" aria-controls="view-status">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span data-i18n="status.tabStatus">Status</span>
+            <span id="tab-active-badge" class="stv2-tab-badge" hidden></span>
+          </button>
+          <button id="tab-history" class="charter-tab" type="button" role="tab" aria-selected="false" aria-controls="view-history">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span data-i18n="status.tabHistory">Incident History</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap stv2-body">
+      <div id="view-status" role="tabpanel" aria-labelledby="tab-status">
+        <div id="active-notices" class="stv2-notices" hidden></div>
+
+        <section class="stv2-section" aria-labelledby="ledger-heading">
+          <div class="stv2-section-head">
+            <div>
+              <h2 id="ledger-heading" data-i18n="status.servicesTitle">System Status</h2>
+              <p class="section-sub" data-i18n="status.servicesSub">Automated checks run directly on the fleet and web platform. Private user and server data is never published.</p>
+            </div>
+            <div id="window-chip" class="stv2-window-chip" data-i18n="status.window90">90-day uptime</div>
+          </div>
+
+          <div id="services-ledger" class="stv2-groups">
+            <div class="empty-state" data-i18n="status.loadingServices">Loading services...</div>
+          </div>
+
+          <div id="status-legend" class="stv2-legend" aria-label="Status legend"></div>
+        </section>
+
+        <section class="stv2-section" aria-labelledby="recent-heading">
+          <div class="stv2-section-head">
+            <div>
+              <h2 id="recent-heading" data-i18n="status.recentTitle">Recent Updates</h2>
+              <p class="section-sub" data-i18n="status.recentSub">Latest resolved incidents and completed maintenance windows.</p>
+            </div>
+            <button id="open-history-btn" class="btn-link-arrow stv2-inline-btn" type="button">
+              <span data-i18n="status.viewHistory">View full history</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <div id="recent-updates" class="stv2-updates">
+            <div class="empty-state" data-i18n="status.noRecent">No recent incidents or maintenance windows recorded.</div>
+          </div>
+        </section>
+      </div>
+
+      <div id="view-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+        <section class="stv2-section" aria-labelledby="history-heading">
+          <div class="stv2-section-head">
+            <div>
+              <h2 id="history-heading" data-i18n="status.historyTitle">Incident &amp; Maintenance Log</h2>
+              <p class="section-sub" data-i18n="status.historySub">Chronological archive of incidents and maintenance windows over the last 90 days.</p>
+            </div>
+          </div>
+
+          <div class="stv2-filters">
+            <div class="stv2-filter-group" role="group" aria-label="Event type filter">
+              <button type="button" class="stv2-filter-btn active" data-kind="all" data-i18n="status.filterAll">All</button>
+              <button type="button" class="stv2-filter-btn" data-kind="incident" data-i18n="status.filterIncidents">Incidents</button>
+              <button type="button" class="stv2-filter-btn" data-kind="maintenance" data-i18n="status.filterMaintenance">Maintenance</button>
+            </div>
+            <label class="stv2-select-wrap">
+              <span class="sr-only" data-i18n="status.filterService">Service</span>
+              <select id="history-service-filter" class="stv2-select">
+                <option value="all">All services</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="history-timeline" class="stv2-timeline">
+            <div class="empty-state" data-i18n="status.loadingHistory">Loading history...</div>
+          </div>
+        </section>
       </div>
     </div>
-
-    <div class="wrap status-page" style="padding-top: 8px;">
-      <section>
-        <h2 data-i18n="status.servicesTitle">Services</h2>
-        <p class="section-sub" data-i18n="status.servicesSub">Automated heartbeats are collected directly from each running bot every 30 seconds and published to this public feed. No private user or server data is included.</p>
-        <div id="services-grid" class="status-grid">
-          <div class="empty-state" data-i18n="status.loadingServices">Loading services...</div>
-        </div>
-      </section>
-
-      <section>
-        <h2 data-i18n="status.activeTitle">Active incidents</h2>
-        <div id="active-incidents" class="incident-list">
-          <div class="empty-state" data-i18n="status.checkingIncidents">Checking active incidents...</div>
-        </div>
-      </section>
-
-      <section>
-        <h2 data-i18n="status.recentTitle">Recent resolved incidents</h2>
-        <div id="recent-incidents" class="incident-list">
-          <div class="empty-state" data-i18n="status.noRecent">No recent critical incidents in the recorded window.</div>
-        </div>
-      </section>
-    </div>
   </main>
+
+  <div id="stv2-popover" class="stv2-popover" role="tooltip" hidden></div>
 
   <footer class="coast-end">
     <svg class="shore-art" viewBox="0 0 1440 252" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -230,318 +291,47 @@
     window.TETRAVELIS_I18N = {
       en: {
         "meta.title": "Service Status | Tetravelis",
-        "status.servicesTitle": "Services",
-        "status.servicesSub": "Automated heartbeats are collected directly from each running bot every 30 seconds and published to this public feed. No private user or server data is included.",
+        "status.tabStatus": "Status",
+        "status.tabHistory": "Incident History",
+        "status.servicesTitle": "System Status",
+        "status.servicesSub": "Automated checks run directly on the fleet and web platform. Private user and server data is never published.",
+        "status.window90": "90-day uptime",
         "status.loadingServices": "Loading services...",
-        "status.activeTitle": "Active incidents",
-        "status.checkingIncidents": "Checking active incidents...",
-        "status.recentTitle": "Recent resolved incidents",
-        "status.noRecent": "No recent critical incidents in the recorded window."
+        "status.recentTitle": "Recent Updates",
+        "status.recentSub": "Latest resolved incidents and completed maintenance windows.",
+        "status.viewHistory": "View full history",
+        "status.noRecent": "No recent incidents or maintenance windows recorded.",
+        "status.historyTitle": "Incident & Maintenance Log",
+        "status.historySub": "Chronological archive of incidents and maintenance windows over the last 90 days.",
+        "status.filterAll": "All",
+        "status.filterIncidents": "Incidents",
+        "status.filterMaintenance": "Maintenance",
+        "status.filterService": "Service",
+        "status.loadingHistory": "Loading history..."
       },
       ru: {
         "meta.title": "Статус сервисов | Tetravelis",
-        "status.servicesTitle": "Сервисы",
-        "status.servicesSub": "Автоматические сигналы собираются напрямую с каждого работающего бота каждые 30 секунд и публикуются в эту открытую ленту. Личные данные пользователей и серверов сюда не попадают.",
+        "status.tabStatus": "Статус",
+        "status.tabHistory": "История событий",
+        "status.servicesTitle": "Состояние систем",
+        "status.servicesSub": "Автоматические проверки собираются напрямую с ботов и веб-платформы. Личные данные пользователей и серверов сюда не попадают.",
+        "status.window90": "История за 90 дней",
         "status.loadingServices": "Загрузка сервисов...",
-        "status.activeTitle": "Активные инциденты",
-        "status.checkingIncidents": "Проверка активных инцидентов...",
-        "status.recentTitle": "Недавние закрытые инциденты",
-        "status.noRecent": "За зафиксированный период критических инцидентов не было."
+        "status.recentTitle": "Недавние события",
+        "status.recentSub": "Последние закрытые инциденты и завершённые технические работы.",
+        "status.viewHistory": "Открыть полную историю",
+        "status.noRecent": "За зафиксированный период инцидентов и техработ не было.",
+        "status.historyTitle": "Журнал инцидентов и техработ",
+        "status.historySub": "Хронологический архив сбоев и технических окон за последние 90 дней.",
+        "status.filterAll": "Все",
+        "status.filterIncidents": "Инциденты",
+        "status.filterMaintenance": "Техработы",
+        "status.filterService": "Сервис",
+        "status.loadingHistory": "Загрузка истории..."
       }
     };
   </script>
   <script src="site.js"></script>
-  <script>
-    (function () {
-      const RAW_URL = "https://raw.githubusercontent.com/Tetravelis/tetravelis.github.io/status-data/status.json";
-      const API_URL = "https://api.github.com/repos/Tetravelis/tetravelis.github.io/contents/status.json?ref=status-data";
-      const ICONS = {
-        monitor: "assets/Monitor-Glyph.svg",
-        partners: "assets/Partners-Glyph.svg",
-        economy: "assets/Economy-Glyph.svg",
-        events: "assets/Events-Glyph.svg"
-      };
-      const BOT_META = {
-        monitor: { name: "Sivrek", role: "Monitor" },
-        economy: { name: "Avruni", role: "Economy" },
-        events: { name: "Iskivu", role: "Events" },
-        partners: { name: "Lynvok", role: "Partners" }
-      };
-      const COPY = {
-        en: {
-          status: { operational: "Operational", degraded: "Degraded", outage: "Outage", maintenance: "Maintenance" },
-          overall: {
-            operational: "All systems operational",
-            degraded: "Partial service degradation",
-            outage: "Major service outage",
-            maintenance: "Scheduled maintenance in progress"
-          },
-          desc: {
-            monitor: "Analytics, moderation, role hygiene, and channel tools",
-            partners: "Partnership tracking, scoring, and tier cards",
-            economy: "Server currency, progression, shop, and profiles",
-            events: "Event scheduling, RSVP, and seasonal workflows"
-          },
-          refresh: "Refresh",
-          loading: "Loading...",
-          updated: function (t) { return "Updated " + t; },
-          checking: "Checking live service status...",
-          feedLoad: "Loading feed...",
-          stale: function (m) { return "Status feed has not updated for " + m + " minutes. Monitoring data may be delayed."; },
-          noData: "No data yet",
-          uptime: "Uptime (7d):",
-          gateway: "Gateway:",
-          noActive: "No active incidents. All monitored services are healthy.",
-          noRecent: "No recent critical incidents in the recorded window.",
-          resolved: "Resolved",
-          investigating: "Investigating",
-          identified: "Identified",
-          infra: "Infrastructure",
-          startedAt: function (t) { return "Started " + t; },
-          resolvedAt: function (t) { return "Resolved " + t; },
-          errorTitle: "Unable to load live status feed",
-          errorSub: "Retrying shortly",
-          unknown: "unknown",
-          ago: function (n, u) { return n + u + " ago"; }
-        },
-        ru: {
-          status: { operational: "Работает", degraded: "Деградация", outage: "Сбой", maintenance: "Техработы" },
-          overall: {
-            operational: "Все системы работают",
-            degraded: "Частичная деградация",
-            outage: "Серьёзный сбой",
-            maintenance: "Идут плановые техработы"
-          },
-          desc: {
-            monitor: "Аналитика, модерация, гигиена ролей и управление каналами",
-            partners: "Учёт партнёрств, скоринг активности и уровни",
-            economy: "Валюта сервера, прогресс, магазин и профили",
-            events: "Расписание событий, запись и сезонные механики"
-          },
-          refresh: "Обновить",
-          loading: "Загрузка...",
-          updated: function (t) { return "Обновлено " + t; },
-          checking: "Проверяем состояние сервисов...",
-          feedLoad: "Загрузка ленты...",
-          stale: function (m) { return "Лента статуса не обновлялась " + m + " мин. Данные мониторинга могут запаздывать."; },
-          noData: "Пока нет данных",
-          uptime: "Аптайм (7д):",
-          gateway: "Пинг:",
-          noActive: "Активных инцидентов нет. Все отслеживаемые сервисы работают штатно.",
-          noRecent: "За зафиксированный период критических инцидентов не было.",
-          resolved: "Решён",
-          investigating: "Расследование",
-          identified: "Причина найдена",
-          infra: "Инфраструктура",
-          startedAt: function (t) { return "Начало: " + t; },
-          resolvedAt: function (t) { return "Закрыт: " + t; },
-          errorTitle: "Не удалось загрузить ленту статуса",
-          errorSub: "Повторная попытка скоро",
-          unknown: "неизвестно",
-          ago: function (n, u) {
-            const map = { s: " сек", m: " мин", h: " ч", d: " д" };
-            return n + (map[u] || u) + " назад";
-          }
-        }
-      };
-
-      let lastData = null;
-      let lastError = false;
-      let isLoading = false;
-
-      function lang() {
-        return (window.TetravelisLang && window.TetravelisLang.get()) || "en";
-      }
-
-      function t() {
-        return COPY[lang()] || COPY.en;
-      }
-
-      function escapeHtml(value) {
-        return String(value || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function relativeTime(iso) {
-        const c = t();
-        if (!iso) return c.unknown;
-        const diffSec = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 1000));
-        if (diffSec < 60) return c.ago(diffSec, "s");
-        const min = Math.round(diffSec / 60);
-        if (min < 60) return c.ago(min, "m");
-        const hrs = Math.round(min / 60);
-        if (hrs < 48) return c.ago(hrs, "h");
-        return c.ago(Math.round(hrs / 24), "d");
-      }
-
-      function renderBars(bars) {
-        const c = t();
-        const target = 30;
-        const list = Array.isArray(bars) ? bars.slice(-target) : [];
-        const pad = Math.max(0, target - list.length);
-        let html = "";
-        for (let i = 0; i < pad; i++) {
-          html += '<span class="status-bar" title="' + escapeHtml(c.noData) + '"></span>';
-        }
-        for (const b of list) {
-          const st = c.status[b.status] ? b.status : "";
-          const dt = b.ts ? new Date(b.ts * 1000).toLocaleString(lang() === "ru" ? "ru-RU" : "en-US") : "";
-          html += '<span class="status-bar ' + st + '" title="' + escapeHtml((c.status[st] || c.unknown) + (dt ? " | " + dt : "")) + '"></span>';
-        }
-        return html;
-      }
-
-      function renderIncidents(el, items, emptyText) {
-        const c = t();
-        if (!Array.isArray(items) || items.length === 0) {
-          el.innerHTML = '<div class="empty-state">' + escapeHtml(emptyText) + "</div>";
-          return;
-        }
-        el.innerHTML = items.map(function (inc) {
-          const pillClass = inc.status === "resolved" ? "operational" : (inc.severity === "CRITICAL" ? "outage" : "degraded");
-          const pillText = inc.status === "resolved" ? c.resolved : (inc.status === "investigating" ? c.investigating : c.identified);
-          const serviceName = inc.service ? (inc.service.charAt(0).toUpperCase() + inc.service.slice(1)) : c.infra;
-          const timePart = inc.resolved_at ? c.resolvedAt(relativeTime(inc.resolved_at)) : c.startedAt(relativeTime(inc.started_at));
-          return (
-            '<div class="incident-item">' +
-              '<div class="incident-item-main">' +
-                "<h3>" + escapeHtml(inc.code) + " &middot; " + escapeHtml(inc.title) + "</h3>" +
-                "<p>" + escapeHtml(serviceName) + " &middot; " + escapeHtml(timePart) + "</p>" +
-              "</div>" +
-              '<span class="status-pill ' + pillClass + '">' + escapeHtml(pillText) + "</span>" +
-            "</div>"
-          );
-        }).join("");
-      }
-
-      function renderStatus(data) {
-        const c = t();
-        const overall = c.overall[data.overall] ? data.overall : "degraded";
-        document.getElementById("overall-banner").className = "status-banner " + overall;
-        document.getElementById("overall-dot").className = "status-dot " + overall;
-        document.getElementById("overall-text").textContent = c.overall[overall];
-        document.getElementById("updated-at").textContent = c.updated(relativeTime(data.generated_at));
-
-        const ageMin = data.generated_at ? (Date.now() - Date.parse(data.generated_at)) / 60000 : 999;
-        const staleEl = document.getElementById("stale-warning");
-        if (ageMin > 12) {
-          staleEl.style.display = "block";
-          staleEl.textContent = c.stale(Math.round(ageMin));
-        } else {
-          staleEl.style.display = "none";
-        }
-
-        const grid = document.getElementById("services-grid");
-        grid.innerHTML = (data.services || []).map(function (svc) {
-          const st = c.status[svc.status] ? svc.status : "degraded";
-          const icon = ICONS[svc.id] || "assets/symbol.svg";
-          const desc = c.desc[svc.id] || svc.description || "";
-          const latency = typeof svc.latency_ms === "number" ? svc.latency_ms + " ms" : "n/a";
-          const uptime = typeof svc.uptime_pct === "number" ? svc.uptime_pct.toFixed(2) + "%" : "n/a";
-          return (
-            '<article class="port status-card ' + escapeHtml(svc.id) + '">' +
-              '<div class="status-card-head">' +
-                '<img src="' + icon + '" alt="' + escapeHtml(svc.name) + ' icon" />' +
-                (function () {
-                  const meta = BOT_META[svc.id];
-                  if (meta) {
-                    return '<h3 class="status-bot-title">' + escapeHtml(meta.name) + ' <span class="port-role">' + escapeHtml(meta.role) + "</span></h3>";
-                  }
-                  const parts = String(svc.name || "").split(" · ");
-                  if (parts.length === 2) {
-                    return '<h3 class="status-bot-title">' + escapeHtml(parts[0]) + ' <span class="port-role">' + escapeHtml(parts[1]) + "</span></h3>";
-                  }
-                  return "<h3>" + escapeHtml(svc.name) + "</h3>";
-                })() +
-                '<span class="status-pill ' + st + '">' + escapeHtml(c.status[st]) + "</span>" +
-              "</div>" +
-              "<p>" + escapeHtml(desc) + "</p>" +
-              '<div class="status-bars">' + renderBars(svc.bars) + "</div>" +
-              '<div class="status-metrics">' +
-                "<span>" + escapeHtml(c.uptime) + " <strong>" + escapeHtml(uptime) + "</strong></span>" +
-                "<span>" + escapeHtml(c.gateway) + " <strong>" + escapeHtml(latency) + "</strong></span>" +
-              "</div>" +
-            "</article>"
-          );
-        }).join("");
-
-        renderIncidents(document.getElementById("active-incidents"), data.active_incidents, c.noActive);
-        renderIncidents(document.getElementById("recent-incidents"), data.recent_incidents, c.noRecent);
-      }
-
-      function renderError() {
-        const c = t();
-        document.getElementById("overall-banner").className = "status-banner degraded";
-        document.getElementById("overall-dot").className = "status-dot degraded";
-        document.getElementById("overall-text").textContent = c.errorTitle;
-        document.getElementById("updated-at").textContent = c.errorSub;
-      }
-
-      function syncButton() {
-        const c = t();
-        const btn = document.getElementById("refresh-btn");
-        btn.disabled = isLoading;
-        btn.textContent = isLoading ? c.loading : c.refresh;
-      }
-
-      async function fetchJson(url, headers) {
-        const resp = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), {
-          cache: "no-store",
-          headers: headers || {}
-        });
-        if (!resp.ok) throw new Error("HTTP " + resp.status);
-        return await resp.json();
-      }
-
-      async function loadStatus() {
-        isLoading = true;
-        syncButton();
-        try {
-          let best = null;
-          const results = await Promise.allSettled([
-            fetchJson(RAW_URL),
-            fetchJson(API_URL, { Accept: "application/vnd.github.raw+json" })
-          ]);
-          for (const r of results) {
-            if (r.status === "fulfilled" && r.value && r.value.services) {
-              if (!best || Date.parse(r.value.generated_at || 0) > Date.parse(best.generated_at || 0)) {
-                best = r.value;
-              }
-            }
-          }
-          if (!best) throw new Error("Status feed unavailable");
-          lastData = best;
-          lastError = false;
-          renderStatus(best);
-        } catch (err) {
-          lastError = true;
-          renderError();
-        } finally {
-          isLoading = false;
-          syncButton();
-        }
-      }
-
-      window.addEventListener("tv:langchange", function () {
-        syncButton();
-        if (lastData) {
-          renderStatus(lastData);
-        } else if (lastError) {
-          renderError();
-        } else {
-          document.getElementById("overall-text").textContent = t().checking;
-          document.getElementById("updated-at").textContent = t().feedLoad;
-        }
-      });
-
-      document.getElementById("refresh-btn").addEventListener("click", loadStatus);
-      syncButton();
-      loadStatus();
-      setInterval(loadStatus, 60000);
-    })();
-  </script>
+  <script src="status.js"></script>
 </body>
 </html>
