@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "brand": "Tetravelis",
+  "generated_at": "2026-12-26T13:15:06.051391+00:00",
+  "overall": "operational",
+  "services": [
+    {
+      "id": "monitor",
+      "name": "Sivrek · Monitor",
+      "description": "Analytics, moderation, role hygiene, and channel tools",
+      "status": "operational",
+      "latency_ms": 15,
+      "uptime_pct": 100.0,
+      "last_heartbeat_at": "2026-12-26T13:14:38.565971+00:00",
+      "bars": [
+        {
+          "ts": 1797975306,
+          "status": "operational"
+        },
+        {
+          "ts": 1797986177,
+          "status": "operational"
+        },
+        {
+          "ts": 1797997048,
+          "status": "operational"
+        },
+        {
+          "ts": 1798007920,
+          "status": "operational"
+        },
+        {
+          "ts": 1798018792,
+          "status": "operational"
+        },
+        {
+          "ts": 1798029663,
+          "status": "operational"
+        },
+        {
+          "ts": 1798040536,
+          "status": "operational"
+        },
+        {
+          "ts": 1798051410,
+          "status": "operational"
+        },
+        {
+          "ts": 1798062283,
+          "status": "operational"
+        },
+        {
+          "ts": 1798073457,
+          "status": "operational"
+        },
+        {
+          "ts": 1798084328,
+          "status": "operational"
+        },
+        {
+          "ts": 1798095211,
+          "status": "operational"
+        },
+        {
+          "ts": 1798106083,
+          "status": "operational"
+        },
+        {
+          "ts": 1798116955,
+          "status": "operational"
+        },
+        {
+          "ts": 1798127827,
+          "status": "operational"
+        },
+        {
+          "ts": 1798138699,
+          "status": "operational"
+        },
+        {
+          "ts": 1798149569,
+          "status": "operational"
+        },
+        {
+          "ts": 1798160440,
+          "status": "operational"
+        },
+        {
+          "ts": 1798171310,
+          "status": "operational"
+        },
+        {
+          "ts": 1798182491,
+          "status": "operational"
+        },
+        {
+          "ts": 1798193362,
+          "status": "operational"
+        },
+        {
+          "ts": 1798204233,
+          "status": "operational"
+        },
+        {
+          "ts": 1798215103,
+          "status": "operational"
+        },
+        {
+          "ts": 1798225974,
+          "status": "operational"
+        },
+        {
+          "ts": 1798236844,
+          "status": "operational"
+        },
+        {
+          "ts": 1798246937,
+          "status": "operational"
+        },
+        {
+          "ts": 1798257808,
+          "status": "operational"
+        },
+        {
+          "ts": 1798268679,
+          "status": "operational"
+        },
+        {
+          "ts": 1798279551,
+          "status": "operational"
+        },
+        {
+          "ts": 1798290724,
+          "status": "operational"
+        }
+      ]
+    },
+    {
+      "id": "partners",
+      "name": "Lynvok · Partners",
+      "description": "Partnership tracking, scoring, and tier cards",
+      "status": "operational",
+      "latency_ms": 17,
+      "uptime_pct": 99.91,
+      "last_heartbeat_at": "2026-12-26T13:14:51.553264+00:00",
+      "bars": [
+        {
+          "ts": 1797975306,
+          "status": "operational"
+        },
+        {
+          "ts": 1797986177,
+          "status": "operational"
+        },
+        {
+          "ts": 1797997048,
+          "status": "operational"
+        },
+        {
+          "ts": 1798007920,
+          "status": "operational"
+        },
+        {
+          "ts": 1798018792,
+          "status": "operational"
+        },
+        {
+          "ts": 1798029663,
+          "status": "operational"
+        },
+        {
+          "ts": 1798040536,
+          "status": "operational"
+        },
+        {
+          "ts": 1798051410,
+          "status": "operational"
+        },
+        {
+          "ts": 1798062283,
+          "status": "operational"
+        },
+        {
+          "ts": 1798073457,
+          "status": "operational"
+        },
+        {
+          "ts": 1798084328,
+          "status": "operational"
+        },
+        {
+          "ts": 1798095211,
+          "status": "operational"
+        },
+        {
+          "ts": 1798106083,
+          "status": "operational"
+        },
+        {
+          "ts": 1798116955,
+          "status": "operational"
+        },
+        {
+          "ts": 1798127827,
+          "status": "operational"
+        },
+        {
+          "ts": 1798138699,
+          "status": "operational"
+        },
+        {
+          "ts": 1798149569,
+          "status": "operational"
+        },
+        {
+          "ts": 1798160440,
+          "status": "operational"
+        },
+        {
+          "ts": 1798171310,
+          "status": "operational"
+        },
+        {
+          "ts": 1798182491,
+          "status": "operational"
+        },
+        {
+          "ts": 1798193362,
+          "status": "operational"
+        },
+        {
+          "ts": 1798204233,
+          "status": "operational"
+        },
+        {
+          "ts": 1798215103,
+          "status": "operational"
+        },
+        {
+          "ts": 1798225974,
+          "status": "operational"
+        },
+        {
+          "ts": 1798236844,
+          "status": "degraded"
+        },
+        {
+          "ts": 1798246937,
+          "status": "degraded"
+        },
+        {
+          "ts": 1798257808,
+          "status": "operational"
+        },
+        {
+          "ts": 1798268679,
+          "status": "operational"
+        },
+        {
+          "ts": 1798279551,
+          "status": "operational"
+        },
+        {
+          "ts": 1798290724,
+          "status": "operational"
+        }
+      ]
+    },
+    {
+      "id": "economy",
+      "name": "Avruni · Economy",
+      "description": "Server currency, progression, shop, and profiles",
+      "status": "operational",
+      "latency_ms": 22,
+      "uptime_pct": 100.0,
+      "last_heartbeat_at": "2026-12-26T13:14:58.372279+00:00",
+      "bars": [
+        {
+          "ts": 1797975306,
+          "status": "operational"
+        },
+        {
+          "ts": 1797986177,
+          "status": "operational"
+        },
+        {
+          "ts": 1797997048,
+          "status": "operational"
+        },
+        {
+          "ts": 1798007920,
+          "status": "operational"
+        },
+        {
+          "ts": 1798018792,
+          "status": "operational"
+        },
+        {
+          "ts": 1798029663,
+          "status": "operational"
+        },
+        {
+          "ts": 1798040536,
+          "status": "operational"
+        },
+        {
+          "ts": 1798051410,
+          "status": "operational"
+        },
+        {
+          "ts": 1798062283,
+          "status": "operational"
+        },
+        {
+          "ts": 1798073457,
+          "status": "operational"
+        },
+        {
+          "ts": 1798084328,
+          "status": "operational"
+        },
+        {
+          "ts": 1798095211,
+          "status": "operational"
+        },
+        {
+          "ts": 1798106083,
+          "status": "operational"
+        },
+        {
+          "ts": 1798116955,
+          "status": "operational"
+        },
+        {
+          "ts": 1798127827,
+          "status": "operational"
+        },
+        {
+          "ts": 1798138699,
+          "status": "operational"
+        },
+        {
+          "ts": 1798149569,
+          "status": "operational"
+        },
+        {
+          "ts": 1798160440,
+          "status": "operational"
+        },
+        {
+          "ts": 1798171310,
+          "status": "operational"
+        },
+        {
+          "ts": 1798182491,
+          "status": "operational"
+        },
+        {
+          "ts": 1798193362,
+          "status": "operational"
+        },
+        {
+          "ts": 1798204233,
+          "status": "operational"
+        },
+        {
+          "ts": 1798215103,
+          "status": "operational"
+        },
+        {
+          "ts": 1798225974,
+          "status": "operational"
+        },
+        {
+          "ts": 1798236844,
+          "status": "operational"
+        },
+        {
+          "ts": 1798246937,
+          "status": "operational"
+        },
+        {
+          "ts": 1798257808,
+          "status": "operational"
+        },
+        {
+          "ts": 1798268679,
+          "status": "operational"
+        },
+        {
+          "ts": 1798279551,
+          "status": "operational"
+        },
+        {
+          "ts": 1798290724,
+          "status": "operational"
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "name": "Iskivu · Events",
+      "description": "Event scheduling, RSVP, and seasonal workflows",
+      "status": "operational",
+      "latency_ms": 15,
+      "uptime_pct": 100.0,
+      "last_heartbeat_at": "2026-12-26T13:14:37.707924+00:00",
+      "bars": [
+        {
+          "ts": 1797975306,
+          "status": "operational"
+        },
+        {
+          "ts": 1797986177,
+          "status": "operational"
+        },
+        {
+          "ts": 1797997048,
+          "status": "operational"
+        },
+        {
+          "ts": 1798007920,
+          "status": "operational"
+        },
+        {
+          "ts": 1798018792,
+          "status": "operational"
+        },
+        {
+          "ts": 1798029663,
+          "status": "operational"
+        },
+        {
+          "ts": 1798040536,
+          "status": "operational"
+        },
+        {
+          "ts": 1798051410,
+          "status": "operational"
+        },
+        {
+          "ts": 1798062283,
+          "status": "operational"
+        },
+        {
+          "ts": 1798073457,
+          "status": "operational"
+        },
+        {
+          "ts": 1798084328,
+          "status": "operational"
+        },
+        {
+          "ts": 1798095211,
+          "status": "operational"
+        },
+        {
+          "ts": 1798106083,
+          "status": "operational"
+        },
+        {
+          "ts": 1798116955,
+          "status": "operational"
+        },
+        {
+          "ts": 1798127827,
+          "status": "operational"
+        },
+        {
+          "ts": 1798138699,
+          "status": "operational"
+        },
+        {
+          "ts": 1798149569,
+          "status": "operational"
+        },
+        {
+          "ts": 1798160440,
+          "status": "operational"
+        },
+        {
+          "ts": 1798171310,
+          "status": "operational"
+        },
+        {
+          "ts": 1798182491,
+          "status": "operational"
+        },
+        {
+          "ts": 1798193362,
+          "status": "operational"
+        },
+        {
+          "ts": 1798204233,
+          "status": "operational"
+        },
+        {
+          "ts": 1798215103,
+          "status": "operational"
+        },
+        {
+          "ts": 1798225974,
+          "status": "operational"
+        },
+        {
+          "ts": 1798236844,
+          "status": "operational"
+        },
+        {
+          "ts": 1798246937,
+          "status": "operational"
+        },
+        {
+          "ts": 1798257808,
+          "status": "operational"
+        },
+        {
+          "ts": 1798268679,
+          "status": "operational"
+        },
+        {
+          "ts": 1798279551,
+          "status": "operational"
+        },
+        {
+          "ts": 1798290724,
+          "status": "operational"
+        }
+      ]
+    }
+  ],
+  "active_incidents": [],
+  "recent_incidents": [
+    {
+      "code": "INC-0002",
+      "service": "partners",
+      "severity": "CRITICAL",
+      "status": "resolved",
+      "started_at": "2026-12-25T22:13:59.993810+00:00",
+      "resolved_at": "2026-12-25T22:22:41.068835+00:00",
+      "title": "Service response delayed"
+    }
+  ]
+}
