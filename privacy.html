@@ -194,10 +194,10 @@
             <p>Depending on the application and the modules enabled by a server's administrators, our bots only store the minimum data received through the Discord API or supplied directly by you:</p>
             <ul>
               <li><strong>Identifiers:</strong> Discord server IDs (<code>guild_id</code>), user IDs (<code>user_id</code>), channel IDs, role IDs, message IDs, and interaction IDs.</li>
-              <li><strong>Public profile fields:</strong> username, display name, avatar hash, server roles, and membership details (such as join date) where needed for cards, rosters, or moderation context.</li>
+              <li><strong>Public profile fields:</strong> username, display name, avatar hash, server roles, and membership details (such as join date) where needed for cards, rosters, or moderation context. Public Lynvok partner cards display the assigned representative's display name and avatar from the host server.</li>
               <li><strong>Server configuration:</strong> settings chosen by server staff, including log channels, thresholds, language preferences, whitelists, and partnership tiers.</li>
               <li><strong>Command and audit records:</strong> command usage metadata, moderation cases, and action logs triggered by bot workflows so staff can review history and resolve errors.</li>
-              <li><strong>Feature records:</strong> virtual currency balances, inventories, XP and levels, partner activity metrics, event registrations, and tournament standings.</li>
+              <li><strong>Feature records:</strong> virtual currency balances, inventories, XP and levels, aggregate server-level partner activity metrics, event registrations, and tournament standings.</li>
               <li><strong>User-supplied content:</strong> text you intentionally submit to a bot command, such as a partner description, event title, bug report, suggestion, or support note.</li>
             </ul>
             <p>Never send passwords, authentication codes, or personal Discord tokens to any bot or support channel.</p>
@@ -218,7 +218,7 @@
               <li><strong>Server audit logs:</strong> recording edited or deleted messages to a server's configured log channel, only when administrators enable logging.</li>
               <li><strong>Activity and support flows:</strong> updating message counters or handling text submitted to support, event, or partnership forms.</li>
             </ul>
-            <p>Outside these scenarios, message content is checked in memory and immediately discarded without archiving ordinary chat history. Where storage is necessary, it is limited to the feature's purpose and the retention periods in section 7.</p>
+            <p>Outside these scenarios, message content is checked in memory and immediately discarded without archiving ordinary chat history. Where storage is necessary, it is limited to the feature's purpose and the retention periods in section 7. <strong>Lynvok (Partners)</strong> operates through slash commands only and does not use the Discord Message Content Intent.</p>
             <div class="callout callout-beacon">
               <span class="callout-icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -233,13 +233,13 @@
 
           <section class="doc-section" id="voice">
             <h2>Voice and presence</h2>
-            <p>Applications may read voice channel join, leave, and move events to power features such as temporary voice rooms or voice activity metrics. <strong>Voice audio and conversations are never recorded or transcribed.</strong></p>
+            <p>Applications may read voice channel join, leave, and move events to power features such as temporary voice rooms or voice activity metrics. <strong>Voice audio and conversations are never recorded or transcribed.</strong> In <strong>Lynvok (Partners)</strong>, voice scoring runs only after explicit bilateral consent (<code>/network allow</code>), checks active unmuted presence solely in memory across 60-second ticks, and stores only aggregate server-level PTS totals without persisting per-user voice logs.</p>
             <p>Unless a specific feature explicitly requires it and is enabled by server staff, our bots do not track individual online status, games played, or presence history.</p>
           </section>
 
           <section class="doc-section" id="third-parties">
             <h2>Automated actions and third parties</h2>
-            <p>Automated rules (such as moderation thresholds, anti-spam checks, or reputation decay) act strictly according to server administrator settings. If you believe an automated action was made in error, contact the server's staff or reach us using section 12.</p>
+            <p>Automated rules (such as moderation thresholds, anti-spam checks, or reputation decay) act strictly according to server administrator settings. In Lynvok, cross-server links require explicit bilateral consent (<code>/network allow</code>, <code>/network confirm</code>, and instant <code>/network revoke</code>), with zero cross-server user profiling; owner DM alerts are sent only when explicitly opted in via <code>notify_owner</code>, and external partner owners never receive internal host audit-log reasons. If you believe an automated action was made in error, contact the server's staff or reach us using section 12.</p>
             <p>Data is handled only by the infrastructure providers required to operate Tetravelis:</p>
             <ul>
               <li><strong>Discord:</strong> API access, message delivery, OAuth2 sign-in (<code>identify</code> and <code>guilds</code> scopes) for the Web Dashboard, and slash command interactions.</li>
@@ -272,7 +272,12 @@
                   <tr>
                     <td>Server settings &amp; whitelists</td>
                     <td>Enabled modules, log channel IDs, limits, role mappings, and whitelists.</td>
-                    <td>While the bot is on the server; deleted within 30 days after removal.</td>
+                    <td>While the bot is on the server; automatically deleted 30 days after removal.</td>
+                  </tr>
+                  <tr>
+                    <td>Temporary partner records</td>
+                    <td>Activity deduplication receipts, announcement logs, and expired/ended partnership invitations.</td>
+                    <td>Automatically pruned after 90 days (30 days for expired invitations; 24 hours for message cooldowns).</td>
                   </tr>
                   <tr>
                     <td>Operational audit logs</td>
@@ -313,13 +318,13 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
               </span>
               <div>
-                <div class="callout-title">Self-service commands in Sivrek (Monitor)</div>
+                <div class="callout-title">Self-service commands in Sivrek (Monitor) and Lynvok (Partners)</div>
                 <div class="cmd-row">
                   <code>/privacy info</code>
                   <code>/privacy export</code>
                   <code>/privacy delete</code>
                 </div>
-                <p><strong>Export</strong> delivers a private JSON file containing your stored records across all four bots (limited to once every 10 minutes). <strong>Delete</strong> asks for explicit button confirmation, then permanently deletes personal profile, balance, inventory, progress, preference, and activity records. Shared integrity records (moderation cases, transaction ledgers, bug/suggestion entries, and audit/incident rows) have your <code>user_id</code> and display name anonymized to <code>[deleted]</code>, <code>0</code>, or <code>NULL</code> so server ledgers remain consistent.</p>
+                <p><strong>Export</strong> delivers a private JSON file containing your stored records across all four bots and multi-server partner registries (limited to once every 10 minutes). <strong>Delete</strong> asks for explicit button confirmation, then permanently deletes personal profile, balance, inventory, progress, preference, and activity records. Shared integrity records (moderation cases, transaction ledgers, bug/suggestion entries, support cases, and audit/incident rows) have your <code>user_id</code>, display name, and support-ticket free text anonymized to <code>[deleted]</code>, <code>0</code>, or <code>NULL</code> so server ledgers remain consistent.</p>
               </div>
             </div>
             <p>For server-wide deletion, correction requests, or if you no longer share a server with our bots, contact <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a> or open a request in the <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">Tetravelis Support Server</a>. Please include:</p>
@@ -569,10 +574,10 @@
               <p>Depending on the application and the modules enabled by a server's administrators, our bots only store the minimum data received through the Discord API or supplied directly by you:</p>
               <ul>
                 <li><strong>Identifiers:</strong> Discord server IDs (<code>guild_id</code>), user IDs (<code>user_id</code>), channel IDs, role IDs, message IDs, and interaction IDs.</li>
-                <li><strong>Public profile fields:</strong> username, display name, avatar hash, server roles, and membership details (such as join date) where needed for cards, rosters, or moderation context.</li>
+                <li><strong>Public profile fields:</strong> username, display name, avatar hash, server roles, and membership details (such as join date) where needed for cards, rosters, or moderation context. Public Lynvok partner cards display the assigned representative's display name and avatar from the host server.</li>
                 <li><strong>Server configuration:</strong> settings chosen by server staff, including log channels, thresholds, language preferences, whitelists, and partnership tiers.</li>
                 <li><strong>Command and audit records:</strong> command usage metadata, moderation cases, and action logs triggered by bot workflows so staff can review history and resolve errors.</li>
-                <li><strong>Feature records:</strong> virtual currency balances, inventories, XP and levels, partner activity metrics, event registrations, and tournament standings.</li>
+                <li><strong>Feature records:</strong> virtual currency balances, inventories, XP and levels, aggregate server-level partner activity metrics, event registrations, and tournament standings.</li>
                 <li><strong>User-supplied content:</strong> text you intentionally submit to a bot command, such as a partner description, event title, bug report, suggestion, or support note.</li>
               </ul>
               <p>Never send passwords, authentication codes, or personal Discord tokens to any bot or support channel.</p>
@@ -597,7 +602,7 @@
                 <li><strong>Server audit logs:</strong> recording edited or deleted messages to a server's configured log channel, only when administrators enable logging.</li>
                 <li><strong>Activity and support flows:</strong> updating message counters or handling text submitted to support, event, or partnership forms.</li>
               </ul>
-              <p>Outside these scenarios, message content is checked in memory and immediately discarded without archiving ordinary chat history. Where storage is necessary, it is limited to the feature's purpose and the retention periods in section 7.</p>
+              <p>Outside these scenarios, message content is checked in memory and immediately discarded without archiving ordinary chat history. Where storage is necessary, it is limited to the feature's purpose and the retention periods in section 7. <strong>Lynvok (Partners)</strong> operates through slash commands only and does not use the Discord Message Content Intent.</p>
               <div class="callout callout-beacon">
                 <span class="callout-icon" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -614,7 +619,7 @@
             id: "voice",
             title: "Voice and presence",
             html: `
-              <p>Applications may read voice channel join, leave, and move events to power features such as temporary voice rooms or voice activity metrics. <strong>Voice audio and conversations are never recorded or transcribed.</strong></p>
+              <p>Applications may read voice channel join, leave, and move events to power features such as temporary voice rooms or voice activity metrics. <strong>Voice audio and conversations are never recorded or transcribed.</strong> In <strong>Lynvok (Partners)</strong>, voice scoring runs only after explicit bilateral consent (<code>/network allow</code>), checks active unmuted presence solely in memory across 60-second ticks, and stores only aggregate server-level PTS totals without persisting per-user voice logs.</p>
               <p>Unless a specific feature explicitly requires it and is enabled by server staff, our bots do not track individual online status, games played, or presence history.</p>
             `
           },
@@ -622,7 +627,7 @@
             id: "third-parties",
             title: "Automated actions and third parties",
             html: `
-              <p>Automated rules (such as moderation thresholds, anti-spam checks, or reputation decay) act strictly according to server administrator settings. If you believe an automated action was made in error, contact the server's staff or reach us using section 12.</p>
+              <p>Automated rules (such as moderation thresholds, anti-spam checks, or reputation decay) act strictly according to server administrator settings. In Lynvok, cross-server links require explicit bilateral consent (<code>/network allow</code>, <code>/network confirm</code>, and instant <code>/network revoke</code>), with zero cross-server user profiling; owner DM alerts are sent only when explicitly opted in via <code>notify_owner</code>, and external partner owners never receive internal host audit-log reasons. If you believe an automated action was made in error, contact the server's staff or reach us using section 12.</p>
               <p>Data is handled only by the infrastructure providers required to operate Tetravelis:</p>
               <ul>
                 <li><strong>Discord:</strong> API access, message delivery, OAuth2 sign-in (<code>identify</code> and <code>guilds</code> scopes) for the Web Dashboard, and slash command interactions.</li>
@@ -700,13 +705,13 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                 </span>
                 <div>
-                  <div class="callout-title">Self-service commands in Sivrek (Monitor)</div>
+                  <div class="callout-title">Self-service commands in Sivrek (Monitor) and Lynvok (Partners)</div>
                   <div class="cmd-row">
                     <code>/privacy info</code>
                     <code>/privacy export</code>
                     <code>/privacy delete</code>
                   </div>
-                  <p><strong>Export</strong> delivers a private JSON file containing your stored records across all four bots (limited to once every 10 minutes). <strong>Delete</strong> asks for explicit button confirmation, then permanently deletes personal profile, balance, inventory, progress, preference, and activity records. Shared integrity records (moderation cases, transaction ledgers, bug/suggestion entries, and audit/incident rows) have your <code>user_id</code> and display name anonymized to <code>[deleted]</code>, <code>0</code>, or <code>NULL</code> so server ledgers remain consistent.</p>
+                  <p><strong>Export</strong> delivers a private JSON file containing your stored records across all four bots and multi-server partner registries (limited to once every 10 minutes). <strong>Delete</strong> asks for explicit button confirmation, then permanently deletes personal profile, balance, inventory, progress, preference, and activity records. Shared integrity records (moderation cases, transaction ledgers, bug/suggestion entries, support cases, and audit/incident rows) have your <code>user_id</code>, display name, and support-ticket free text anonymized to <code>[deleted]</code>, <code>0</code>, or <code>NULL</code> so server ledgers remain consistent.</p>
                 </div>
               </div>
               <p>For server-wide deletion, correction requests, or if you no longer share a server with our bots, contact <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a> or open a request in the <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">Tetravelis Support Server</a>. Please include:</p>
@@ -813,10 +818,10 @@
               <p>В зависимости от приложения и модулей, включённых администраторами сервера, боты хранят только минимальный объём данных из Discord API или переданных вами напрямую:</p>
               <ul>
                 <li><strong>Идентификаторы:</strong> ID серверов (<code>guild_id</code>), пользователей (<code>user_id</code>), каналов, ролей, сообщений и взаимодействий.</li>
-                <li><strong>Публичные поля профиля:</strong> имя пользователя, отображаемое имя, хеш аватара, роли на сервере и дата вступления, если это нужно для карточек, составов или модерации.</li>
+                <li><strong>Публичные поля профиля:</strong> имя пользователя, отображаемое имя, хеш аватара, роли на сервере и дата вступления, если это нужно для карточек, составов или модерации. На публичных карточках партнёров Lynvok отображаются имя и аватар назначенного представителя с хост-сервера.</li>
                 <li><strong>Настройки сервера:</strong> параметры, выбранные администрацией (каналы логов, лимиты, язык, белые списки и уровни партнёрств).</li>
                 <li><strong>Команды и аудит:</strong> метаданные использования команд, кейсы модерации и записи аудита, необходимые для контроля истории и разбора ошибок.</li>
-                <li><strong>Игровые и рабочие данные:</strong> балансы виртуальной валюты, инвентарь, опыт и уровни, статистика партнёрств, записи на события и турнирные таблицы.</li>
+                <li><strong>Игровые и рабочие данные:</strong> балансы виртуальной валюты, инвентарь, опыт и уровни, агрегированная статистика активности партнёрских серверов, записи на события и турнирные таблицы.</li>
                 <li><strong>Текст от пользователя:</strong> содержимое, которое вы сами отправляете в команду (описание партнёрства, название события, баг-репорт, предложение или заметка в поддержку).</li>
               </ul>
               <p>Никогда не отправляйте пароли, коды подтверждения или личные токены Discord ботам или в каналы поддержки.</p>
@@ -841,7 +846,7 @@
                 <li><strong>Журнал аудита сервера:</strong> запись изменённых и удалённых сообщений в настроенный канал логов, только если администрация включила логирование.</li>
                 <li><strong>Активность и формы:</strong> обновление счётчиков активности и обработка текстов, отправленных в формы поддержки, событий или партнёрств.</li>
               </ul>
-              <p>Вне этих сценариев содержимое сообщений проверяется в памяти и сразу отбрасывается без архивирования обычной переписки. Если сохранение нужно, оно ограничено назначением функции и сроками из раздела 7.</p>
+              <p>Вне этих сценариев содержимое сообщений проверяется в памяти и сразу отбрасывается без архивирования обычной переписки. Если сохранение нужно, оно ограничено назначением функции и сроками из раздела 7. <strong>Lynvok (Партнёрства)</strong> работает исключительно через slash-команды и не использует Discord Message Content Intent.</p>
               <div class="callout callout-beacon">
                 <span class="callout-icon" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -858,7 +863,7 @@
             id: "voice",
             title: "Голос и статус",
             html: `
-              <p>Приложения могут использовать события входа, выхода и перемещения в голосовых каналах для временных комнат или учёта голосовой активности. <strong>Голосовой звук и разговоры никогда не записываются и не расшифровываются.</strong></p>
+              <p>Приложения могут использовать события входа, выхода и перемещения в голосовых каналах для временных комнат или учёта голосовой активности. <strong>Голосовой звук и разговоры никогда не записываются и не расшифровываются.</strong> В <strong>Lynvok (Партнёрства)</strong> подсчёт голосовой активности включается только после явного двустороннего согласия (<code>/network allow</code>), проверяет активных участников без мута исключительно в памяти по 60-секундным интервалам и сохраняет только суммарные очки PTS на сервер без записи личных голосовых журналов.</p>
               <p>Если конкретная функция не требует этого напрямую и не включена администрацией, боты не отслеживают онлайн-статус, запущенные игры и историю присутствия.</p>
             `
           },
@@ -866,7 +871,7 @@
             id: "third-parties",
             title: "Автоматические действия и третьи лица",
             html: `
-              <p>Автоматические правила (пороги модерации, анти-спам или затухание репутации) срабатывают строго по настройкам администрации сервера. Если вы считаете действие ошибочным, свяжитесь со стаффом сервера или с нами по контактам из раздела 12.</p>
+              <p>Автоматические правила (пороги модерации, анти-спам или затухание репутации) срабатывают строго по настройкам администрации сервера. В Lynvok межсерверные связи требуют явного двустороннего согласия (<code>/network allow</code>, <code>/network confirm</code> и мгновенного отзыва через <code>/network revoke</code>) без профилирования пользователей между серверами; уведомления владельцу в ЛС отправляются только при явном согласии (<code>notify_owner</code>), а внутренние причины из журнала аудита хоста никогда не передаются внешнему владельцу партнёрского сервера. Если вы считаете действие ошибочным, свяжитесь со стаффом сервера или с нами по контактам из раздела 12.</p>
               <p>Данные проходят только через инфраструктуру, необходимую для работы Tetravelis:</p>
               <ul>
                 <li><strong>Discord:</strong> доступ к API, доставка сообщений, авторизация OAuth2 (<code>identify</code> и <code>guilds</code>) для веб-панели и обработка slash-команд.</li>
@@ -901,7 +906,12 @@
                     <tr>
                       <td>Настройки и белые списки</td>
                       <td>Включённые модули, ID каналов логов, лимиты, привязки ролей и белые списки.</td>
-                      <td>Пока бот на сервере; удаляются в течение 30 дней после удаления бота.</td>
+                      <td>Пока бот на сервере; автоматически удаляются через 30 дней после удаления бота.</td>
+                    </tr>
+                    <tr>
+                      <td>Временные записи партнёрств</td>
+                      <td>Квитанции дедупликации активности, журнал объявлений и истёкшие/завершённые приглашения.</td>
+                      <td>Автоочистка через 90 дней (30 дней для истёкших приглашений; 24 часа для кулдаунов сообщений).</td>
                     </tr>
                     <tr>
                       <td>Операционный аудит</td>
@@ -944,13 +954,13 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                 </span>
                 <div>
-                  <div class="callout-title">Команды самообслуживания в Sivrek (Мониторинг)</div>
+                  <div class="callout-title">Команды самообслуживания в Sivrek (Мониторинг) и Lynvok (Партнёрства)</div>
                   <div class="cmd-row">
                     <code>/privacy info</code>
                     <code>/privacy export</code>
                     <code>/privacy delete</code>
                   </div>
-                  <p><strong>Export</strong> отправляет приватный JSON-файл с вашими записями по всем четырём ботам (не чаще одного раза в 10 минут). <strong>Delete</strong> запрашивает подтверждение кнопкой и полностью удаляет профили, балансы, инвентарь, прогресс, предпочтения и историю активности. В общих журналах целостности (кейсы модерации, реестры транзакций, баг-репорты, предложения, аудит и инциденты) ваш <code>user_id</code> и отображаемое имя обезличиваются (<code>[deleted]</code>, <code>0</code> или <code>NULL</code>), чтобы история сервера оставалась согласованной.</p>
+                  <p><strong>Export</strong> отправляет приватный JSON-файл с вашими записями по всем четырём ботам и отдельным реестрам партнёров (не чаще одного раза в 10 минут). <strong>Delete</strong> запрашивает подтверждение кнопкой и полностью удаляет профили, балансы, инвентарь, прогресс, предпочтения и историю активности. В общих журналах целостности (кейсы модерации, реестры транзакций, баг-репорты, предложения, обращения поддержки, аудит и инциденты) ваш <code>user_id</code>, отображаемое имя и текст обращения обезличиваются (<code>[deleted]</code>, <code>0</code> или <code>NULL</code>), чтобы история сервера оставалась согласованной.</p>
                 </div>
               </div>
               <p>Для полного удаления данных сервера, исправления записей или если вы больше не состоите на серверах с нашими ботами, напишите на <a href="mailto:tetravelis@gmail.com">tetravelis@gmail.com</a> или обратитесь на <a href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener">сервер поддержки Tetravelis</a>. Укажите:</p>
