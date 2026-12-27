@@ -29,12 +29,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://tetravelis.github.io/status.html#webpage",
+      "url": "https://tetravelis.github.io/status.html",
+      "name": "Service Status | Tetravelis",
+      "description": "Live operational status, 90-day uptime history, incident timelines, maintenance log, and latency for Tetravelis Discord bots and Web Dashboard.",
+      "isPartOf": { "@id": "https://tetravelis.github.io/#website" },
+      "publisher": { "@id": "https://tetravelis.github.io/#organization" }
+    }
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="coast-head">
     <div class="wrap coast-bar">
-      <a class="coast-brand-link" href="index.html" aria-label="Tetravelis home">
+      <a class="coast-brand-link" href="./" aria-label="Tetravelis home">
         <img src="assets/brand.svg" alt="Tetravelis" class="coast-brand" />
       </a>
       <span class="coast-wake" aria-hidden="true">
@@ -60,7 +72,7 @@
         </svg>
       </span>
       <nav class="coast-nav" aria-label="Primary navigation">
-        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="./" data-i18n="nav.home">Home</a>
         <a href="status.html" class="active" data-i18n="nav.status">Status</a>
         <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
         <a href="terms.html" data-i18n="nav.terms">Terms</a>
@@ -82,8 +94,8 @@
             <div class="st-banner-left">
               <span id="overall-icon" class="st-banner-icon operational" aria-hidden="true"></span>
               <div class="st-banner-copy">
-                <h1 id="overall-text">Checking live service status...</h1>
-                <p id="overall-summary" class="st-banner-sub">Collecting live health metrics from the Tetravelis fleet.</p>
+                <h1 id="overall-text">Tetravelis Service Status</h1>
+                <p id="overall-summary" class="st-banner-sub">Live availability, 90-day uptime history, incidents, and maintenance windows for Sivrek, Avruni, Iskivu, Lynvok, and the Web Dashboard.</p>
               </div>
             </div>
             <div class="st-banner-right">
@@ -136,12 +148,13 @@
               <button type="button" class="st-filter-btn" data-kind="incident" data-i18n="status.filterIncidents">Incidents</button>
               <button type="button" class="st-filter-btn" data-kind="maintenance" data-i18n="status.filterMaintenance">Maintenance</button>
             </div>
-            <label class="st-select-wrap">
-              <span class="sr-only" data-i18n="status.filterService">Service</span>
-              <select id="history-service-filter" class="st-select">
-                <option value="all">All services</option>
-              </select>
-            </label>
+            <div class="st-dropdown" id="history-service-dropdown">
+              <button type="button" class="st-dropdown-btn" id="history-service-btn" aria-haspopup="listbox" aria-expanded="false">
+                <span class="st-dropdown-label" id="history-service-label">All services</span>
+                <svg class="st-dropdown-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="st-dropdown-menu" id="history-service-menu" role="listbox" hidden></div>
+            </div>
           </div>
 
           <div id="history-timeline" class="st-hist-timeline">

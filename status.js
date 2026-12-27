@@ -167,8 +167,8 @@
       remaining: function (d) { return d + " remaining"; },
       notFoundTitle: "Event not found",
       notFoundBody: "This incident or maintenance window is outside the 90-day archive or no longer exists.",
-      errorTitle: "Unable to load live status feed",
-      errorSub: "Retrying shortly. Check again in a moment.",
+      errorTitle: "Status unavailable",
+      errorSub: "Unable to reach the live status feed. Retrying shortly.",
       unknown: "unknown",
       infra: "Infrastructure",
       ongoing: "Ongoing",
@@ -290,8 +290,8 @@
       remaining: function (d) { return "осталось " + d; },
       notFoundTitle: "Событие не найдено",
       notFoundBody: "Этот инцидент или техработы вышли за пределы 90-дневного архива или не существуют.",
-      errorTitle: "Не удалось загрузить ленту статуса",
-      errorSub: "Скоро попробуем снова.",
+      errorTitle: "Статус недоступен",
+      errorSub: "Не удалось получить свежие данные. Скоро попробуем снова.",
       unknown: "неизвестно",
       infra: "Инфраструктура",
       ongoing: "Идёт сейчас",
@@ -445,7 +445,7 @@
     const text = formatLocalDateTime(iso);
     const suffix = extraSuffix ? ' <span class="st-tz-rel">(' + escapeHtml(extraSuffix) + ")</span>" : "";
     return (
-      '<span class="st-tz-time" tabindex="0" data-tz="' + escapeHtml(tz) + '" title="' + escapeHtml(tz) + '">' +
+      '<span class="st-tz-time" tabindex="0" data-tz="' + escapeHtml(tz) + '" aria-label="' + escapeHtml(text + " (" + tz + ")") + '">' +
         escapeHtml(text) +
       "</span>" + suffix
     );
@@ -851,23 +851,57 @@
     document.getElementById("services-ledger").innerHTML = html || '<div class="st-empty">' + escapeHtml(c.noData) + "</div>";
   }
 
+  function renderServiceDropdownContent(id, includeCheck) {
+    if (id === "all") {
+      return '<span class="st-dd-name">' + escapeHtml(t().allServices) + "</span>";
+    }
+    const info = serviceInfo(id);
+    return (
+      '<span class="st-dd-item st-svc-' + escapeHtml(id) + '">' +
+        '<span class="st-dd-icon">' + serviceGlyph(id) + "</span>" +
+        '<span class="st-dd-name">' + escapeHtml(info.name) + "</span>" +
+        (info.role ? '<span class="st-dd-role">' + escapeHtml(info.role) + "</span>" : "") +
+      "</span>" +
+      (includeCheck && historyService === id
+        ? '<svg class="st-dd-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+        : "")
+    );
+  }
+
+  function closeServiceDropdown() {
+    const btn = document.getElementById("history-service-btn");
+    const menu = document.getElementById("history-service-menu");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+    if (menu) menu.hidden = true;
+  }
+
   function syncServiceFilterOptions(data) {
     const c = t();
-    const sel = document.getElementById("history-service-filter");
-    if (!sel) return;
-    const prev = historyService;
+    const labelEl = document.getElementById("history-service-label");
+    const menuEl = document.getElementById("history-service-menu");
+    if (!labelEl || !menuEl) return;
     const services = Array.isArray(data.services) ? data.services : [];
-    let opts = '<option value="all">' + escapeHtml(c.allServices) + "</option>";
-    for (const svc of services) {
-      opts += '<option value="' + escapeHtml(svc.id) + '">' + escapeHtml(servicePlainLabel(svc.id)) + "</option>";
-    }
-    sel.innerHTML = opts;
-    if (prev !== "all" && services.some(function (s) { return s.id === prev; })) {
-      sel.value = prev;
-    } else {
+    if (historyService !== "all" && !services.some(function (s) { return s.id === historyService; })) {
       historyService = "all";
-      sel.value = "all";
     }
+    labelEl.innerHTML = renderServiceDropdownContent(historyService, false);
+
+    const checkSvg = '<svg class="st-dd-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    let optsHtml =
+      '<button type="button" role="option" class="st-dropdown-opt' + (historyService === "all" ? " is-selected" : "") +
+      '" data-svc="all" aria-selected="' + (historyService === "all" ? "true" : "false") + '">' +
+        '<span class="st-dd-name">' + escapeHtml(c.allServices) + "</span>" +
+        (historyService === "all" ? checkSvg : "") +
+      "</button>";
+    for (const svc of services) {
+      const active = historyService === svc.id;
+      optsHtml +=
+        '<button type="button" role="option" class="st-dropdown-opt' + (active ? " is-selected" : "") +
+        '" data-svc="' + escapeHtml(svc.id) + '" aria-selected="' + (active ? "true" : "false") + '">' +
+          renderServiceDropdownContent(svc.id, true) +
+        "</button>";
+    }
+    menuEl.innerHTML = optsHtml;
   }
 
   function renderHistory(data) {
@@ -1057,10 +1091,10 @@
       "</div>" +
       '<section class="st-detail-section">' +
         "<h2>" + escapeHtml(c.affectedComponents) + "</h2>" +
-        '<div class="st-scrubber-meta">' +
-          "<span>" + escapeHtml(formatLocalDateTime(ev.started_at)) + "</span>" +
-          '<span class="st-scrubber-live" id="st-scrubber-live"></span>' +
-          "<span>" + escapeHtml(ev.ended_at ? formatLocalTimeOnly(ev.ended_at) : c.ongoing) + "</span>" +
+        '<div class="st-scrubber-meta" id="st-scrubber-meta">' +
+          '<span class="st-scrubber-edge" id="st-scrubber-start">' + escapeHtml(formatLocalDateTime(ev.started_at)) + "</span>" +
+          '<span class="st-scrubber-live" id="st-scrubber-live" hidden></span>' +
+          '<span class="st-scrubber-edge" id="st-scrubber-end">' + escapeHtml(ev.ended_at ? formatLocalTimeOnly(ev.ended_at) : c.ongoing) + "</span>" +
         "</div>" +
         compRowsHtml +
         '<div class="st-scrubber" id="st-scrubber" data-scrubber="' + scrubberData + '">' +
@@ -1091,6 +1125,8 @@
     const cursor = document.getElementById("st-scrubber-cursor");
     const tip = document.getElementById("st-scrubber-tip");
     const live = document.getElementById("st-scrubber-live");
+    const startEdge = document.getElementById("st-scrubber-start");
+    const endEdge = document.getElementById("st-scrubber-end");
     if (!bar || !cursor || !tip) return;
     let info;
     try { info = JSON.parse(bar.getAttribute("data-scrubber")); } catch (e) { return; }
@@ -1107,7 +1143,16 @@
       const timeStr = d.toLocaleString(locale(), { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" });
       cursor.hidden = false;
       cursor.style.left = (ratio * 100) + "%";
-      if (live) live.textContent = inImpact ? timeStr : "";
+      if (live) {
+        live.hidden = false;
+        live.textContent = timeStr;
+        const half = Math.max(78, Math.ceil(live.offsetWidth / 2));
+        const liveLeft = Math.max(half, Math.min(rect.width - half, ratio * rect.width));
+        live.style.left = Math.round(liveLeft) + "px";
+      }
+      if (startEdge) startEdge.classList.toggle("is-dimmed", ratio < 0.34);
+      if (endEdge) endEdge.classList.toggle("is-dimmed", ratio > 0.72);
+
       tip.hidden = false;
       const tipLeft = Math.max(115, Math.min(rect.width - 115, ratio * rect.width));
       tip.style.left = tipLeft + "px";
@@ -1122,7 +1167,12 @@
     function onLeave() {
       cursor.hidden = true;
       tip.hidden = true;
-      if (live) live.textContent = "";
+      if (live) {
+        live.hidden = true;
+        live.textContent = "";
+      }
+      if (startEdge) startEdge.classList.remove("is-dimmed");
+      if (endEdge) endEdge.classList.remove("is-dimmed");
     }
 
     bar.addEventListener("pointermove", function (ev) { onMove(ev.clientX); });
@@ -1179,13 +1229,22 @@
 
   function renderError() {
     const c = t();
+    if (lastData) {
+      const staleEl = document.getElementById("stale-warning");
+      if (staleEl) {
+        const ageMin = lastData.generated_at ? Math.max(1, Math.round((Date.now() - Date.parse(lastData.generated_at)) / 60000)) : 0;
+        staleEl.hidden = false;
+        staleEl.textContent = c.errorSub + (ageMin ? " (" + c.updated(relativeTime(lastData.generated_at)) + ")" : "");
+      }
+      return;
+    }
     document.getElementById("overall-banner").className = "st-banner degraded";
     const iconEl = document.getElementById("overall-icon");
     iconEl.className = "st-banner-icon degraded";
     iconEl.innerHTML = ALERT_SVG;
     document.getElementById("overall-text").textContent = c.errorTitle;
     document.getElementById("overall-summary").textContent = c.errorSub;
-    document.getElementById("updated-at").textContent = c.errorSub;
+    document.getElementById("updated-at").textContent = c.unknown;
   }
 
   function showPopover(target) {
@@ -1286,7 +1345,7 @@
       renderStatus(data);
     } catch (err) {
       lastError = true;
-      if (!lastData) renderError();
+      renderError();
     } finally {
       isLoading = false;
       if (btn) btn.classList.remove("is-spinning");
@@ -1309,10 +1368,33 @@
     });
   }
 
-  document.getElementById("history-service-filter").addEventListener("change", function () {
-    historyService = this.value || "all";
-    if (lastData) renderHistory(lastData);
-  });
+  const ddWrap = document.getElementById("history-service-dropdown");
+  const ddBtn = document.getElementById("history-service-btn");
+  const ddMenu = document.getElementById("history-service-menu");
+  if (ddBtn && ddMenu) {
+    ddBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      const willOpen = ddMenu.hidden;
+      ddMenu.hidden = !willOpen;
+      ddBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+    ddMenu.addEventListener("click", function (ev) {
+      const opt = ev.target.closest(".st-dropdown-opt[data-svc]");
+      if (!opt) return;
+      historyService = opt.getAttribute("data-svc") || "all";
+      closeServiceDropdown();
+      if (lastData) {
+        syncServiceFilterOptions(lastData);
+        renderHistory(lastData);
+      }
+    });
+    document.addEventListener("click", function (ev) {
+      if (ddWrap && !ddWrap.contains(ev.target)) closeServiceDropdown();
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") closeServiceDropdown();
+    });
+  }
 
   const ledgerEl = document.getElementById("services-ledger");
   const popEl = document.getElementById("st-popover");
