@@ -3045,6 +3045,7 @@ footer.coast-end::before {
 .st-scrubber-seg.scheduled { background: #b998ff; }
 
 .st-scrubber-cursor {
+  --needle: #37d996;
   position: absolute;
   top: -3px;
   bottom: -3px;
@@ -3058,11 +3059,18 @@ footer.coast-end::before {
   );
   box-shadow:
     0 0 0 1px rgba(7, 24, 36, 0.75),
-    0 0 10px rgba(50, 226, 205, 0.48);
+    0 0 10px color-mix(in srgb, var(--needle) 55%, transparent);
   pointer-events: none;
   transform: translateX(-50%);
   border-radius: 2px;
 }
+
+.st-scrubber-cursor.operational { --needle: #37d996; }
+.st-scrubber-cursor.degraded { --needle: #ffbc44; }
+.st-scrubber-cursor.partial_outage { --needle: #ff8a4c; }
+.st-scrubber-cursor.outage { --needle: #ff6b72; }
+.st-scrubber-cursor.maintenance { --needle: #46bdff; }
+.st-scrubber-cursor.scheduled { --needle: #b998ff; }
 
 .st-scrubber-cursor::before {
   content: "";
@@ -3071,11 +3079,12 @@ footer.coast-end::before {
   top: -4px;
   width: 7px;
   height: 7px;
-  background: var(--tide);
+  background: var(--needle);
   border: 1.5px solid var(--deep);
   border-radius: 1.5px;
   transform: translateX(-50%) rotate(45deg);
-  box-shadow: 0 0 8px rgba(50, 226, 205, 0.6);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--needle) 65%, transparent);
+  transition: background-color 0.12s ease, box-shadow 0.12s ease;
 }
 
 .st-scrubber-tip {

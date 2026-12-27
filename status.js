@@ -1141,7 +1141,10 @@
       const ts = info.start + tRatio * Math.max(1000, info.end - info.start);
       const d = new Date(ts);
       const timeStr = d.toLocaleString(locale(), { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      const stLabel = inImpact ? info.label : t().status.operational;
+      const stCls = inImpact ? info.cls : "operational";
       cursor.hidden = false;
+      cursor.className = "st-scrubber-cursor " + stCls;
       cursor.style.left = (ratio * 100) + "%";
       if (live) {
         live.hidden = false;
@@ -1156,8 +1159,6 @@
       tip.hidden = false;
       const tipLeft = Math.max(115, Math.min(rect.width - 115, ratio * rect.width));
       tip.style.left = tipLeft + "px";
-      const stLabel = inImpact ? info.label : t().status.operational;
-      const stCls = inImpact ? info.cls : "operational";
       const rangeStr = formatLocalRangeShort(new Date(info.start).toISOString(), info.ongoing ? null : new Date(info.end).toISOString());
       tip.innerHTML =
         '<div class="st-scrubber-tip-time">' + escapeHtml(inImpact ? rangeStr : timeStr) + "</div>" +
