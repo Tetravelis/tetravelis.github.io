@@ -51,6 +51,16 @@
       '<path d="m9 18 6-6-6-6"/>' +
     "</svg>";
 
+  const GROUP_CHEV_SVG =
+    '<svg class="st-group-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="m6 9 6 6 6-6"/>' +
+    "</svg>";
+
+  const DD_CHEV_UP_SVG =
+    '<svg class="st-dropdown-chev-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="m18 15-6-6-6 6"/>' +
+    "</svg>";
+
   const LEGEND_KEYS = [
     "operational",
     "degraded",
@@ -308,6 +318,7 @@
   let isLoading = false;
   let historyKind = "all";
   let historyService = "all";
+  const collapsedGroups = { bots: false, platform: false };
   let lastListView = "status";
   let pinnedBar = null;
   let hidePopoverTimer = null;
@@ -839,19 +850,29 @@
     const bots = list.filter(function (s) { return (s.group || "bots") !== "platform"; });
     const platform = list.filter(function (s) { return s.group === "platform"; });
 
-    let html = "";
-    if (bots.length) {
-      html += '<div class="st-group-label">' + escapeHtml(c.groups.bots) + "</div>";
-      html += bots.map(function (s) { return renderRowHtml(s, maxDays); }).join("");
+    function renderGroup(key, title, rows) {
+      if (!rows.length) return "";
+      const isCollapsed = Boolean(collapsedGroups[key]);
+      return (
+        '<div class="st-group" data-group="' + key + '">' +
+          '<button type="button" class="st-group-toggle" data-group-toggle="' + key + '" aria-expanded="' + (isCollapsed ? "false" : "true") + '">' +
+            '<span class="st-group-title">' + escapeHtml(title) + "</span>" +
+            GROUP_CHEV_SVG +
+          "</button>" +
+          '<div class="st-group-rows" data-group-body="' + key + '"' + (isCollapsed ? " hidden" : "") + ">" +
+            rows.map(function (s) { return renderRowHtml(s, maxDays); }).join("") +
+          "</div>" +
+        "</div>"
+      );
     }
-    if (platform.length) {
-      html += '<div class="st-group-label st-group-gap">' + escapeHtml(c.groups.platform) + "</div>";
-      html += platform.map(function (s) { return renderRowHtml(s, maxDays); }).join("");
-    }
+
+    const html =
+      renderGroup("bots", c.groups.bots, bots) +
+      renderGroup("platform", c.groups.platform, platform);
     document.getElementById("services-ledger").innerHTML = html || '<div class="st-empty">' + escapeHtml(c.noData) + "</div>";
   }
 
-  function renderServiceDropdownContent(id, includeCheck) {
+  function renderServiceDropdownContent(id) {
     if (id === "all") {
       return '<span class="st-dd-name">' + escapeHtml(t().allServices) + "</span>";
     }
@@ -861,10 +882,7 @@
         '<span class="st-dd-icon">' + serviceGlyph(id) + "</span>" +
         '<span class="st-dd-name">' + escapeHtml(info.name) + "</span>" +
         (info.role ? '<span class="st-dd-role">' + escapeHtml(info.role) + "</span>" : "") +
-      "</span>" +
-      (includeCheck && historyService === id
-        ? '<svg class="st-dd-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
-        : "")
+      "</span>"
     );
   }
 
@@ -876,7 +894,6 @@
   }
 
   function syncServiceFilterOptions(data) {
-    const c = t();
     const labelEl = document.getElementById("history-service-label");
     const menuEl = document.getElementById("history-service-menu");
     if (!labelEl || !menuEl) return;
@@ -884,22 +901,29 @@
     if (historyService !== "all" && !services.some(function (s) { return s.id === historyService; })) {
       historyService = "all";
     }
-    labelEl.innerHTML = renderServiceDropdownContent(historyService, false);
+    labelEl.innerHTML = renderServiceDropdownContent(historyService);
 
-    const checkSvg = '<svg class="st-dd-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-    let optsHtml =
-      '<button type="button" role="option" class="st-dropdown-opt' + (historyService === "all" ? " is-selected" : "") +
-      '" data-svc="all" aria-selected="' + (historyService === "all" ? "true" : "false") + '">' +
-        '<span class="st-dd-name">' + escapeHtml(c.allServices) + "</span>" +
-        (historyService === "all" ? checkSvg : "") +
-      "</button>";
+    const others = [];
+    if (historyService !== "all") others.push("all");
     for (const svc of services) {
-      const active = historyService === svc.id;
-      optsHtml +=
-        '<button type="button" role="option" class="st-dropdown-opt' + (active ? " is-selected" : "") +
-        '" data-svc="' + escapeHtml(svc.id) + '" aria-selected="' + (active ? "true" : "false") + '">' +
-          renderServiceDropdownContent(svc.id, true) +
-        "</button>";
+      if (svc.id !== historyService) others.push(svc.id);
+    }
+
+    let optsHtml =
+      '<button type="button" role="option" class="st-dropdown-opt is-selected is-first"' +
+      ' data-svc="' + escapeHtml(historyService) + '" aria-selected="true">' +
+        renderServiceDropdownContent(historyService) +
+        DD_CHEV_UP_SVG +
+      "</button>";
+    if (others.length) {
+      optsHtml += '<div class="st-dropdown-divider" role="separator"></div>';
+      for (const id of others) {
+        optsHtml +=
+          '<button type="button" role="option" class="st-dropdown-opt"' +
+          ' data-svc="' + escapeHtml(id) + '" aria-selected="false">' +
+            renderServiceDropdownContent(id) +
+          "</button>";
+      }
     }
     menuEl.innerHTML = optsHtml;
   }
@@ -1422,6 +1446,20 @@
     }
   });
   ledgerEl.addEventListener("click", function (ev) {
+    const groupBtn = ev.target.closest(".st-group-toggle[data-group-toggle]");
+    if (groupBtn) {
+      const key = groupBtn.getAttribute("data-group-toggle");
+      if (key === "bots" || key === "platform") {
+        collapsedGroups[key] = !collapsedGroups[key];
+        groupBtn.setAttribute("aria-expanded", collapsedGroups[key] ? "false" : "true");
+        const body = groupBtn.nextElementSibling;
+        if (body && body.classList.contains("st-group-rows")) {
+          body.hidden = collapsedGroups[key];
+        }
+        hidePopover(true);
+      }
+      return;
+    }
     const bar = ev.target.closest(".st-bar[data-bar]");
     if (!bar) return;
     if (pinnedBar === bar) {

@@ -199,11 +199,10 @@ header.coast-head {
 
 /* Signature wake wave + bobbing cutter sailboat from Coast.jsx */
 .coast-wake {
-  flex: 1 1 140px;
+  flex: 1 1 0;
   position: relative;
-  min-width: 90px;
-  max-width: 300px;
-  height: 44px;
+  min-width: 0;
+  height: 48px;
   pointer-events: none;
 }
 
@@ -211,17 +210,17 @@ header.coast-head {
   position: absolute;
   width: 100%;
   height: 20px;
-  top: 23px;
+  top: 25px;
   left: 0;
 }
 
 .coast-wake .cutter {
   position: absolute;
-  left: 50%;
+  left: 49%;
   width: 34px;
   height: 31px;
   margin-left: -17px;
-  top: 6px;
+  top: 8px;
   transform-origin: center bottom;
   animation: sail-wake 3.8s ease-in-out infinite alternate;
 }
@@ -239,7 +238,6 @@ header.coast-head {
   display: flex;
   align-items: center;
   gap: clamp(10px, 1.5vw, 24px);
-  margin-left: auto;
   font-size: 14px;
   font-weight: 500;
 }
@@ -2302,17 +2300,63 @@ footer.coast-end::before {
   font-variant-numeric: tabular-nums;
 }
 
-.st-group-label {
-  padding: 20px 0 6px;
+.st-group + .st-group {
+  margin-top: 10px;
+}
+
+.st-group-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0 8px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.st-group-gap {
-  padding-top: 28px;
+.st-group-toggle:hover,
+.st-group-toggle:focus-visible {
+  color: var(--foam);
+  outline: none;
+}
+
+.st-group-toggle .st-group-chev {
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.22, 0.75, 0.24, 1), color 0.15s ease;
+}
+
+.st-group-toggle:hover .st-group-chev,
+.st-group-toggle:focus-visible .st-group-chev {
+  color: var(--tide);
+}
+
+.st-group-toggle[aria-expanded="false"] {
+  border-bottom-color: rgba(37, 67, 83, 0.65);
+  padding-bottom: 14px;
+}
+
+.st-group-toggle[aria-expanded="false"] .st-group-chev {
+  transform: rotate(180deg);
+}
+
+.st-group-title {
+  min-width: 0;
+}
+
+.st-group-rows[hidden] {
+  display: none !important;
 }
 
 .st-row {
@@ -2608,7 +2652,8 @@ footer.coast-end::before {
 
 .st-dropdown {
   position: relative;
-  min-width: 224px;
+  width: 288px;
+  flex-shrink: 0;
 }
 
 .st-dropdown-btn {
@@ -2655,15 +2700,15 @@ footer.coast-end::before {
 
 .st-dropdown-menu {
   position: absolute;
-  top: calc(100% + 6px);
+  top: 0;
+  left: 0;
   right: 0;
   z-index: 60;
-  min-width: 100%;
-  width: max-content;
-  max-width: min(320px, calc(100vw - 32px));
-  padding: 6px;
-  border-radius: 12px;
-  border: 1px solid var(--line-hi);
+  width: 100%;
+  max-width: none;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--tide);
   background: #0b2231;
   box-shadow: 0 16px 40px rgba(1, 10, 18, 0.78);
   display: flex;
@@ -2671,15 +2716,21 @@ footer.coast-end::before {
   gap: 2px;
 }
 
+.st-dropdown-divider {
+  height: 1px;
+  margin: 3px 6px;
+  background: rgba(145, 211, 207, 0.14);
+}
+
 .st-dropdown-opt {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
   width: 100%;
   padding: 8px 10px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 7px;
   background: transparent;
   color: var(--foam);
   font-family: var(--font-sans);
@@ -2696,6 +2747,15 @@ footer.coast-end::before {
 
 .st-dropdown-opt.is-selected {
   background: rgba(50, 226, 205, 0.14);
+}
+
+.st-dropdown-opt.is-first {
+  padding: 5px 8px;
+}
+
+.st-dropdown-chev-open {
+  color: var(--tide);
+  flex-shrink: 0;
 }
 
 .st-dd-item {
