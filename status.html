@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Service Status | Tetravelis</title>
-  <meta name="description" content="Live operational status, 90-day uptime history, maintenance log, and latency for Tetravelis Discord bots and Web Dashboard." />
+  <meta name="description" content="Live operational status, 90-day uptime history, incident timelines, maintenance log, and latency for Tetravelis Discord bots and Web Dashboard." />
   <meta name="theme-color" content="#071824" />
   <link rel="canonical" href="https://tetravelis.github.io/status.html" />
   <link rel="icon" href="favicon.ico" sizes="any" />
@@ -17,14 +17,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Tetravelis" />
   <meta property="og:title" content="Service Status | Tetravelis" />
-  <meta property="og:description" content="Live operational status, 90-day uptime history, maintenance log, and latency for Tetravelis Discord bots and Web Dashboard." />
+  <meta property="og:description" content="Live operational status, 90-day uptime history, incident timelines, maintenance log, and latency for Tetravelis Discord bots and Web Dashboard." />
   <meta property="og:url" content="https://tetravelis.github.io/status.html" />
   <meta property="og:image" content="https://tetravelis.github.io/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Service Status | Tetravelis" />
-  <meta name="twitter:description" content="Live operational status, 90-day uptime history, maintenance log, and latency for Tetravelis Discord bots and Web Dashboard." />
+  <meta name="twitter:description" content="Live operational status, 90-day uptime history, incident timelines, maintenance log, and latency for Tetravelis Discord bots and Web Dashboard." />
   <meta name="twitter:image" content="https://tetravelis.github.io/assets/og-card.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,108 +74,89 @@
     </div>
   </header>
 
-  <main class="stv2-main">
-    <section class="at-ocean doc-mast stv2-mast">
-      <div class="wrap doc-mast-inner stv2-mast-inner">
-        <div id="overall-banner" class="stv2-hero operational" role="status" aria-live="polite">
-          <div class="stv2-hero-left">
-            <span id="overall-dot" class="stv2-hero-dot operational" aria-hidden="true"></span>
-            <div class="stv2-hero-copy">
-              <h1 id="overall-text">Checking live service status...</h1>
-              <p id="overall-summary" class="stv2-hero-sub">Collecting live health metrics from the Tetravelis fleet.</p>
+  <main class="st-main">
+    <div class="at-ocean st-wash">
+      <div class="wrap st-shell">
+        <div id="view-status">
+          <div id="overall-banner" class="st-banner operational" role="status" aria-live="polite">
+            <div class="st-banner-left">
+              <span id="overall-icon" class="st-banner-icon operational" aria-hidden="true"></span>
+              <div class="st-banner-copy">
+                <h1 id="overall-text">Checking live service status...</h1>
+                <p id="overall-summary" class="st-banner-sub">Collecting live health metrics from the Tetravelis fleet.</p>
+              </div>
+            </div>
+            <div class="st-banner-right">
+              <span id="updated-at" class="st-updated">Loading feed...</span>
+              <button id="refresh-btn" class="st-refresh-btn" type="button" aria-label="Refresh status" title="Refresh">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+                <span class="st-refresh-label" data-i18n="status.refresh">Refresh</span>
+              </button>
             </div>
           </div>
-          <div class="stv2-hero-right">
-            <span id="updated-at" class="stv2-updated">Loading feed...</span>
-            <button id="refresh-btn" class="btn-shore btn-shore-sm" type="button">Refresh</button>
-          </div>
+
+          <div id="stale-warning" class="status-stale" hidden></div>
+          <div id="active-notices" class="st-notices" hidden></div>
+
+          <section class="st-ledger-section" aria-labelledby="ledger-heading">
+            <div class="st-ledger-head">
+              <h2 id="ledger-heading" data-i18n="status.servicesTitle">System status</h2>
+              <div class="st-period" id="period-range"></div>
+            </div>
+
+            <div id="services-ledger" class="st-ledger">
+              <div class="st-empty" data-i18n="status.loadingServices">Loading services...</div>
+            </div>
+
+            <div id="status-legend" class="st-legend" aria-label="Status legend"></div>
+
+            <div class="st-history-cta-wrap">
+              <button id="open-history-btn" class="btn-shore st-history-cta" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span data-i18n="status.viewHistory">View history</span>
+              </button>
+            </div>
+          </section>
         </div>
 
-        <div id="stale-warning" class="status-stale" hidden></div>
+        <div id="view-history" hidden>
+          <a href="#status" class="st-back-link" id="history-back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span data-i18n="status.backToStatus">Back to status</span>
+          </a>
 
-        <div class="charter-tabs stv2-tabs" role="tablist" aria-label="Status views">
-          <button id="tab-status" class="charter-tab active" type="button" role="tab" aria-selected="true" aria-controls="view-status">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            <span data-i18n="status.tabStatus">Status</span>
-            <span id="tab-active-badge" class="stv2-tab-badge" hidden></span>
-          </button>
-          <button id="tab-history" class="charter-tab" type="button" role="tab" aria-selected="false" aria-controls="view-history">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span data-i18n="status.tabHistory">Incident History</span>
-          </button>
-        </div>
-      </div>
-    </section>
+          <div class="st-history-head">
+            <h1 data-i18n="status.historyTitle">History</h1>
+            <div class="st-period" id="history-period-range"></div>
+          </div>
 
-    <div class="wrap stv2-body">
-      <div id="view-status" role="tabpanel" aria-labelledby="tab-status">
-        <div id="active-notices" class="stv2-notices" hidden></div>
-
-        <section class="stv2-section" aria-labelledby="ledger-heading">
-          <div class="stv2-section-head">
-            <div>
-              <h2 id="ledger-heading" data-i18n="status.servicesTitle">System Status</h2>
-              <p class="section-sub" data-i18n="status.servicesSub">Automated checks run directly on the fleet and web platform. Private user and server data is never published.</p>
+          <div class="st-filters">
+            <div class="st-filter-group" role="group" aria-label="Event type filter">
+              <button type="button" class="st-filter-btn active" data-kind="all" data-i18n="status.filterAll">All</button>
+              <button type="button" class="st-filter-btn" data-kind="incident" data-i18n="status.filterIncidents">Incidents</button>
+              <button type="button" class="st-filter-btn" data-kind="maintenance" data-i18n="status.filterMaintenance">Maintenance</button>
             </div>
-            <div id="window-chip" class="stv2-window-chip" data-i18n="status.window90">90-day uptime</div>
-          </div>
-
-          <div id="services-ledger" class="stv2-groups">
-            <div class="empty-state" data-i18n="status.loadingServices">Loading services...</div>
-          </div>
-
-          <div id="status-legend" class="stv2-legend" aria-label="Status legend"></div>
-        </section>
-
-        <section class="stv2-section" aria-labelledby="recent-heading">
-          <div class="stv2-section-head">
-            <div>
-              <h2 id="recent-heading" data-i18n="status.recentTitle">Recent Updates</h2>
-              <p class="section-sub" data-i18n="status.recentSub">Latest resolved incidents and completed maintenance windows.</p>
-            </div>
-            <button id="open-history-btn" class="btn-link-arrow stv2-inline-btn" type="button">
-              <span data-i18n="status.viewHistory">View full history</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </button>
-          </div>
-          <div id="recent-updates" class="stv2-updates">
-            <div class="empty-state" data-i18n="status.noRecent">No recent incidents or maintenance windows recorded.</div>
-          </div>
-        </section>
-      </div>
-
-      <div id="view-history" role="tabpanel" aria-labelledby="tab-history" hidden>
-        <section class="stv2-section" aria-labelledby="history-heading">
-          <div class="stv2-section-head">
-            <div>
-              <h2 id="history-heading" data-i18n="status.historyTitle">Incident &amp; Maintenance Log</h2>
-              <p class="section-sub" data-i18n="status.historySub">Chronological archive of incidents and maintenance windows over the last 90 days.</p>
-            </div>
-          </div>
-
-          <div class="stv2-filters">
-            <div class="stv2-filter-group" role="group" aria-label="Event type filter">
-              <button type="button" class="stv2-filter-btn active" data-kind="all" data-i18n="status.filterAll">All</button>
-              <button type="button" class="stv2-filter-btn" data-kind="incident" data-i18n="status.filterIncidents">Incidents</button>
-              <button type="button" class="stv2-filter-btn" data-kind="maintenance" data-i18n="status.filterMaintenance">Maintenance</button>
-            </div>
-            <label class="stv2-select-wrap">
+            <label class="st-select-wrap">
               <span class="sr-only" data-i18n="status.filterService">Service</span>
-              <select id="history-service-filter" class="stv2-select">
+              <select id="history-service-filter" class="st-select">
                 <option value="all">All services</option>
               </select>
             </label>
           </div>
 
-          <div id="history-timeline" class="stv2-timeline">
-            <div class="empty-state" data-i18n="status.loadingHistory">Loading history...</div>
+          <div id="history-timeline" class="st-hist-timeline">
+            <div class="st-empty" data-i18n="status.loadingHistory">Loading history...</div>
           </div>
-        </section>
+        </div>
+
+        <div id="view-detail" hidden>
+          <div id="detail-content"></div>
+        </div>
       </div>
     </div>
   </main>
 
-  <div id="stv2-popover" class="stv2-popover" role="tooltip" hidden></div>
+  <div id="st-popover" class="st-popover" role="dialog" aria-live="polite" hidden></div>
 
   <footer class="coast-end">
     <svg class="shore-art" viewBox="0 0 1440 252" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -273,7 +254,13 @@
         <a href="privacy.html" style="--ic: #3bb4ff" aria-label="Privacy Policy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l8.5 3.4v6.3c0 5.1-3.5 9.2-8.5 10.8C7 20.9 3.5 16.8 3.5 11.7V5.4L12 2zm4.3 7.6a1.15 1.15 0 0 0-1.62-.1l-3.66 3.42-1.7-1.65a1.15 1.15 0 0 0-1.6 1.65l2.48 2.4a1.15 1.15 0 0 0 1.59.02l4.46-4.16a1.15 1.15 0 0 0 .05-1.58z"/></svg><span data-i18n="footer.privacy">Privacy Policy</span></a>
         <a href="terms.html" style="--ic: #ffbe55" aria-label="Terms of Service"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 2.5h7.6l5.4 5.4v12.1a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1.5-1.5zM13.5 4.4V8.5h4.1L13.5 4.4zM8.5 11.5a1 1 0 0 0 0 2h7a1 1 0 1 0 0-2h-7zm0 4a1 1 0 0 0 0 2h4.8a1 1 0 1 0 0-2H8.5z"/></svg><span data-i18n="footer.terms">Terms of Service</span></a>
         <a href="https://github.com/Tetravelis" style="--ic: #eef4f7" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.2a10.8 10.8 0 0 0-3.41 21.05c.54.1.74-.23.74-.52v-1.85c-3 .65-3.64-1.28-3.64-1.28-.49-1.25-1.2-1.58-1.2-1.58-.98-.67.07-.66.07-.66 1.08.08 1.65 1.11 1.65 1.11.96 1.65 2.52 1.17 3.14.9.1-.7.38-1.17.69-1.44-2.4-.27-4.92-1.2-4.92-5.33 0-1.18.42-2.14 1.11-2.89-.11-.27-.48-1.37.1-2.85 0 0 .91-.29 2.97 1.1a10.3 10.3 0 0 1 5.42 0c2.06-1.39 2.97-1.1 2.97-1.1.58 1.48.21 2.58.1 2.85.69.75 1.11 1.71 1.11 2.89 0 4.14-2.52 5.05-4.93 5.32.39.34.73 1 .73 2.01v2.98c0 .29.2.63.75.52A10.8 10.8 0 0 0 12 1.2z"/></svg><span>GitHub</span></a>
-        <a href="https://discord.gg/U7dYrdTNHj" style="--ic: #7d8bff" aria-label="Discord Support" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.8 4.9Q7 3.8 9.1 3.5l.85 1.4a12.4 12.4 0 0 1 4.1 0l.85-1.4q2.1.3 4.3 1.4Q22.8 11 22.8 17q-2.1 2-6 3l-1.45-1.9a9.4 9.4 0 0 0 2.55-1.35q-5.9 2.85-11.8 0A9.4 9.4 0 0 0 8.65 18.1L7.2 20q-3.9-1-6-3Q1.2 11 4.8 4.9zM8.3 11.9a1.85 2.25 0 1 0 0 4.5 1.85 2.25 0 0 0 0-4.5zm7.4 0a1.85 2.25 0 1 0 0 4.5 1.85 2.25 0 0 0 0-4.5z"/></svg><span data-i18n="footer.support">Discord Support</span></a>
+        <a href="https://discord.gg/U7dYrdTNHj" style="--ic: #7d8bff" aria-label="Discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.8 4.9Q7 3.8 9.1 3.5l.85 1.4a12.4 12.4 0 0 1 4.1 0l.85-1.4q2.1.3 4.3 1.4Q22.8 11 22.8 17q-2.1 2-6 3l-1.45-1.9a9.4 9.4 0 0 0 2.55-1.35q-5.9 2.85-11.8 0A9.4 9.4 0 0 0 8.65 18.1L7.2 20q-3.9-1-6-3Q1.2 11 4.8 4.9zM8.3 11.9a1.85 2.25 0 1 0 0 4.5 1.85 2.25 0 0 0 0-4.5zm7.4 0a1.85 2.25 0 1 0 0 4.5 1.85 2.25 0 0 0 0-4.5z"/></svg><span>Discord</span></a>
+        <a href="https://t.me/Tetravelis" style="--ic: #38b2f0" aria-label="Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2 3.8a1.1 1.1 0 0 0-1.2-.17L2.6 11.1c-.87.34-.83 1.59.06 1.89l4.55 1.5 1.65 5.2c.25.77 1.24.97 1.75.36l2.5-2.95 4.7 3.45c.69.51 1.66.13 1.83-.7l3.3-14.9a1.1 1.1 0 0 0-.74-1.15zM9.2 13.8l9-5.8-7.1 7.3-.35 3.1-1.55-4.6z"/></svg><span>Telegram</span></a>
+        <a href="https://www.youtube.com/@Tetravelis" style="--ic: #ff5a5f" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2 6.8a3 3 0 0 0-2.12-2.12C18.2 4.15 12 4.15 12 4.15s-6.2 0-8.08.53A3 3 0 0 0 1.8 6.8 31 31 0 0 0 1.25 12a31 31 0 0 0 .55 5.2 3 3 0 0 0 2.12 2.12c1.88.53 8.08.53 8.08.53s6.2 0 8.08-.53a3 3 0 0 0 2.12-2.12A31 31 0 0 0 22.75 12a31 31 0 0 0-.55-5.2zM9.8 15.4V8.6l5.9 3.4-5.9 3.4z"/></svg><span>YouTube</span></a>
+        <a href="https://x.com/Tetravelis" style="--ic: #eef4f7" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2.6h3.4l-7.4 8.45L23 21.4h-6.8l-5.3-6.9L4.8 21.4H1.4l7.9-9L1 2.6h7l4.8 6.35L18.2 2.6zm-1.2 16.9h1.9L7.1 4.4H5.1l11.9 15.1z"/></svg><span>X</span></a>
+        <a href="https://www.tiktok.com/@tetravelis" style="--ic: #4ef2e4" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.2 2.5a5.5 5.5 0 0 0 4.8 4.75v3.55a8.8 8.8 0 0 1-4.8-1.45v6.65a6.45 6.45 0 1 1-5.6-6.38v3.6a2.95 2.95 0 1 0 2.1 2.83V2.5h3.5z"/></svg><span>TikTok</span></a>
+        <a href="https://www.instagram.com/tetravelis" style="--ic: #f472b6" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.5 2.2h9A5.3 5.3 0 0 1 21.8 7.5v9a5.3 5.3 0 0 1-5.3 5.3h-9a5.3 5.3 0 0 1-5.3-5.3v-9A5.3 5.3 0 0 1 7.5 2.2zm0 2.4A2.9 2.9 0 0 0 4.6 7.5v9a2.9 2.9 0 0 0 2.9 2.9h9a2.9 2.9 0 0 0 2.9-2.9v-9a2.9 2.9 0 0 0-2.9-2.9h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zm5.6-3.7a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg><span>Instagram</span></a>
+        <a href="https://www.pinterest.com/tetravelis/" style="--ic: #e60023" aria-label="Pinterest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.64 19.31c-.05-.79-.1-2 .02-2.86l.74-3.13s-.19-.38-.19-.94c0-.88.51-1.54 1.15-1.54.54 0 .8.41.8.89 0 .54-.35 1.36-.52 2.11-.15.63.32 1.14.94 1.14 1.13 0 2-1.19 2-2.91 0-1.52-1.09-2.59-2.65-2.59-1.8 0-2.86 1.35-2.86 2.75 0 .55.21 1.13.47 1.45.05.06.06.12.04.18l-.18.72c-.03.12-.09.14-.22.09-.81-.38-1.32-1.56-1.32-2.51 0-2.04 1.48-3.92 4.28-3.92 2.25 0 3.99 1.6 3.99 3.74 0 2.23-1.41 4.03-3.36 4.03-.66 0-1.27-.34-1.48-.74l-.4 1.54c-.15.56-.54 1.27-.8 1.7.6.19 1.24.29 1.91.29A10 10 0 0 0 12 2z"/></svg><span>Pinterest</span></a>
       </nav>
       <div class="shore-bottom">
         <div class="shore-brand">
@@ -291,18 +278,12 @@
     window.TETRAVELIS_I18N = {
       en: {
         "meta.title": "Service Status | Tetravelis",
-        "status.tabStatus": "Status",
-        "status.tabHistory": "Incident History",
-        "status.servicesTitle": "System Status",
-        "status.servicesSub": "Automated checks run directly on the fleet and web platform. Private user and server data is never published.",
-        "status.window90": "90-day uptime",
+        "status.refresh": "Refresh",
+        "status.servicesTitle": "System status",
         "status.loadingServices": "Loading services...",
-        "status.recentTitle": "Recent Updates",
-        "status.recentSub": "Latest resolved incidents and completed maintenance windows.",
-        "status.viewHistory": "View full history",
-        "status.noRecent": "No recent incidents or maintenance windows recorded.",
-        "status.historyTitle": "Incident & Maintenance Log",
-        "status.historySub": "Chronological archive of incidents and maintenance windows over the last 90 days.",
+        "status.viewHistory": "View history",
+        "status.backToStatus": "Back to status",
+        "status.historyTitle": "History",
         "status.filterAll": "All",
         "status.filterIncidents": "Incidents",
         "status.filterMaintenance": "Maintenance",
@@ -311,18 +292,12 @@
       },
       ru: {
         "meta.title": "Статус сервисов | Tetravelis",
-        "status.tabStatus": "Статус",
-        "status.tabHistory": "История событий",
+        "status.refresh": "Обновить",
         "status.servicesTitle": "Состояние систем",
-        "status.servicesSub": "Автоматические проверки собираются напрямую с ботов и веб-платформы. Личные данные пользователей и серверов сюда не попадают.",
-        "status.window90": "История за 90 дней",
         "status.loadingServices": "Загрузка сервисов...",
-        "status.recentTitle": "Недавние события",
-        "status.recentSub": "Последние закрытые инциденты и завершённые технические работы.",
-        "status.viewHistory": "Открыть полную историю",
-        "status.noRecent": "За зафиксированный период инцидентов и техработ не было.",
-        "status.historyTitle": "Журнал инцидентов и техработ",
-        "status.historySub": "Хронологический архив сбоев и технических окон за последние 90 дней.",
+        "status.viewHistory": "История событий",
+        "status.backToStatus": "К статусу",
+        "status.historyTitle": "История",
         "status.filterAll": "Все",
         "status.filterIncidents": "Инциденты",
         "status.filterMaintenance": "Техработы",

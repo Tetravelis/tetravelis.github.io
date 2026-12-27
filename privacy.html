@@ -85,7 +85,7 @@
             </div>
             <h1 id="doc-title">Privacy Policy</h1>
           </div>
-          <div class="doc-meta" id="doc-updated">Effective from December 23, 2026</div>
+          <div class="doc-meta" id="doc-updated">Effective from December 27, 2026</div>
         </div>
 
         <div class="glance-grid" id="glance-grid">
@@ -138,11 +138,11 @@
         </details>
 
         <article class="doc-body" id="doc-content">
-          <p class="doc-lead">This policy explains what data the Tetravelis Discord bots, this website, and the shotpot desktop app process, why it is needed, how long it is kept, and how you can export or delete it at any time.</p>
+          <p class="doc-lead">This policy explains what data the Tetravelis Discord bots, live Web Dashboard, this website, and the shotpot desktop app process, why it is needed, how long it is kept, and how you can export or delete it at any time.</p>
 
           <section class="doc-section" id="who">
             <h2>Who processes the data</h2>
-            <p><strong>Tetravelis</strong> operates four modular Discord applications, this static website, and the offline desktop utility <code>shotpot</code>. Covered Discord applications:</p>
+            <p><strong>Tetravelis</strong> operates four modular Discord applications, the live <a href="https://app.tetravelis.workers.dev" target="_blank" rel="noopener">Web Dashboard</a>, this static website, and the offline desktop utility <code>shotpot</code>. Covered Discord applications:</p>
             <div class="bot-roster">
               <div class="bot-mini monitor">
                 <img src="assets/Monitor-Glyph.svg" alt="Sivrek glyph" />
@@ -230,8 +230,9 @@
             <p>Automated rules (such as moderation thresholds, anti-spam checks, or reputation decay) act strictly according to server administrator settings. If you believe an automated action was made in error, contact the server's staff or reach us using section 12.</p>
             <p>Data is handled only by the infrastructure providers required to operate Tetravelis:</p>
             <ul>
-              <li><strong>Discord:</strong> API access, message delivery, and slash command interactions.</li>
-              <li><strong>Cloud VPS and database hosting:</strong> running the bot processes, PostgreSQL databases, and local SQLite journals.</li>
+              <li><strong>Discord:</strong> API access, message delivery, OAuth2 sign-in (<code>identify</code> and <code>guilds</code> scopes) for the Web Dashboard, and slash command interactions.</li>
+              <li><strong>Cloudflare (Workers &amp; Tunnel):</strong> routing encrypted traffic to the live Web Dashboard at <code>app.tetravelis.workers.dev</code> without exposing the origin server directly.</li>
+              <li><strong>Cloud VPS and database hosting:</strong> running the bot processes, web dashboard backend, PostgreSQL databases, and local SQLite journals.</li>
               <li><strong>Google Drive (encrypted offsite backups):</strong> storing AES-256 encrypted backup archives created for disaster recovery.</li>
               <li><strong>GitHub Pages:</strong> hosting this static website and the sanitized public service feed on <a href="status.html">status.html</a> (which contains no private user or server data).</li>
             </ul>
@@ -333,6 +334,7 @@
           <section class="doc-section" id="desktop-site">
             <h2>shotpot, website, and age</h2>
             <p><strong>shotpot desktop app:</strong> <code>shotpot</code> runs 100% locally on your Windows device. It makes zero network requests, contains no analytics or telemetry, and saves preferences only on your computer. Its Blur and Pixelate redaction tools synthesize replacement pixels from the surrounding border and a cryptographic seed without reading hidden interior pixels.</p>
+            <p><strong>Web Dashboard:</strong> At <code>app.tetravelis.workers.dev</code>, signing in with Discord uses OAuth2 scopes <code>identify</code> and <code>guilds</code> strictly to verify which servers you manage. Sessions use a single short-lived <code>HttpOnly; Secure</code> cookie with zero tracking, analytics, or advertising cookies.</p>
             <p><strong>This website:</strong> Hosted as static pages on GitHub Pages without login, tracking cookies, advertising scripts, or personal forms. GitHub may process standard web access logs (such as IP address and browser user-agent) under its own privacy statement.</p>
             <p><strong>Age requirement:</strong> Our Discord bots and community spaces are intended for users who meet Discord's minimum age requirement (at least 13 years old, or higher where required by local law). If you believe data from a younger user has been collected, contact us so it can be deleted promptly.</p>
           </section>
@@ -474,7 +476,13 @@
         <a href="privacy.html" style="--ic: #3bb4ff" aria-label="Privacy Policy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l8.5 3.4v6.3c0 5.1-3.5 9.2-8.5 10.8C7 20.9 3.5 16.8 3.5 11.7V5.4L12 2zm4.3 7.6a1.15 1.15 0 0 0-1.62-.1l-3.66 3.42-1.7-1.65a1.15 1.15 0 0 0-1.6 1.65l2.48 2.4a1.15 1.15 0 0 0 1.59.02l4.46-4.16a1.15 1.15 0 0 0 .05-1.58z"/></svg><span data-i18n="footer.privacy">Privacy Policy</span></a>
         <a href="terms.html" style="--ic: #ffbe55" aria-label="Terms of Service"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 2.5h7.6l5.4 5.4v12.1a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1.5-1.5zM13.5 4.4V8.5h4.1L13.5 4.4zM8.5 11.5a1 1 0 0 0 0 2h7a1 1 0 1 0 0-2h-7zm0 4a1 1 0 0 0 0 2h4.8a1 1 0 1 0 0-2H8.5z"/></svg><span data-i18n="footer.terms">Terms of Service</span></a>
         <a href="https://github.com/Tetravelis" style="--ic: #eef4f7" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.2a10.8 10.8 0 0 0-3.41 21.05c.54.1.74-.23.74-.52v-1.85c-3 .65-3.64-1.28-3.64-1.28-.49-1.25-1.2-1.58-1.2-1.58-.98-.67.07-.66.07-.66 1.08.08 1.65 1.11 1.65 1.11.96 1.65 2.52 1.17 3.14.9.1-.7.38-1.17.69-1.44-2.4-.27-4.92-1.2-4.92-5.33 0-1.18.42-2.14 1.11-2.89-.11-.27-.48-1.37.1-2.85 0 0 .91-.29 2.97 1.1a10.3 10.3 0 0 1 5.42 0c2.06-1.39 2.97-1.1 2.97-1.1.58 1.48.21 2.58.1 2.85.69.75 1.11 1.71 1.11 2.89 0 4.14-2.52 5.05-4.93 5.32.39.34.73 1 .73 2.01v2.98c0 .29.2.63.75.52A10.8 10.8 0 0 0 12 1.2z"/></svg><span>GitHub</span></a>
-        <a href="https://discord.gg/U7dYrdTNHj" style="--ic: #7d8bff" aria-label="Discord Support" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.8 4.9Q7 3.8 9.1 3.5l.85 1.4a12.4 12.4 0 0 1 4.1 0l.85-1.4q2.1.3 4.3 1.4Q22.8 11 22.8 17q-2.1 2-6 3l-1.45-1.9a9.4 9.4 0 0 0 2.55-1.35q-5.9 2.85-11.8 0A9.4 9.4 0 0 0 8.65 18.1L7.2 20q-3.9-1-6-3Q1.2 11 4.8 4.9zM8.3 11.9a1.85 2.25 0 1 0 0 4.5 1.85 2.25 0 0 0 0-4.5zm7.4 0a1.85 2.25 0 1 0 0 4.5 1.85 2.25 0 0 0 0-4.5z"/></svg><span data-i18n="footer.support">Discord Support</span></a>
+        <a href="https://discord.gg/U7dYrdTNHj" style="--ic: #7d8bff" aria-label="Discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.8 4.9Q7 3.8 9.1 3.5l.85 1.4a12.4 12.4 0 0 1 4.1 0l.85-1.4q2.1.3 4.3 1.4Q22.8 11 22.8 17q-2.1 2-6 3l-1.45-1.9a9.4 9.4 0 0 0 2.55-1.35q-5.9 2.85-11.8 0A9.4 9.4 0 0 0 8.65 18.1L7.2 20q-3.9-1-6-3Q1.2 11 4.8 4.9zM8.3 11.9a1.85 2.25 0 1 0 0 4.5 1.85 2.25 0 0 0 0-4.5zm7.4 0a1.85 2.25 0 1 0 0 4.5 1.85 2.25 0 0 0 0-4.5z"/></svg><span>Discord</span></a>
+        <a href="https://t.me/Tetravelis" style="--ic: #38b2f0" aria-label="Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2 3.8a1.1 1.1 0 0 0-1.2-.17L2.6 11.1c-.87.34-.83 1.59.06 1.89l4.55 1.5 1.65 5.2c.25.77 1.24.97 1.75.36l2.5-2.95 4.7 3.45c.69.51 1.66.13 1.83-.7l3.3-14.9a1.1 1.1 0 0 0-.74-1.15zM9.2 13.8l9-5.8-7.1 7.3-.35 3.1-1.55-4.6z"/></svg><span>Telegram</span></a>
+        <a href="https://www.youtube.com/@Tetravelis" style="--ic: #ff5a5f" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2 6.8a3 3 0 0 0-2.12-2.12C18.2 4.15 12 4.15 12 4.15s-6.2 0-8.08.53A3 3 0 0 0 1.8 6.8 31 31 0 0 0 1.25 12a31 31 0 0 0 .55 5.2 3 3 0 0 0 2.12 2.12c1.88.53 8.08.53 8.08.53s6.2 0 8.08-.53a3 3 0 0 0 2.12-2.12A31 31 0 0 0 22.75 12a31 31 0 0 0-.55-5.2zM9.8 15.4V8.6l5.9 3.4-5.9 3.4z"/></svg><span>YouTube</span></a>
+        <a href="https://x.com/Tetravelis" style="--ic: #eef4f7" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2.6h3.4l-7.4 8.45L23 21.4h-6.8l-5.3-6.9L4.8 21.4H1.4l7.9-9L1 2.6h7l4.8 6.35L18.2 2.6zm-1.2 16.9h1.9L7.1 4.4H5.1l11.9 15.1z"/></svg><span>X</span></a>
+        <a href="https://www.tiktok.com/@tetravelis" style="--ic: #4ef2e4" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.2 2.5a5.5 5.5 0 0 0 4.8 4.75v3.55a8.8 8.8 0 0 1-4.8-1.45v6.65a6.45 6.45 0 1 1-5.6-6.38v3.6a2.95 2.95 0 1 0 2.1 2.83V2.5h3.5z"/></svg><span>TikTok</span></a>
+        <a href="https://www.instagram.com/tetravelis" style="--ic: #f472b6" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.5 2.2h9A5.3 5.3 0 0 1 21.8 7.5v9a5.3 5.3 0 0 1-5.3 5.3h-9a5.3 5.3 0 0 1-5.3-5.3v-9A5.3 5.3 0 0 1 7.5 2.2zm0 2.4A2.9 2.9 0 0 0 4.6 7.5v9a2.9 2.9 0 0 0 2.9 2.9h9a2.9 2.9 0 0 0 2.9-2.9v-9a2.9 2.9 0 0 0-2.9-2.9h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zm5.6-3.7a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg><span>Instagram</span></a>
+        <a href="https://www.pinterest.com/tetravelis/" style="--ic: #e60023" aria-label="Pinterest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.64 19.31c-.05-.79-.1-2 .02-2.86l.74-3.13s-.19-.38-.19-.94c0-.88.51-1.54 1.15-1.54.54 0 .8.41.8.89 0 .54-.35 1.36-.52 2.11-.15.63.32 1.14.94 1.14 1.13 0 2-1.19 2-2.91 0-1.52-1.09-2.59-2.65-2.59-1.8 0-2.86 1.35-2.86 2.75 0 .55.21 1.13.47 1.45.05.06.06.12.04.18l-.18.72c-.03.12-.09.14-.22.09-.81-.38-1.32-1.56-1.32-2.51 0-2.04 1.48-3.92 4.28-3.92 2.25 0 3.99 1.6 3.99 3.74 0 2.23-1.41 4.03-3.36 4.03-.66 0-1.27-.34-1.48-.74l-.4 1.54c-.15.56-.54 1.27-.8 1.7.6.19 1.24.29 1.91.29A10 10 0 0 0 12 2z"/></svg><span>Pinterest</span></a>
       </nav>
       <div class="shore-bottom">
         <div class="shore-brand">
@@ -494,20 +502,20 @@
         pageTitle: "Privacy Policy | Tetravelis",
         identityLabel: "Tetravelis Harbor Charter",
         title: "Privacy Policy",
-        updated: "Effective from December 23, 2026",
+        updated: "Effective from December 27, 2026",
         glance: [
           { label: "No AI training", val: "Discord API data and messages never train AI models." },
           { label: "Self-service /privacy", val: "Export JSON or erase personal rows inside Discord." },
           { label: "AES-256 offsite backups", val: "Encrypted snapshots rotate out within 30 days." },
           { label: "14-day manual reply", val: "Direct email and support server request handling." }
         ],
-        lead: "This policy explains what data the Tetravelis Discord bots, this website, and the shotpot desktop app process, why it is needed, how long it is kept, and how you can export or delete it at any time.",
+        lead: "This policy explains what data the Tetravelis Discord bots, live Web Dashboard, this website, and the shotpot desktop app process, why it is needed, how long it is kept, and how you can export or delete it at any time.",
         sections: [
           {
             id: "who",
             title: "Who processes the data",
             html: `
-              <p><strong>Tetravelis</strong> operates four modular Discord applications, this static website, and the offline desktop utility <code>shotpot</code>. Covered Discord applications:</p>
+              <p><strong>Tetravelis</strong> operates four modular Discord applications, the live <a href="https://app.tetravelis.workers.dev" target="_blank" rel="noopener">Web Dashboard</a>, this static website, and the offline desktop utility <code>shotpot</code>. Covered Discord applications:</p>
               <div class="bot-roster">
                 <div class="bot-mini monitor">
                   <img src="assets/Monitor-Glyph.svg" alt="Sivrek glyph" />
@@ -605,8 +613,9 @@
               <p>Automated rules (such as moderation thresholds, anti-spam checks, or reputation decay) act strictly according to server administrator settings. If you believe an automated action was made in error, contact the server's staff or reach us using section 12.</p>
               <p>Data is handled only by the infrastructure providers required to operate Tetravelis:</p>
               <ul>
-                <li><strong>Discord:</strong> API access, message delivery, and slash command interactions.</li>
-                <li><strong>Cloud VPS and database hosting:</strong> running the bot processes, PostgreSQL databases, and local SQLite journals.</li>
+                <li><strong>Discord:</strong> API access, message delivery, OAuth2 sign-in (<code>identify</code> and <code>guilds</code> scopes) for the Web Dashboard, and slash command interactions.</li>
+                <li><strong>Cloudflare (Workers &amp; Tunnel):</strong> routing encrypted traffic to the live Web Dashboard at <code>app.tetravelis.workers.dev</code> without exposing the origin server directly.</li>
+                <li><strong>Cloud VPS and database hosting:</strong> running the bot processes, web dashboard backend, PostgreSQL databases, and local SQLite journals.</li>
                 <li><strong>Google Drive (encrypted offsite backups):</strong> storing AES-256 encrypted backup archives created for disaster recovery.</li>
                 <li><strong>GitHub Pages:</strong> hosting this static website and the sanitized public service feed on <a href="status.html">status.html</a> (which contains no private user or server data).</li>
               </ul>
@@ -718,7 +727,8 @@
             title: "shotpot, website, and age",
             html: `
               <p><strong>shotpot desktop app:</strong> <code>shotpot</code> runs 100% locally on your Windows device. It makes zero network requests, contains no analytics or telemetry, and saves preferences only on your computer. Its Blur and Pixelate redaction tools synthesize replacement pixels from the surrounding border and a cryptographic seed without reading hidden interior pixels.</p>
-              <p><strong>This website:</strong> Hosted as static pages on GitHub Pages without login, tracking cookies, advertising scripts, or personal forms. GitHub may process standard web access logs (such as IP address and browser user-agent) under its own privacy statement.</p>
+              <p><strong>Web Dashboard:</strong> At <code>app.tetravelis.workers.dev</code>, signing in with Discord uses OAuth2 scopes <code>identify</code> and <code>guilds</code> strictly to verify which servers you manage. Sessions use a single short-lived <code>HttpOnly; Secure</code> cookie with zero tracking, analytics, or advertising cookies.</p>
+            <p><strong>This website:</strong> Hosted as static pages on GitHub Pages without login, tracking cookies, advertising scripts, or personal forms. GitHub may process standard web access logs (such as IP address and browser user-agent) under its own privacy statement.</p>
               <p><strong>Age requirement:</strong> Our Discord bots and community spaces are intended for users who meet Discord's minimum age requirement (at least 13 years old, or higher where required by local law). If you believe data from a younger user has been collected, contact us so it can be deleted promptly.</p>
             `
           },
@@ -736,20 +746,20 @@
         pageTitle: "Политика конфиденциальности | Tetravelis",
         identityLabel: "Регламент гавани Tetravelis",
         title: "Политика конфиденциальности",
-        updated: "Действует с 23 декабря 2026 года",
+        updated: "Действует с 27 декабря 2026 года",
         glance: [
           { label: "Без обучения ИИ", val: "Сообщения и данные из Discord API не обучают модели ИИ." },
           { label: "Команды /privacy", val: "Выгрузка JSON и удаление личных данных прямо в Discord." },
           { label: "Бэкапы AES-256", val: "Шифрованные снимки автоматически удаляются через 30 дней." },
           { label: "Ответ до 14 дней", val: "Обработка ручных запросов по почте и в сервере поддержки." }
         ],
-        lead: "Эта политика объясняет, какие данные обрабатывают Discord-боты Tetravelis, этот сайт и приложение shotpot, зачем они нужны, сколько хранятся и как вы можете в любой момент выгрузить или удалить их.",
+        lead: "Эта политика объясняет, какие данные обрабатывают Discord-боты Tetravelis, веб-панель управления, этот сайт и приложение shotpot, зачем они нужны, сколько хранятся и как вы можете в любой момент выгрузить или удалить их.",
         sections: [
           {
             id: "who",
             title: "Кто обрабатывает данные",
             html: `
-              <p><strong>Tetravelis</strong> управляет четырьмя модульными приложениями Discord, этим статическим сайтом и офлайн-утилитой <code>shotpot</code>. Политика охватывает приложения:</p>
+              <p><strong>Tetravelis</strong> управляет четырьмя модульными приложениями Discord, действующей <a href="https://app.tetravelis.workers.dev" target="_blank" rel="noopener">веб-панелью</a>, этим статическим сайтом и офлайн-утилитой <code>shotpot</code>. Политика охватывает приложения:</p>
               <div class="bot-roster">
                 <div class="bot-mini monitor">
                   <img src="assets/Monitor-Glyph.svg" alt="Иконка Sivrek" />
@@ -847,8 +857,9 @@
               <p>Автоматические правила (пороги модерации, анти-спам или затухание репутации) срабатывают строго по настройкам администрации сервера. Если вы считаете действие ошибочным, свяжитесь со стаффом сервера или с нами по контактам из раздела 12.</p>
               <p>Данные проходят только через инфраструктуру, необходимую для работы Tetravelis:</p>
               <ul>
-                <li><strong>Discord:</strong> доступ к API, доставка сообщений и обработка slash-команд.</li>
-                <li><strong>Облачный VPS и базы данных:</strong> запуск процессов ботов, баз PostgreSQL и локальных журналов SQLite.</li>
+                <li><strong>Discord:</strong> доступ к API, доставка сообщений, авторизация OAuth2 (<code>identify</code> и <code>guilds</code>) для веб-панели и обработка slash-команд.</li>
+                <li><strong>Cloudflare (Workers и Tunnel):</strong> защищённая маршрутизация трафика к веб-панели <code>app.tetravelis.workers.dev</code> без прямого раскрытия исходного сервера.</li>
+                <li><strong>Облачный VPS и базы данных:</strong> запуск процессов ботов, бэкенда веб-панели, баз PostgreSQL и локальных журналов SQLite.</li>
                 <li><strong>Google Drive (шифрованные резервные копии):</strong> хранение архивов восстановления с шифрованием AES-256.</li>
                 <li><strong>GitHub Pages:</strong> хостинг этого статического сайта и очищенной публичной ленты статуса на <a href="status.html">status.html</a> (без приватных данных пользователей и серверов).</li>
               </ul>
@@ -921,7 +932,7 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                 </span>
                 <div>
-                  <div class="callout-title">Команды самообслуживания в Sivrek (Monitor)</div>
+                  <div class="callout-title">Команды самообслуживания в Sivrek (Мониторинг)</div>
                   <div class="cmd-row">
                     <code>/privacy info</code>
                     <code>/privacy export</code>
@@ -960,6 +971,7 @@
             title: "shotpot, сайт и возраст",
             html: `
               <p><strong>Приложение shotpot:</strong> <code>shotpot</code> работает на 100% локально на вашем устройстве Windows. Программа не выполняет сетевых запросов, не содержит аналитики и телеметрии и хранит настройки только на вашем компьютере. Инструменты размытия и пикселизации синтезируют замещающие пиксели из внешней рамки и криптографического seed, не читая скрытое содержимое внутри выделенной области.</p>
+              <p><strong>Веб-панель:</strong> Вход через Discord на <code>app.tetravelis.workers.dev</code> запрашивает права OAuth2 <code>identify</code> и <code>guilds</code> исключительно для проверки списка серверов под вашим управлением. Для сессии используется одна короткоживущая cookie <code>HttpOnly; Secure</code> без трекеров, аналитики и рекламных cookie.</p>
               <p><strong>Этот сайт:</strong> Статические страницы на GitHub Pages без авторизации, трекинг-cookie, рекламных скриптов и форм сбора данных. GitHub может обрабатывать стандартные логи доступа (например, IP-адрес и user-agent браузера) по собственной политике.</p>
               <p><strong>Возрастные ограничения:</strong> Боты и каналы сообщества предназначены для пользователей, достигших минимального возраста Discord (от 13 лет или выше, если того требует местный закон). Если вы считаете, что собраны данные пользователя младше этого возраста, свяжитесь с нами для быстрого удаления.</p>
             `

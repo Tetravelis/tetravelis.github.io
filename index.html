@@ -75,15 +75,15 @@
     </div>
   </header>
 
-  <main>
+  <main class="home-main">
     <div class="at-ocean">
       <div class="wrap harbor-hero">
         <div class="harbor-hero-copy">
           <h1 data-i18n-html="hero.title">Four sails for <span class="discord-bloom">Discord</span> communities</h1>
           <p class="lead" data-i18n="hero.lead">Tetravelis builds modular Discord bots for moderation, economy, events, and partnerships, alongside lightweight offline desktop utilities.</p>
           <div class="hero-actions">
-            <a class="btn-tide" href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener" data-i18n="hero.ctaPrimary">Join Support Server</a>
-            <a class="btn-shore" href="https://github.com/Tetravelis" target="_blank" rel="noopener" data-i18n="hero.ctaSecondary">View on GitHub</a>
+            <a class="btn-tide" href="https://app.tetravelis.workers.dev" target="_blank" rel="noopener" data-i18n="hero.ctaPrimary">Open Dashboard</a>
+            <a class="btn-shore" href="https://discord.gg/U7dYrdTNHj" target="_blank" rel="noopener" data-i18n="hero.ctaSecondary">Support Server</a>
             <a class="btn-link-arrow" href="status.html">
               <span data-i18n="hero.ctaStatus">Live status</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -92,10 +92,10 @@
         </div>
         <div class="harbor-hero-visual">
           <div class="showcase-stage">
-            <img class="showcase-main" src="assets/dashboard-overview.webp" alt="Work-in-progress preview of the Tetravelis web dashboard (shown in Russian demo mode, sample metrics)." data-i18n-alt="preview.alt" />
+            <img class="showcase-main" src="assets/dashboard-overview.webp" alt="Tetravelis Web Dashboard preview (sample metrics)." data-i18n-alt="preview.alt" />
             <img class="showcase-float" src="assets/profile-card.webp" alt="Preview of the /profile member card." data-i18n-alt="preview.profileAlt" />
           </div>
-          <p class="showcase-caption" data-i18n="preview.caption">Work-in-progress preview of the Tetravelis web dashboard (shown in Russian demo mode, sample metrics).</p>
+          <p class="showcase-caption" data-i18n="preview.caption">Tetravelis Web Dashboard and /profile card. Sign in with Discord to manage connected servers.</p>
         </div>
       </div>
     </div>
@@ -104,14 +104,14 @@
       <div class="section-head">
         <div>
           <h2 data-i18n="bots.title">Discord bot suite</h2>
-          <p class="section-sub" data-i18n="bots.sub">Our four bots are transitioning from private deployment to public multi-server use. Public invite links and setup guides will be published on GitHub and in the Discord support server.</p>
+          <p class="section-sub" data-i18n="bots.sub">Four specialized bots sharing one web dashboard. Lynvok is already open for public servers with non-administrator setup; Sivrek runs in dashboard pilot while Avruni and Iskivu prepare for public launch.</p>
         </div>
       </div>
       <div class="ports">
         <article class="port monitor">
           <div class="port-top">
             <img src="assets/Monitor-Glyph.svg" alt="Sivrek glyph" class="port-glyph" />
-            <span class="port-badge" data-i18n="bots.status">Migrating</span>
+            <span class="port-badge is-pilot" data-i18n="bot.monitor.status">Pilot</span>
           </div>
           <div class="port-title">
             <h3>Sivrek</h3>
@@ -122,7 +122,7 @@
         <article class="port economy">
           <div class="port-top">
             <img src="assets/Economy-Glyph.svg" alt="Avruni glyph" class="port-glyph" />
-            <span class="port-badge" data-i18n="bots.status">Migrating</span>
+            <span class="port-badge" data-i18n="bot.economy.status">In migration</span>
           </div>
           <div class="port-title">
             <h3>Avruni</h3>
@@ -133,7 +133,7 @@
         <article class="port events">
           <div class="port-top">
             <img src="assets/Events-Glyph.svg" alt="Iskivu glyph" class="port-glyph" />
-            <span class="port-badge" data-i18n="bots.status">Migrating</span>
+            <span class="port-badge" data-i18n="bot.events.status">In migration</span>
           </div>
           <div class="port-title">
             <h3>Iskivu</h3>
@@ -144,13 +144,13 @@
         <article class="port partners">
           <div class="port-top">
             <img src="assets/Partners-Glyph.svg" alt="Lynvok glyph" class="port-glyph" />
-            <span class="port-badge" data-i18n="bots.status">Migrating</span>
+            <span class="port-badge is-live" data-i18n="bot.partners.status">Public</span>
           </div>
           <div class="port-title">
             <h3>Lynvok</h3>
             <span class="port-role" data-i18n="bot.partners.role">Partners</span>
           </div>
-          <p data-i18n="bot.partners.desc">Partnership tracking, automated activity scoring, reputation decay, tier progression, and profile cards.</p>
+          <p data-i18n="bot.partners.desc">Partnership tracking, non-admin setup, partner invite links, activity scoring, tier cards, and live web dashboard management.</p>
         </article>
       </div>
     </section>
@@ -290,24 +290,27 @@
       en: {
         "meta.title": "Tetravelis | Discord bots and offline tools",
         "hero.title": "Four sails for <span class=\"discord-bloom\">Discord</span> communities",
-        "hero.lead": "Tetravelis builds modular Discord bots for moderation, economy, events, and partnerships, alongside lightweight offline desktop utilities.",
-        "hero.ctaPrimary": "Join Support Server",
-        "hero.ctaSecondary": "View on GitHub",
+        "hero.lead": "Tetravelis builds modular Discord bots for moderation, economy, events, and partnerships, alongside a live web dashboard and lightweight offline desktop utilities.",
+        "hero.ctaPrimary": "Open Dashboard",
+        "hero.ctaSecondary": "Support Server",
         "hero.ctaStatus": "Live status",
-        "preview.alt": "Work-in-progress preview of the Tetravelis web dashboard (shown in Russian demo mode, sample metrics).",
+        "preview.alt": "Tetravelis Web Dashboard preview (sample metrics).",
         "preview.profileAlt": "Preview of the /profile member card.",
-        "preview.caption": "Work-in-progress preview of the Tetravelis web dashboard (shown in Russian demo mode, sample metrics).",
+        "preview.caption": "Tetravelis Web Dashboard and /profile card. Sign in with Discord to manage connected servers.",
         "bots.title": "Discord bot suite",
-        "bots.sub": "Our four bots are transitioning from private deployment to public multi-server use. Public invite links and setup guides will be published on GitHub and in the Discord support server.",
-        "bots.status": "Migrating",
+        "bots.sub": "Four specialized bots sharing one web dashboard. Lynvok is already open for public servers with non-administrator setup; Sivrek runs in dashboard pilot while Avruni and Iskivu prepare for public launch.",
+        "bot.monitor.status": "Pilot",
         "bot.monitor.role": "Monitor",
         "bot.monitor.desc": "Server analytics, moderation workflows, role hygiene, audit logs, and self-service privacy controls.",
+        "bot.economy.status": "In migration",
         "bot.economy.role": "Economy",
         "bot.economy.desc": "Server currency, progression, seasonal events, shop roles, and customizable member profile cards.",
+        "bot.events.status": "In migration",
         "bot.events.role": "Events",
         "bot.events.desc": "Event scheduling with automatic timezones, one-click RSVP, team rosters, and tournament summaries.",
+        "bot.partners.status": "Public",
         "bot.partners.role": "Partners",
-        "bot.partners.desc": "Partnership tracking, automated activity scoring, reputation decay, tier progression, and profile cards.",
+        "bot.partners.desc": "Partnership tracking, non-admin setup, partner invite links, activity scoring, tier cards, and live web dashboard management.",
         "tools.title": "Desktop tools",
         "tools.shotpot.desc": "Fast, 100% offline screenshot editor for Windows built with Tauri 2, Rust, and TypeScript. Includes zero-leak cryptographic Blur and Pixelate redaction, a pixel loupe, Spotlight highlighting, annotations, undoable crop, and a floating Pin window.",
         "tools.shotpot.cta": "Download v0.1.1"
@@ -315,24 +318,27 @@
       ru: {
         "meta.title": "Tetravelis | Discord-боты и офлайн-инструменты",
         "hero.title": "Четыре паруса для сообществ <span class=\"discord-bloom\">Discord</span>",
-        "hero.lead": "Tetravelis создаёт модульных ботов для модерации, экономики, событий и партнёрств, а также лёгкие офлайн-утилиты для компьютера.",
-        "hero.ctaPrimary": "Сервер поддержки",
-        "hero.ctaSecondary": "Открыть GitHub",
+        "hero.lead": "Tetravelis создаёт модульных ботов для модерации, экономики, событий и партнёрств, единую веб-панель управления и лёгкие офлайн-утилиты для компьютера.",
+        "hero.ctaPrimary": "Открыть панель",
+        "hero.ctaSecondary": "Сервер поддержки",
         "hero.ctaStatus": "Статус сервисов",
-        "preview.alt": "Актуальное превью веб-панели Tetravelis в разработке (демо-режим с примерными метриками).",
+        "preview.alt": "Превью веб-панели Tetravelis (демо-метрики).",
         "preview.profileAlt": "Превью карточки участника /profile.",
-        "preview.caption": "Актуальное превью веб-панели Tetravelis в разработке (демо-режим с примерными метриками).",
+        "preview.caption": "Веб-панель Tetravelis и карточка участника /profile. Войдите через Discord для управления серверами.",
         "bots.title": "Четвёрка ботов Discord",
-        "bots.sub": "Четыре бота сейчас переходят из закрытой инфраструктуры в публичный мультисерверный режим. Публичные ссылки приглашения и гайды появятся на GitHub и в сервере поддержки.",
-        "bots.status": "Переезд",
+        "bots.sub": "Четыре специализированных бота под одной веб-панелью. Lynvok уже открыт для публичных серверов без прав администратора, Sivrek работает в пилотном режиме в панели, а Avruni и Iskivu готовятся к публичному выходу.",
+        "bot.monitor.status": "Пилот",
         "bot.monitor.role": "Мониторинг",
         "bot.monitor.desc": "Аналитика сервера, модерация, гигиена ролей, журнал аудита и self-service команды приватности.",
+        "bot.economy.status": "Переезд",
         "bot.economy.role": "Экономика",
         "bot.economy.desc": "Валюта сервера, прогресс, сезонные события, магазин ролей и настраиваемые карточки профилей.",
+        "bot.events.status": "Переезд",
         "bot.events.role": "События",
         "bot.events.desc": "Расписание событий с автопереводом часовых поясов, запись в один клик, составы команд и итоги турниров.",
+        "bot.partners.status": "Публичный",
         "bot.partners.role": "Партнёрства",
-        "bot.partners.desc": "Учёт партнёрств, автоматический скоринг активности, затухание репутации, уровни и карточки профилей.",
+        "bot.partners.desc": "Учёт партнёрств, настройка без прав администратора, ссылки-приглашения, скоринг активности, карточки уровней и управление через веб-панель.",
         "tools.title": "Настольные утилиты",
         "tools.shotpot.desc": "Быстрый и полностью офлайновый редактор скриншотов для Windows на Tauri 2, Rust и TypeScript. Криптографическое размытие и пикселизация без утечек, лупа, Spotlight, аннотации, отменяемое кадрирование и окно закрепления Pin.",
         "tools.shotpot.cta": "Скачать v0.1.1"

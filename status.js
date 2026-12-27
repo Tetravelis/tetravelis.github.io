@@ -12,7 +12,7 @@
   };
 
   const DASHBOARD_SVG =
-    '<svg class="stv2-svg-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<svg class="st-svg-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<rect x="3" y="4" width="18" height="16" rx="3"/>' +
       '<path d="M3 9h18"/>' +
       '<circle cx="7" cy="6.5" r=".7" fill="currentColor" stroke="none"/>' +
@@ -20,15 +20,20 @@
       '<path d="M7 14h4M7 17h10"/>' +
     "</svg>";
 
-  const WRENCH_SVG =
-    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>' +
+  const CHECK_CIRCLE_SVG =
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.8-4.9"/>' +
     "</svg>";
 
   const ALERT_SVG =
-    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>' +
       '<path d="M12 9v4M12 17h.01"/>' +
+    "</svg>";
+
+  const WRENCH_SVG =
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>' +
     "</svg>";
 
   const CLOCK_SVG =
@@ -36,18 +41,15 @@
       '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' +
     "</svg>";
 
-  const CHECK_SVG =
-    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M20 6 9 17l-5-5"/>' +
+  const BACK_SVG =
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="m15 18-6-6 6-6"/>' +
     "</svg>";
 
-  const SERVICE_META = {
-    monitor: { name: "Sivrek", role: "Monitor" },
-    economy: { name: "Avruni", role: "Economy" },
-    events: { name: "Iskivu", role: "Events" },
-    partners: { name: "Lynvok", role: "Partners" },
-    dashboard: { name: "Web Dashboard & API", role: "Platform" }
-  };
+  const CHEV_RIGHT_SVG =
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="m9 18 6-6-6-6"/>' +
+    "</svg>";
 
   const LEGEND_KEYS = [
     "operational",
@@ -62,11 +64,11 @@
     en: {
       status: {
         operational: "Operational",
-        degraded: "Degraded Performance",
-        partial_outage: "Partial Outage",
-        outage: "Major Outage",
-        maintenance: "Under Maintenance",
-        scheduled: "Scheduled Maintenance",
+        degraded: "Degraded performance",
+        partial_outage: "Partial outage",
+        outage: "Major outage",
+        maintenance: "Maintenance",
+        scheduled: "Scheduled maintenance",
         no_data: "No data recorded"
       },
       overall: {
@@ -85,57 +87,96 @@
       },
       groups: {
         bots: "SAIL Fleet · Discord",
-        platform: "Web Platform & API"
+        platform: "Web Platform"
       },
-      serviceNames: {
-        dashboard: { name: "Web Dashboard & API", role: "Panel" }
+      services: {
+        monitor: { name: "Sivrek", role: "Monitor" },
+        economy: { name: "Avruni", role: "Economy" },
+        events: { name: "Iskivu", role: "Events" },
+        partners: { name: "Lynvok", role: "Partners" },
+        dashboard: { name: "Web Dashboard & API", role: "Platform" }
       },
       desc: {
-        monitor: "Analytics, moderation, role hygiene, and channel tools",
+        monitor: "Analytics, moderation, role hygiene, and audit logs",
         partners: "Partnership tracking, scoring, and tier cards",
         economy: "Server currency, progression, shop, and profiles",
         events: "Event scheduling, RSVP, and seasonal workflows",
-        dashboard: "Browser control panel, Discord OAuth, and partner invite links"
+        dashboard: "Browser control panel, Discord OAuth, and invite links"
       },
-      refresh: "Refresh",
-      loading: "Loading...",
+      titles: {
+        service_down: "Service temporarily unavailable",
+        tunnel_down: "Dashboard tunnel connection interrupted",
+        heartbeat_stale: "Service response delayed",
+        gateway: "Discord gateway connection interruption",
+        infra_load: "Elevated infrastructure load",
+        disruption: "Service disruption",
+        elevated_errors: "Elevated error rate detected",
+        maint_planned: "Planned maintenance",
+        maint_emergency: "Emergency maintenance",
+        maint_scheduled: "Scheduled maintenance"
+      },
+      stages: {
+        resolved: "Resolved",
+        monitoring: "Monitoring",
+        identified: "Identified",
+        investigating: "Investigating",
+        update: "Update",
+        completed: "Completed",
+        in_progress: "In progress",
+        scheduled: "Scheduled"
+      },
+      messages: {
+        investigating_service_down: "We are investigating a temporary service outage and working to bring it back online.",
+        investigating_tunnel_down: "The web dashboard tunnel connection dropped. We are investigating and restoring access.",
+        investigating_heartbeat_stale: "Monitoring detected delayed responses from the service. Checking connectivity and process health.",
+        investigating_gateway: "The bot experienced a Discord gateway connection interruption. Monitoring automatic reconnection.",
+        investigating_infra_load: "Elevated server resource usage was detected. Monitoring system stability.",
+        investigating_disruption: "We are investigating a service disruption affecting normal operation.",
+        investigating_elevated_errors: "Elevated error rates were detected. Investigating the root cause.",
+        monitoring_default: "A mitigation is active and we continue monitoring service stability.",
+        resolved_default: "All affected services are operating normally again. Thank you for your patience.",
+        maint_completed: "Maintenance is complete and the service is operating normally again.",
+        maint_started: "Service maintenance window has started for updates and restarts.",
+        maint_scheduled: "Planned maintenance has been scheduled for this service."
+      },
+      impactLabels: {
+        minor: "Minor impact",
+        major: "Major outage",
+        maintenance: "Planned maintenance",
+        emergency: "Emergency maintenance"
+      },
       updated: function (t) { return "Updated " + t; },
-      checking: "Checking live service status...",
-      checkingSub: "Collecting live health metrics from the Tetravelis fleet.",
-      feedLoad: "Loading feed...",
       stale: function (m) { return "Status feed has not updated for " + m + " minutes. Monitoring data may be delayed."; },
-      uptime90: "uptime",
+      uptimeWord: "uptime",
       daysAgo: function (n) { return n + " days ago"; },
       today: "Today",
-      noData: "No data recorded",
+      noData: "No data",
       allServices: "All services",
-      noRecent: "No recent incidents or maintenance windows recorded.",
       noHistory: "No incidents or maintenance windows match the selected filter.",
-      activeIncident: "Active incident",
-      activeMaintPlanned: "Planned maintenance",
-      activeMaintEmergency: "Emergency maintenance",
-      scheduledMaint: "Scheduled maintenance",
-      completedMaint: "Maintenance completed",
-      resolved: "Resolved",
-      investigating: "Investigating",
-      identified: "Identified",
-      inProgress: "In progress",
-      scheduledState: "Scheduled",
-      infra: "Infrastructure",
+      affectedComponents: "Affected components",
+      updatesTitle: "Updates",
+      viewAllUpdates: "View all updates",
+      backToHistory: "Back to history",
+      backToStatus: "Back to status",
       duration: "Duration",
       minShort: "min",
       hourShort: "h",
-      windowLabel: "Window",
-      dayUptime: "Availability",
-      maintTitlePlanned: "Planned maintenance",
-      maintTitleEmergency: "Emergency maintenance",
-      errorTitle: "Unable to load live status feed",
-      errorSub: "Retrying shortly. Check again in a moment.",
-      unknown: "unknown",
+      earlier: function (d) { return d + " earlier"; },
       ago: function (n, u) { return n + u + " ago"; },
       inTime: function (n, u) { return "in " + n + u; },
       remaining: function (d) { return d + " remaining"; },
-      noticesHeading: "Active & Scheduled"
+      notFoundTitle: "Event not found",
+      notFoundBody: "This incident or maintenance window is outside the 90-day archive or no longer exists.",
+      errorTitle: "Unable to load live status feed",
+      errorSub: "Retrying shortly. Check again in a moment.",
+      unknown: "unknown",
+      infra: "Infrastructure",
+      ongoing: "Ongoing",
+      clickDetails: "View details",
+      noIssuesDay: "No incidents reported",
+      singleComponent: "1 component",
+      plannedTag: "Planned",
+      emergencyTag: "Emergency"
     },
     ru: {
       status: {
@@ -163,53 +204,81 @@
       },
       groups: {
         bots: "Флот SAIL · Discord",
-        platform: "Веб-платформа и API"
+        platform: "Веб-платформа"
       },
-      serviceNames: {
-        dashboard: { name: "Веб-панель и API", role: "Панель" }
+      services: {
+        monitor: { name: "Sivrek", role: "Мониторинг" },
+        economy: { name: "Avruni", role: "Экономика" },
+        events: { name: "Iskivu", role: "События" },
+        partners: { name: "Lynvok", role: "Партнёрства" },
+        dashboard: { name: "Веб-панель и API", role: "Платформа" }
       },
       desc: {
-        monitor: "Аналитика, модерация, гигиена ролей и управление каналами",
+        monitor: "Аналитика, модерация, гигиена ролей и журнал аудита",
         partners: "Учёт партнёрств, скоринг активности и уровни",
         economy: "Валюта сервера, прогресс, магазин и профили",
         events: "Расписание событий, запись и сезонные механики",
         dashboard: "Браузерная панель управления, вход через Discord и приглашения"
       },
-      refresh: "Обновить",
-      loading: "Загрузка...",
+      titles: {
+        service_down: "Сервис временно недоступен",
+        tunnel_down: "Прервано соединение туннеля веб-панели",
+        heartbeat_stale: "Задержка отклика сервиса",
+        gateway: "Прерывание соединения с Discord Gateway",
+        infra_load: "Повышенная нагрузка на инфраструктуру",
+        disruption: "Сбой в работе сервиса",
+        elevated_errors: "Повышенный уровень ошибок",
+        maint_planned: "Плановые технические работы",
+        maint_emergency: "Экстренные технические работы",
+        maint_scheduled: "Запланированные технические работы"
+      },
+      stages: {
+        resolved: "Решён",
+        monitoring: "Мониторинг",
+        identified: "Причина найдена",
+        investigating: "Расследование",
+        update: "Обновление",
+        completed: "Работы завершены",
+        in_progress: "В процессе",
+        scheduled: "Запланировано"
+      },
+      messages: {
+        investigating_service_down: "Зафиксирована временная недоступность сервиса. Восстанавливаем работу.",
+        investigating_tunnel_down: "Потеряно соединение туннеля веб-панели. Проверяем канал и восстанавливаем доступ.",
+        investigating_heartbeat_stale: "Мониторинг зафиксировал задержку отклика сервиса. Проверяем процесс и соединение.",
+        investigating_gateway: "Зафиксировано прерывание соединения с Discord Gateway. Отслеживаем автоматическое переподключение.",
+        investigating_infra_load: "Отмечена повышенная нагрузка на ресурсы сервера. Следим за стабильностью.",
+        investigating_disruption: "Разбираемся со сбоем, затронувшим штатную работу сервиса.",
+        investigating_elevated_errors: "Зафиксирован повышенный уровень ошибок. Ищем причину.",
+        monitoring_default: "Исправление применено, продолжаем наблюдать за стабильностью сервиса.",
+        resolved_default: "Все затронутые сервисы снова работают штатно. Спасибо за ожидание.",
+        maint_completed: "Технические работы завершены, сервис снова работает в обычном режиме.",
+        maint_started: "Началось окно технических работ для обновления и перезапуска сервиса.",
+        maint_scheduled: "Запланировано окно технических работ для этого сервиса."
+      },
+      impactLabels: {
+        minor: "Ограниченная работа",
+        major: "Серьёзный сбой",
+        maintenance: "Плановые работы",
+        emergency: "Экстренные работы"
+      },
       updated: function (t) { return "Обновлено " + t; },
-      checking: "Проверяем состояние сервисов...",
-      checkingSub: "Собираем свежие показатели доступности флота Tetravelis.",
-      feedLoad: "Загрузка ленты...",
       stale: function (m) { return "Лента статуса не обновлялась " + m + " мин. Данные мониторинга могут запаздывать."; },
-      uptime90: "доступность",
+      uptimeWord: "доступность",
       daysAgo: function (n) { return n + " дн. назад"; },
       today: "Сегодня",
       noData: "Нет данных",
       allServices: "Все сервисы",
-      noRecent: "За зафиксированный период инцидентов и техработ не было.",
       noHistory: "По выбранному фильтру инцидентов и техработ не найдено.",
-      activeIncident: "Активный инцидент",
-      activeMaintPlanned: "Плановые работы",
-      activeMaintEmergency: "Экстренные работы",
-      scheduledMaint: "Запланировано",
-      completedMaint: "Работы завершены",
-      resolved: "Решён",
-      investigating: "Расследование",
-      identified: "Причина найдена",
-      inProgress: "В процессе",
-      scheduledState: "Запланировано",
-      infra: "Инфраструктура",
+      affectedComponents: "Затронутые сервисы",
+      updatesTitle: "Обновления",
+      viewAllUpdates: "Ко всем обновлениям",
+      backToHistory: "К истории событий",
+      backToStatus: "К статусу",
       duration: "Продолжительность",
       minShort: "мин",
       hourShort: "ч",
-      windowLabel: "Окно",
-      dayUptime: "Доступность",
-      maintTitlePlanned: "Плановые технические работы",
-      maintTitleEmergency: "Экстренные технические работы",
-      errorTitle: "Не удалось загрузить ленту статуса",
-      errorSub: "Скоро попробуем снова.",
-      unknown: "неизвестно",
+      earlier: function (d) { return d + " ранее"; },
       ago: function (n, u) {
         const map = { s: " сек", m: " мин", h: " ч", d: " дн" };
         return n + (map[u] || u) + " назад";
@@ -219,17 +288,29 @@
         return "через " + n + (map[u] || u);
       },
       remaining: function (d) { return "осталось " + d; },
-      noticesHeading: "Текущие и запланированные события"
+      notFoundTitle: "Событие не найдено",
+      notFoundBody: "Этот инцидент или техработы вышли за пределы 90-дневного архива или не существуют.",
+      errorTitle: "Не удалось загрузить ленту статуса",
+      errorSub: "Скоро попробуем снова.",
+      unknown: "неизвестно",
+      infra: "Инфраструктура",
+      ongoing: "Идёт сейчас",
+      clickDetails: "Подробнее",
+      noIssuesDay: "Сбоев не зафиксировано",
+      singleComponent: "1 сервис",
+      plannedTag: "Плановые",
+      emergencyTag: "Экстренные"
     }
   };
 
   let lastData = null;
   let lastError = false;
   let isLoading = false;
-  let activeTab = "status";
   let historyKind = "all";
   let historyService = "all";
+  let lastListView = "status";
   let pinnedBar = null;
+  let hidePopoverTimer = null;
   let lastWindowSize = visibleDaysCount();
 
   function lang() {
@@ -259,6 +340,19 @@
     return 90;
   }
 
+  function timezoneName(date) {
+    try {
+      const parts = new Intl.DateTimeFormat(locale(), { timeZoneName: "long" }).formatToParts(date || new Date());
+      const tz = parts.find(function (p) { return p.type === "timeZoneName"; });
+      if (tz && tz.value) return tz.value;
+    } catch (e) {}
+    try {
+      return Intl.DateTimeFormat().resolvedOptions().timeZone || "Local time";
+    } catch (e) {
+      return "Local time";
+    }
+  }
+
   function formatDuration(minutes) {
     const c = t();
     if (typeof minutes !== "number" || !isFinite(minutes) || minutes <= 0) return "";
@@ -267,6 +361,12 @@
     const h = Math.floor(rounded / 60);
     const m = rounded % 60;
     return m > 0 ? h + " " + c.hourShort + " " + m + " " + c.minShort : h + " " + c.hourShort;
+  }
+
+  function formatDelta(fromIso, toIso) {
+    const c = t();
+    const diffMin = Math.max(1, Math.round(Math.abs(Date.parse(toIso) - Date.parse(fromIso)) / 60000));
+    return c.earlier(formatDuration(diffMin));
   }
 
   function relativeTime(iso) {
@@ -294,22 +394,61 @@
     if (!dateStr) return "";
     const parts = dateStr.split("-");
     const d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
-    return d.toLocaleDateString(locale(), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    return d.toLocaleDateString(locale(), { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   }
 
-  function formatDateTimeRange(startIso, endIso) {
+  function formatPeriodRange(daysCount) {
+    const end = new Date();
+    const start = new Date(end.getTime() - daysCount * 86400000);
+    const fmt = function (d) {
+      const raw = d.toLocaleDateString(locale(), { month: "short", year: "numeric" }).replace(".", "");
+      return raw.charAt(0).toUpperCase() + raw.slice(1);
+    };
+    return fmt(start) + " - " + fmt(end);
+  }
+
+  function formatLocalDateTime(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    return d.toLocaleString(locale(), {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+
+  function formatLocalTimeOnly(iso) {
+    if (!iso) return "";
+    return new Date(iso).toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function formatLocalRangeShort(startIso, endIso) {
     if (!startIso) return "";
     const s = new Date(startIso);
-    const optsDate = { day: "numeric", month: "long", year: "numeric" };
-    const optsTime = { hour: "2-digit", minute: "2-digit" };
-    const sDate = s.toLocaleDateString(locale(), optsDate);
-    const sTime = s.toLocaleTimeString(locale(), optsTime);
-    if (!endIso) return sDate + " · " + sTime;
+    const sDate = s.toLocaleDateString(locale(), { month: "short", day: "numeric" });
+    const sTime = s.toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" });
+    if (!endIso) return sDate + ", " + sTime;
     const e = new Date(endIso);
-    const eDate = e.toLocaleDateString(locale(), optsDate);
-    const eTime = e.toLocaleTimeString(locale(), optsTime);
-    if (sDate === eDate) return sDate + " · " + sTime + " - " + eTime;
-    return sDate + " " + sTime + " - " + eDate + " " + eTime;
+    const eDate = e.toLocaleDateString(locale(), { month: "short", day: "numeric" });
+    const eTime = e.toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" });
+    if (sDate === eDate) return sDate + ", " + sTime + " - " + eTime;
+    return sDate + ", " + sTime + " - " + eDate + ", " + eTime;
+  }
+
+  function formatTzTimestamp(iso, extraSuffix) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    const tz = timezoneName(d);
+    const text = formatLocalDateTime(iso);
+    const suffix = extraSuffix ? ' <span class="st-tz-rel">(' + escapeHtml(extraSuffix) + ")</span>" : "";
+    return (
+      '<span class="st-tz-time" tabindex="0" data-tz="' + escapeHtml(tz) + '" title="' + escapeHtml(tz) + '">' +
+        escapeHtml(text) +
+      "</span>" + suffix
+    );
   }
 
   function formatMonthHeading(iso) {
@@ -318,12 +457,16 @@
     return raw.charAt(0).toUpperCase() + raw.slice(1);
   }
 
-  function serviceLabel(id) {
+  function serviceInfo(id) {
     const c = t();
-    if (c.serviceNames[id]) return c.serviceNames[id].name;
-    if (SERVICE_META[id]) return SERVICE_META[id].name + " · " + SERVICE_META[id].role;
-    if (id === "infrastructure") return c.infra;
-    return id ? id.charAt(0).toUpperCase() + id.slice(1) : c.infra;
+    if (c.services[id]) return c.services[id];
+    if (id === "infrastructure") return { name: c.infra, role: "" };
+    return { name: id ? id.charAt(0).toUpperCase() + id.slice(1) : c.infra, role: "" };
+  }
+
+  function servicePlainLabel(id) {
+    const info = serviceInfo(id);
+    return info.role && id !== "dashboard" ? info.name + " · " + info.role : info.name;
   }
 
   function serviceGlyph(id) {
@@ -334,82 +477,173 @@
     return '<img src="assets/symbol.svg" alt="" width="28" height="28" />';
   }
 
+  function eventTitle(ev) {
+    const c = t();
+    if (ev.kind === "maintenance") {
+      if (ev.status === "scheduled") return c.titles.maint_scheduled;
+      return ev.mode === "emergency" ? c.titles.maint_emergency : c.titles.maint_planned;
+    }
+    if (ev.title_key && c.titles[ev.title_key]) {
+      return c.titles[ev.title_key];
+    }
+    return ev.title || c.titles.disruption;
+  }
+
+  function updateMessageText(u) {
+    const c = t();
+    if (u.message_key && c.messages[u.message_key]) {
+      return c.messages[u.message_key];
+    }
+    return u.message || "";
+  }
+
+  function eventHash(ev) {
+    const kind = ev.kind === "maintenance" ? "maintenance" : "incident";
+    const id = ev.id || ev.code || "";
+    return id ? "#" + kind + "/" + encodeURIComponent(id) : "#history";
+  }
+
+  function eventColorClass(ev) {
+    if (ev.kind === "maintenance") {
+      if (ev.status === "scheduled") return "scheduled";
+      return "maintenance";
+    }
+    if (ev.status === "resolved") return "operational";
+    if (ev.impact === "major" || ev.severity === "CRITICAL") return "outage";
+    return "degraded";
+  }
+
+  function eventImpactClass(ev) {
+    if (ev.kind === "maintenance") {
+      if (ev.status === "scheduled") return "scheduled";
+      return "maintenance";
+    }
+    if (ev.impact === "major") return "outage";
+    return "degraded";
+  }
+
+  function eventSummaryLine(ev) {
+    const c = t();
+    const updates = Array.isArray(ev.updates) ? ev.updates : [];
+    if (ev.kind === "maintenance" && ev.reason) return ev.reason;
+    if (updates.length) return updateMessageText(updates[0]);
+    if (ev.status === "resolved") return c.messages.resolved_default;
+    return c.messages.investigating_disruption;
+  }
+
   function buildCombinedEvents(data) {
     const out = [];
+    const seen = {};
+    function push(item) {
+      const key = item.kind + ":" + (item.id || item.started_at);
+      if (seen[key]) return;
+      seen[key] = true;
+      out.push(item);
+    }
     for (const inc of data.active_incidents || []) {
-      out.push({
+      const id = inc.id || inc.code || "";
+      push({
+        id: id,
         kind: "incident",
         service: inc.service || "infrastructure",
+        affected_components: Array.isArray(inc.affected_components) && inc.affected_components.length ? inc.affected_components : [inc.service || "infrastructure"],
         status: inc.status || "identified",
         severity: inc.severity || "ERROR",
-        code: inc.code || "",
+        impact: inc.impact || (inc.severity === "CRITICAL" ? "minor" : "minor"),
+        code: inc.code || id,
         title: inc.title || "",
+        title_key: inc.title_key || null,
         reason: "",
         started_at: inc.started_at,
         ended_at: null,
         duration_min: inc.duration_min || null,
+        updates: Array.isArray(inc.updates) ? inc.updates : [],
         active: true
       });
     }
     for (const m of data.active_maintenance || []) {
-      out.push({
+      const id = m.code || (m.id ? "MAINT-" + m.id : "MAINT-" + Date.parse(m.started_at || 0));
+      push({
+        id: id,
         kind: "maintenance",
         mode: m.mode || "planned",
         service: m.service || "infrastructure",
+        affected_components: Array.isArray(m.affected_components) && m.affected_components.length ? m.affected_components : [m.service || "infrastructure"],
         status: "active",
-        code: "",
-        title: m.mode === "emergency" ? "emergency" : "planned",
+        impact: "maintenance",
+        code: id,
+        title: "",
+        title_key: m.mode === "emergency" ? "maint_emergency" : "maint_planned",
         reason: m.reason || "",
         started_at: m.started_at,
         ended_at: m.ends_at,
         duration_min: m.duration_min || null,
+        updates: Array.isArray(m.updates) ? m.updates : [],
         active: true
       });
     }
     for (const m of data.scheduled_maintenance || []) {
-      out.push({
+      const id = m.code || (m.id ? "MAINT-" + m.id : "MAINT-" + Date.parse(m.started_at || 0));
+      push({
+        id: id,
         kind: "maintenance",
         mode: m.mode || "planned",
         service: m.service || "infrastructure",
+        affected_components: Array.isArray(m.affected_components) && m.affected_components.length ? m.affected_components : [m.service || "infrastructure"],
         status: "scheduled",
-        code: "",
-        title: "scheduled",
+        impact: "maintenance",
+        code: id,
+        title: "",
+        title_key: "maint_scheduled",
         reason: m.reason || "",
         started_at: m.started_at,
         ended_at: m.ends_at,
         duration_min: m.duration_min || null,
+        updates: Array.isArray(m.updates) ? m.updates : [],
         active: false,
         scheduled: true
       });
     }
     for (const inc of data.recent_incidents || []) {
-      out.push({
+      const id = inc.id || inc.code || "";
+      push({
+        id: id,
         kind: "incident",
         service: inc.service || "infrastructure",
+        affected_components: Array.isArray(inc.affected_components) && inc.affected_components.length ? inc.affected_components : [inc.service || "infrastructure"],
         status: "resolved",
         severity: inc.severity || "ERROR",
-        code: inc.code || "",
+        impact: inc.impact || "minor",
+        code: inc.code || id,
         title: inc.title || "",
+        title_key: inc.title_key || null,
         reason: "",
         started_at: inc.started_at,
         ended_at: inc.resolved_at || null,
         duration_min: inc.duration_min || null,
+        updates: Array.isArray(inc.updates) ? inc.updates : [],
         active: false
       });
     }
     for (const m of data.maintenance_history || []) {
       if (m.status === "active") continue;
-      out.push({
+      const id = m.code || (m.id ? "MAINT-" + m.id : "MAINT-" + Date.parse(m.started_at || 0));
+      push({
+        id: id,
         kind: "maintenance",
         mode: m.mode || "planned",
         service: m.service || "infrastructure",
+        affected_components: Array.isArray(m.affected_components) && m.affected_components.length ? m.affected_components : [m.service || "infrastructure"],
         status: m.status || "completed",
-        code: "",
-        title: m.mode === "emergency" ? "emergency" : "planned",
+        impact: "maintenance",
+        code: id,
+        title: "",
+        title_key: m.mode === "emergency" ? "maint_emergency" : "maint_planned",
         reason: m.reason || "",
         started_at: m.started_at,
         ended_at: m.completed_at || m.ends_at || null,
         duration_min: m.duration_min || null,
+        updates: Array.isArray(m.updates) ? m.updates : [],
         active: false
       });
     }
@@ -419,51 +653,53 @@
     return out;
   }
 
-  function eventDisplayTitle(ev) {
-    const c = t();
-    if (ev.kind === "maintenance") {
-      if (ev.status === "scheduled") return c.scheduledMaint;
-      return ev.mode === "emergency" ? c.maintTitleEmergency : c.maintTitlePlanned;
-    }
-    return ev.code ? ev.code + " · " + ev.title : ev.title;
+  function findEvent(data, kind, id) {
+    const target = decodeURIComponent(id || "").toUpperCase();
+    const list = buildCombinedEvents(data);
+    return list.find(function (ev) {
+      return ev.kind === kind && (String(ev.id).toUpperCase() === target || String(ev.code).toUpperCase() === target);
+    }) || null;
   }
 
-  function eventBadgeInfo(ev) {
-    const c = t();
-    if (ev.kind === "maintenance") {
-      if (ev.status === "scheduled") return { cls: "scheduled", label: c.scheduledState };
-      if (ev.status === "active") {
-        return {
-          cls: "maintenance",
-          label: ev.mode === "emergency" ? c.activeMaintEmergency : c.activeMaintPlanned
-        };
+  function parseRoute() {
+    const raw = (window.location.hash || "").replace(/^#/, "");
+    if (!raw || raw === "status") return { view: "status" };
+    if (raw === "history") return { view: "history" };
+    const incMatch = raw.match(/^incident\/(.+)$/);
+    if (incMatch) return { view: "detail", kind: "incident", id: incMatch[1] };
+    const maintMatch = raw.match(/^maintenance\/(.+)$/);
+    if (maintMatch) return { view: "detail", kind: "maintenance", id: maintMatch[1] };
+    return { view: "status" };
+  }
+
+  function applyRoute() {
+    const route = parseRoute();
+    hidePopover(true);
+    const vStatus = document.getElementById("view-status");
+    const vHistory = document.getElementById("view-history");
+    const vDetail = document.getElementById("view-detail");
+
+    vStatus.hidden = route.view !== "status";
+    vHistory.hidden = route.view !== "history";
+    vDetail.hidden = route.view !== "detail";
+
+    if (route.view === "status") {
+      lastListView = "status";
+    } else if (route.view === "history") {
+      lastListView = "history";
+      if (lastData) renderHistory(lastData);
+    } else if (route.view === "detail") {
+      if (lastData) {
+        renderDetail(lastData, route.kind, route.id);
+      } else {
+        document.getElementById("detail-content").innerHTML = '<div class="st-empty">' + escapeHtml(t().unknown) + "</div>";
       }
-      return { cls: "maintenance", label: c.completedMaint };
+      window.scrollTo({ top: 0, behavior: "auto" });
     }
-    if (ev.status === "resolved") return { cls: "operational", label: c.resolved };
-    const sevCls = ev.severity === "CRITICAL" ? "outage" : "degraded";
-    return { cls: sevCls, label: ev.status === "investigating" ? c.investigating : c.identified };
-  }
-
-  function renderLegend() {
-    const c = t();
-    const el = document.getElementById("status-legend");
-    if (!el) return;
-    el.innerHTML = LEGEND_KEYS.map(function (key) {
-      return (
-        '<span class="stv2-legend-item">' +
-          '<span class="stv2-dot ' + key + '" aria-hidden="true"></span>' +
-          escapeHtml(c.status[key]) +
-        "</span>"
-      );
-    }).join("");
   }
 
   function normalizeDays(svc) {
-    if (Array.isArray(svc.days) && svc.days.length > 0) {
-      return svc.days;
-    }
-    // Graceful fallback if feed is still v1.
+    if (Array.isArray(svc.days) && svc.days.length > 0) return svc.days;
     const bars = Array.isArray(svc.bars) ? svc.bars : [];
     return bars.map(function (b) {
       const dateStr = b.ts ? new Date(b.ts * 1000).toISOString().slice(0, 10) : "";
@@ -476,11 +712,24 @@
     });
   }
 
+  function renderLegend() {
+    const c = t();
+    const el = document.getElementById("status-legend");
+    if (!el) return;
+    el.innerHTML = LEGEND_KEYS.map(function (key) {
+      return (
+        '<span class="st-legend-item">' +
+          '<span class="st-dot ' + key + '" aria-hidden="true"></span>' +
+          escapeHtml(c.status[key]) +
+        "</span>"
+      );
+    }).join("");
+  }
+
   function renderRowHtml(svc, maxDays) {
     const c = t();
     const st = c.status[svc.status] ? svc.status : "degraded";
-    const localName = c.serviceNames[svc.id] || SERVICE_META[svc.id] || { name: svc.name || svc.id, role: "" };
-    const desc = c.desc[svc.id] || svc.description || "";
+    const info = serviceInfo(svc.id);
     const latency = typeof svc.latency_ms === "number" && svc.status === "operational" ? svc.latency_ms + " ms" : "";
     const uptimeVal =
       typeof svc.uptime_90d_pct === "number"
@@ -494,49 +743,46 @@
 
     let barsHtml = "";
     for (let i = 0; i < pad; i++) {
-      barsHtml +=
-        '<span class="stv2-bar no_data" data-empty="1" aria-label="' + escapeHtml(c.noData) + '"></span>';
+      barsHtml += '<span class="st-bar no_data" aria-label="' + escapeHtml(c.noData) + '"></span>';
     }
     for (let j = 0; j < shown.length; j++) {
       const day = shown[j];
       const dSt = c.status[day.status] ? day.status : "no_data";
       const payload = escapeHtml(JSON.stringify({ service: svc.id, day: day }));
       barsHtml +=
-        '<button type="button" class="stv2-bar ' + dSt + '" data-bar="' + payload + '" ' +
+        '<button type="button" class="st-bar ' + dSt + '" data-bar="' + payload + '" ' +
         'aria-label="' + escapeHtml((day.date ? formatDateLong(day.date) + ": " : "") + c.status[dSt]) + '"></button>';
     }
 
-    const schedChip = svc.scheduled_maintenance
-      ? '<span class="stv2-sched-note">' + CLOCK_SVG + " " + escapeHtml(c.scheduledMaint + " · " + relativeTime(svc.scheduled_maintenance.started_at)) + "</span>"
+    const schedTag = svc.scheduled_maintenance
+      ? '<a class="st-sched-link" href="#maintenance/' + encodeURIComponent(svc.scheduled_maintenance.code || "") + '">' +
+          CLOCK_SVG + " " + escapeHtml(c.titles.maint_scheduled + " · " + relativeTime(svc.scheduled_maintenance.started_at)) +
+        "</a>"
       : "";
 
     return (
-      '<div class="stv2-row stv2-svc-' + escapeHtml(svc.id) + '">' +
-        '<div class="stv2-row-head">' +
-          '<div class="stv2-row-id">' +
-            '<span class="stv2-row-icon">' + serviceGlyph(svc.id) + "</span>" +
-            '<div class="stv2-row-titles">' +
-              '<div class="stv2-row-name">' +
-                "<strong>" + escapeHtml(localName.name) + "</strong>" +
-                (localName.role ? '<span class="stv2-row-role">' + escapeHtml(localName.role) + "</span>" : "") +
-                schedChip +
-              "</div>" +
-              '<p class="stv2-row-desc">' + escapeHtml(desc) + "</p>" +
+      '<div class="st-row st-svc-' + escapeHtml(svc.id) + '">' +
+        '<div class="st-row-head">' +
+          '<div class="st-row-id">' +
+            '<span class="st-row-icon">' + serviceGlyph(svc.id) + "</span>" +
+            '<div class="st-row-title">' +
+              '<span class="st-bot-name">' + escapeHtml(info.name) + "</span>" +
+              (info.role ? '<span class="st-bot-role">' + escapeHtml(info.role) + "</span>" : "") +
+              schedTag +
             "</div>" +
           "</div>" +
-          '<div class="stv2-row-right">' +
-            (latency ? '<span class="stv2-latency">' + escapeHtml(latency) + "</span>" : "") +
-            '<span class="stv2-pill ' + st + '"><span class="stv2-dot ' + st + '" aria-hidden="true"></span>' + escapeHtml(c.status[st]) + "</span>" +
+          '<div class="st-row-meta">' +
+            (latency ? '<span class="st-latency">' + escapeHtml(latency) + "</span>" : "") +
+            '<span class="st-uptime">' + escapeHtml(uptimeStr) + "</span>" +
+            '<span class="st-state ' + st + '"><span class="st-dot ' + st + '" aria-hidden="true"></span>' + escapeHtml(c.status[st]) + "</span>" +
           "</div>" +
         "</div>" +
-        '<div class="stv2-bars" style="grid-template-columns: repeat(' + maxDays + ', minmax(0, 1fr));">' +
+        '<div class="st-bars" style="grid-template-columns: repeat(' + maxDays + ', minmax(0, 1fr));">' +
           barsHtml +
         "</div>" +
-        '<div class="stv2-axis">' +
+        '<div class="st-axis">' +
           "<span>" + escapeHtml(c.daysAgo(maxDays)) + "</span>" +
-          '<span class="stv2-axis-line" aria-hidden="true"></span>' +
-          '<strong class="stv2-axis-pct">' + escapeHtml(uptimeStr) + " " + escapeHtml(c.uptime90) + "</strong>" +
-          '<span class="stv2-axis-line" aria-hidden="true"></span>' +
+          '<span class="st-axis-pct">' + escapeHtml(uptimeStr + " " + c.uptimeWord) + "</span>" +
           "<span>" + escapeHtml(c.today) + "</span>" +
         "</div>" +
       "</div>"
@@ -546,134 +792,63 @@
   function renderNotices(data) {
     const c = t();
     const wrap = document.getElementById("active-notices");
-    const items = [];
-
-    for (const inc of data.active_incidents || []) {
-      const sevCls = inc.severity === "CRITICAL" ? "outage" : "degraded";
-      items.push(
-        '<article class="stv2-notice ' + sevCls + '">' +
-          '<div class="stv2-notice-head">' +
-            '<span class="stv2-notice-icon ' + sevCls + '">' + ALERT_SVG + "</span>" +
-            '<div class="stv2-notice-title">' +
-              "<strong>" + escapeHtml(inc.code + " · " + inc.title) + "</strong>" +
-              '<span class="stv2-notice-meta">' + escapeHtml(serviceLabel(inc.service) + " · " + formatDateTimeRange(inc.started_at, null)) + "</span>" +
-            "</div>" +
-            '<span class="stv2-pill ' + sevCls + '">' + escapeHtml(inc.status === "investigating" ? c.investigating : c.identified) + "</span>" +
-          "</div>" +
-        "</article>"
-      );
-    }
-
-    for (const m of data.active_maintenance || []) {
-      const isEm = m.mode === "emergency";
-      const remMin = Math.max(1, Math.round((Date.parse(m.ends_at) - Date.now()) / 60000));
-      items.push(
-        '<article class="stv2-notice maintenance">' +
-          '<div class="stv2-notice-head">' +
-            '<span class="stv2-notice-icon maintenance">' + WRENCH_SVG + "</span>" +
-            '<div class="stv2-notice-title">' +
-              "<strong>" + escapeHtml(isEm ? c.maintTitleEmergency : c.maintTitlePlanned) + "</strong>" +
-              '<span class="stv2-notice-meta">' +
-                escapeHtml(serviceLabel(m.service) + " · " + formatDateTimeRange(m.started_at, m.ends_at) + " · " + c.remaining(formatDuration(remMin))) +
-              "</span>" +
-            "</div>" +
-            '<span class="stv2-pill maintenance">' + escapeHtml(isEm ? c.activeMaintEmergency : c.activeMaintPlanned) + "</span>" +
-          "</div>" +
-          (m.reason ? '<p class="stv2-notice-body">' + escapeHtml(m.reason) + "</p>" : "") +
-        "</article>"
-      );
-    }
-
-    for (const m of data.scheduled_maintenance || []) {
-      items.push(
-        '<article class="stv2-notice scheduled">' +
-          '<div class="stv2-notice-head">' +
-            '<span class="stv2-notice-icon scheduled">' + CLOCK_SVG + "</span>" +
-            '<div class="stv2-notice-title">' +
-              "<strong>" + escapeHtml(c.scheduledMaint) + "</strong>" +
-              '<span class="stv2-notice-meta">' +
-                escapeHtml(serviceLabel(m.service) + " · " + formatDateTimeRange(m.started_at, m.ends_at) + " (" + formatDuration(m.duration_min) + ")") +
-              "</span>" +
-            "</div>" +
-            '<span class="stv2-pill scheduled">' + escapeHtml(relativeTime(m.started_at)) + "</span>" +
-          "</div>" +
-          (m.reason ? '<p class="stv2-notice-body">' + escapeHtml(m.reason) + "</p>" : "") +
-        "</article>"
-      );
-    }
-
+    const items = buildCombinedEvents(data).filter(function (ev) { return ev.active || ev.scheduled; });
     if (!items.length) {
       wrap.hidden = true;
       wrap.innerHTML = "";
-    } else {
-      wrap.hidden = false;
-      wrap.innerHTML = items.join("");
+      return;
     }
+    wrap.hidden = false;
+    wrap.innerHTML = items.map(function (ev) {
+      const cls = eventImpactClass(ev);
+      const icon = ev.kind === "maintenance" ? (ev.scheduled ? CLOCK_SVG : WRENCH_SVG) : ALERT_SVG;
+      const metaParts = [servicePlainLabel(ev.service)];
+      if (ev.scheduled) {
+        metaParts.push(formatLocalRangeShort(ev.started_at, ev.ended_at));
+        metaParts.push(relativeTime(ev.started_at));
+      } else if (ev.kind === "maintenance" && ev.ended_at) {
+        const remMin = Math.max(1, Math.round((Date.parse(ev.ended_at) - Date.now()) / 60000));
+        metaParts.push(c.remaining(formatDuration(remMin)));
+      } else {
+        metaParts.push(c.ongoing);
+      }
+      return (
+        '<a href="' + escapeHtml(eventHash(ev)) + '" class="st-notice-row ' + cls + '">' +
+          '<span class="st-notice-accent ' + cls + '" aria-hidden="true"></span>' +
+          '<span class="st-notice-ico ' + cls + '">' + icon + "</span>" +
+          '<span class="st-notice-body">' +
+            "<strong>" + escapeHtml(eventTitle(ev)) + "</strong>" +
+            '<span class="st-notice-meta">' + escapeHtml(metaParts.join(" · ")) + "</span>" +
+          "</span>" +
+          '<span class="st-notice-go">' + CHEV_RIGHT_SVG + "</span>" +
+        "</a>"
+      );
+    }).join("");
   }
 
   function renderServices(data) {
     const c = t();
     const maxDays = visibleDaysCount();
-    const chip = document.getElementById("window-chip");
-    if (chip) {
-      chip.textContent = lang() === "ru" ? "История за " + maxDays + " дн." : maxDays + "-day uptime";
-    }
+    const periodText = formatPeriodRange(maxDays);
+    const pr = document.getElementById("period-range");
+    const hpr = document.getElementById("history-period-range");
+    if (pr) pr.textContent = periodText;
+    if (hpr) hpr.textContent = periodText;
+
     const list = Array.isArray(data.services) ? data.services : [];
     const bots = list.filter(function (s) { return (s.group || "bots") !== "platform"; });
     const platform = list.filter(function (s) { return s.group === "platform"; });
 
     let html = "";
     if (bots.length) {
-      html +=
-        '<div class="stv2-group">' +
-          '<div class="stv2-group-head">' + escapeHtml(c.groups.bots) + "</div>" +
-          '<div class="stv2-ledger">' + bots.map(function (s) { return renderRowHtml(s, maxDays); }).join("") + "</div>" +
-        "</div>";
+      html += '<div class="st-group-label">' + escapeHtml(c.groups.bots) + "</div>";
+      html += bots.map(function (s) { return renderRowHtml(s, maxDays); }).join("");
     }
     if (platform.length) {
-      html +=
-        '<div class="stv2-group">' +
-          '<div class="stv2-group-head">' + escapeHtml(c.groups.platform) + "</div>" +
-          '<div class="stv2-ledger">' + platform.map(function (s) { return renderRowHtml(s, maxDays); }).join("") + "</div>" +
-        "</div>";
+      html += '<div class="st-group-label st-group-gap">' + escapeHtml(c.groups.platform) + "</div>";
+      html += platform.map(function (s) { return renderRowHtml(s, maxDays); }).join("");
     }
-    document.getElementById("services-ledger").innerHTML = html || '<div class="empty-state">' + escapeHtml(c.noData) + "</div>";
-  }
-
-  function renderEventCardHtml(ev) {
-    const c = t();
-    const badge = eventBadgeInfo(ev);
-    const icon = ev.kind === "maintenance" ? (ev.status === "scheduled" ? CLOCK_SVG : WRENCH_SVG) : ALERT_SVG;
-    const range = formatDateTimeRange(ev.started_at, ev.ended_at);
-    const dur = ev.duration_min ? formatDuration(ev.duration_min) : "";
-    return (
-      '<article class="stv2-event-card">' +
-        '<div class="stv2-event-top">' +
-          '<div class="stv2-event-head">' +
-            '<span class="stv2-event-icon ' + badge.cls + '">' + icon + "</span>" +
-            "<h3>" + escapeHtml(eventDisplayTitle(ev)) + "</h3>" +
-          "</div>" +
-          '<span class="stv2-pill ' + badge.cls + '">' + escapeHtml(badge.label) + "</span>" +
-        "</div>" +
-        '<div class="stv2-event-meta">' +
-          '<span class="stv2-svc-tag">' + escapeHtml(serviceLabel(ev.service)) + "</span>" +
-          (range ? "<span>" + escapeHtml(range) + "</span>" : "") +
-          (dur ? "<span>" + escapeHtml(c.duration + " · " + dur) + "</span>" : "") +
-        "</div>" +
-        (ev.reason ? '<p class="stv2-event-desc">' + escapeHtml(ev.reason) + "</p>" : "") +
-      "</article>"
-    );
-  }
-
-  function renderRecentUpdates(data) {
-    const c = t();
-    const el = document.getElementById("recent-updates");
-    const recent = buildCombinedEvents(data).filter(function (ev) { return !ev.active && !ev.scheduled; }).slice(0, 5);
-    if (!recent.length) {
-      el.innerHTML = '<div class="empty-state">' + escapeHtml(c.noRecent) + "</div>";
-      return;
-    }
-    el.innerHTML = recent.map(renderEventCardHtml).join("");
+    document.getElementById("services-ledger").innerHTML = html || '<div class="st-empty">' + escapeHtml(c.noData) + "</div>";
   }
 
   function syncServiceFilterOptions(data) {
@@ -684,7 +859,7 @@
     const services = Array.isArray(data.services) ? data.services : [];
     let opts = '<option value="all">' + escapeHtml(c.allServices) + "</option>";
     for (const svc of services) {
-      opts += '<option value="' + escapeHtml(svc.id) + '">' + escapeHtml(serviceLabel(svc.id)) + "</option>";
+      opts += '<option value="' + escapeHtml(svc.id) + '">' + escapeHtml(servicePlainLabel(svc.id)) + "</option>";
     }
     sel.innerHTML = opts;
     if (prev !== "all" && services.some(function (s) { return s.id === prev; })) {
@@ -704,30 +879,255 @@
       return true;
     });
     if (!events.length) {
-      el.innerHTML = '<div class="empty-state">' + escapeHtml(c.noHistory) + "</div>";
+      el.innerHTML = '<div class="st-empty">' + escapeHtml(c.noHistory) + "</div>";
       return;
     }
-    const groups = [];
+
+    const months = [];
     const byMonth = {};
     for (const ev of events) {
       const mKey = ev.started_at ? ev.started_at.slice(0, 7) : "other";
       if (!byMonth[mKey]) {
         byMonth[mKey] = {
           label: ev.started_at ? formatMonthHeading(ev.started_at) : c.unknown,
+          days: [],
+          dayMap: {}
+        };
+        months.push(byMonth[mKey]);
+      }
+      const dObj = ev.started_at ? new Date(ev.started_at) : new Date();
+      const dKey = dObj.getFullYear() + "-" + (dObj.getMonth() + 1) + "-" + dObj.getDate();
+      if (!byMonth[mKey].dayMap[dKey]) {
+        const dayGroup = {
+          num: dObj.getDate(),
+          weekday: dObj.toLocaleDateString(locale(), { weekday: "short" }).replace(".", ""),
           items: []
         };
-        groups.push(byMonth[mKey]);
+        byMonth[mKey].dayMap[dKey] = dayGroup;
+        byMonth[mKey].days.push(dayGroup);
       }
-      byMonth[mKey].items.push(ev);
+      byMonth[mKey].dayMap[dKey].items.push(ev);
     }
-    el.innerHTML = groups.map(function (g) {
+
+    el.innerHTML = months.map(function (m) {
+      const daysHtml = m.days.map(function (day) {
+        const rowsHtml = day.items.map(function (ev) {
+          const barCls = eventColorClass(ev);
+          const timeStr = ev.ended_at ? formatLocalTimeOnly(ev.ended_at) : formatLocalTimeOnly(ev.started_at);
+          return (
+            '<a class="st-hist-item" href="' + escapeHtml(eventHash(ev)) + '">' +
+              '<span class="st-hist-accent ' + barCls + '" aria-hidden="true"></span>' +
+              '<div class="st-hist-body">' +
+                '<div class="st-hist-top">' +
+                  '<span class="st-hist-title">' + escapeHtml(eventTitle(ev)) + "</span>" +
+                  '<span class="st-hist-time">' + escapeHtml(timeStr) + "</span>" +
+                "</div>" +
+                '<p class="st-hist-summary">' + escapeHtml(eventSummaryLine(ev)) + "</p>" +
+                '<div class="st-hist-meta">' +
+                  "<span>" + escapeHtml(servicePlainLabel(ev.service)) + "</span>" +
+                  (ev.duration_min ? "<span>" + escapeHtml(formatDuration(ev.duration_min)) + "</span>" : "") +
+                "</div>" +
+              "</div>" +
+            "</a>"
+          );
+        }).join("");
+        return (
+          '<div class="st-hist-day">' +
+            '<div class="st-hist-date"><strong>' + escapeHtml(String(day.num)) + "</strong><span>" + escapeHtml(day.weekday) + "</span></div>" +
+            '<div class="st-hist-list">' + rowsHtml + "</div>" +
+          "</div>"
+        );
+      }).join("");
       return (
-        '<div class="stv2-month">' +
-          '<h3 class="stv2-month-title">' + escapeHtml(g.label) + "</h3>" +
-          '<div class="stv2-month-list">' + g.items.map(renderEventCardHtml).join("") + "</div>" +
+        '<section class="st-hist-month">' +
+          '<h2 class="st-hist-month-title">' + escapeHtml(m.label) + "</h2>" +
+          daysHtml +
+        "</section>"
+      );
+    }).join("");
+  }
+
+  function renderDetail(data, kind, id) {
+    const c = t();
+    const wrap = document.getElementById("detail-content");
+    const ev = findEvent(data, kind, id);
+    const backHref = lastListView === "history" ? "#history" : "#status";
+    const backLabel = lastListView === "history" ? c.backToHistory : c.backToStatus;
+
+    if (!ev) {
+      wrap.innerHTML =
+        '<a href="' + backHref + '" class="st-back-link">' + BACK_SVG + "<span>" + escapeHtml(backLabel) + "</span></a>" +
+        '<div class="st-empty"><strong>' + escapeHtml(c.notFoundTitle) + "</strong><p>" + escapeHtml(c.notFoundBody) + "</p></div>";
+      return;
+    }
+
+    const headCls = eventColorClass(ev);
+    const impactCls = eventImpactClass(ev);
+    let stageLabel = c.stages[ev.status] || ev.status;
+    let impactLabel = "";
+    if (ev.kind === "maintenance") {
+      stageLabel = ev.status === "completed" ? c.stages.completed : (ev.scheduled ? c.stages.scheduled : c.stages.in_progress);
+      impactLabel = ev.mode === "emergency" ? c.impactLabels.emergency : c.impactLabels.maintenance;
+    } else {
+      impactLabel = ev.impact === "major" ? c.impactLabels.major : c.impactLabels.minor;
+    }
+
+    const refIso = ev.ended_at || ev.started_at;
+    const summaryText = eventSummaryLine(ev);
+
+    const startTs = Date.parse(ev.started_at);
+    const endTs = ev.ended_at ? Date.parse(ev.ended_at) : Date.now();
+    const comps = ev.affected_components || [ev.service];
+
+    const scrubberData = escapeHtml(JSON.stringify({
+      start: startTs,
+      end: endTs,
+      label: ev.kind === "maintenance"
+        ? (ev.mode === "emergency" ? c.impactLabels.emergency : c.impactLabels.maintenance)
+        : c.status[ev.impact === "major" ? "outage" : "degraded"],
+      cls: impactCls,
+      ongoing: !ev.ended_at
+    }));
+
+    const compRowsHtml = comps.map(function (svcId) {
+      const info = serviceInfo(svcId);
+      return (
+        '<div class="st-comp-row st-svc-' + escapeHtml(svcId) + '">' +
+          '<span class="st-row-icon">' + serviceGlyph(svcId) + "</span>" +
+          '<span class="st-bot-name">' + escapeHtml(info.name) + "</span>" +
+          (info.role ? '<span class="st-bot-role">' + escapeHtml(info.role) + "</span>" : "") +
+          '<span class="st-comp-count">' + escapeHtml(c.singleComponent) + "</span>" +
         "</div>"
       );
     }).join("");
+
+    const updates = Array.isArray(ev.updates) && ev.updates.length
+      ? ev.updates
+      : [
+          {
+            stage: ev.status === "resolved" ? "resolved" : (ev.kind === "maintenance" ? "completed" : "investigating"),
+            message: summaryText,
+            message_key: null,
+            created_at: refIso
+          }
+        ];
+
+    const updatesHtml = updates.map(function (u, idx) {
+      const nextOlder = updates[idx + 1];
+      const deltaStr = nextOlder ? formatDelta(nextOlder.created_at, u.created_at) : "";
+      const uStage = String(u.stage || "update").toLowerCase();
+      const dotCls =
+        uStage === "resolved" ? "operational" :
+        uStage === "completed" || uStage === "in_progress" ? "maintenance" :
+        uStage === "scheduled" ? "scheduled" :
+        impactCls;
+      return (
+        '<div class="st-update-item ' + dotCls + '">' +
+          '<div class="st-update-track" aria-hidden="true">' +
+            '<span class="st-update-dot ' + dotCls + '"></span>' +
+            (idx < updates.length - 1 ? '<span class="st-update-line ' + dotCls + '"></span>' : "") +
+          "</div>" +
+          '<div class="st-update-content">' +
+            '<div class="st-update-stage">' + escapeHtml(c.stages[uStage] || uStage) + "</div>" +
+            '<p class="st-update-msg">' + escapeHtml(updateMessageText(u)) + "</p>" +
+            '<div class="st-update-time">' + formatTzTimestamp(u.created_at, deltaStr) + "</div>" +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+
+    wrap.innerHTML =
+      '<div class="st-detail-head ' + headCls + '">' +
+        '<a href="' + backHref + '" class="st-detail-title-link">' +
+          BACK_SVG +
+          "<h1>" + escapeHtml(eventTitle(ev)) + "</h1>" +
+        "</a>" +
+        '<div class="st-detail-subline">' +
+          "<span>" + escapeHtml(stageLabel) + "</span>" +
+          '<span aria-hidden="true">·</span>' +
+          "<span>" + escapeHtml(impactLabel) + "</span>" +
+          (ev.duration_min ? '<span aria-hidden="true">·</span><span>' + escapeHtml(formatDuration(ev.duration_min)) + "</span>" : "") +
+        "</div>" +
+        '<p class="st-detail-summary">' + escapeHtml(summaryText) + "</p>" +
+        '<div class="st-detail-ts">' +
+          formatTzTimestamp(refIso, relativeTime(refIso)) +
+          ' <span aria-hidden="true">·</span> ' +
+          '<button type="button" class="st-link-btn" id="jump-updates-btn">' + escapeHtml(c.viewAllUpdates) + "</button>" +
+        "</div>" +
+      "</div>" +
+      '<section class="st-detail-section">' +
+        "<h2>" + escapeHtml(c.affectedComponents) + "</h2>" +
+        '<div class="st-scrubber-meta">' +
+          "<span>" + escapeHtml(formatLocalDateTime(ev.started_at)) + "</span>" +
+          '<span class="st-scrubber-live" id="st-scrubber-live"></span>' +
+          "<span>" + escapeHtml(ev.ended_at ? formatLocalTimeOnly(ev.ended_at) : c.ongoing) + "</span>" +
+        "</div>" +
+        compRowsHtml +
+        '<div class="st-scrubber" id="st-scrubber" data-scrubber="' + scrubberData + '">' +
+          '<div class="st-scrubber-seg ok" style="width: 10%"></div>' +
+          '<div class="st-scrubber-seg ' + impactCls + (ev.ended_at ? "" : " is-ongoing") + '" style="width: ' + (ev.ended_at ? "80%" : "90%") + '"></div>' +
+          (ev.ended_at ? '<div class="st-scrubber-seg ok" style="width: 10%"></div>' : "") +
+          '<div class="st-scrubber-cursor" id="st-scrubber-cursor" hidden></div>' +
+          '<div class="st-scrubber-tip" id="st-scrubber-tip" hidden></div>' +
+        "</div>" +
+      "</section>" +
+      '<section class="st-detail-section" id="detail-updates">' +
+        "<h2>" + escapeHtml(c.updatesTitle) + "</h2>" +
+        '<div class="st-updates-list">' + updatesHtml + "</div>" +
+      "</section>";
+
+    const jumpBtn = document.getElementById("jump-updates-btn");
+    if (jumpBtn) {
+      jumpBtn.addEventListener("click", function () {
+        const target = document.getElementById("detail-updates");
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+    bindScrubber();
+  }
+
+  function bindScrubber() {
+    const bar = document.getElementById("st-scrubber");
+    const cursor = document.getElementById("st-scrubber-cursor");
+    const tip = document.getElementById("st-scrubber-tip");
+    const live = document.getElementById("st-scrubber-live");
+    if (!bar || !cursor || !tip) return;
+    let info;
+    try { info = JSON.parse(bar.getAttribute("data-scrubber")); } catch (e) { return; }
+
+    function onMove(clientX) {
+      const rect = bar.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+      const inImpact = info.ongoing ? ratio >= 0.1 : (ratio >= 0.1 && ratio <= 0.9);
+      const tRatio = info.ongoing
+        ? Math.max(0, Math.min(1, (ratio - 0.1) / 0.9))
+        : Math.max(0, Math.min(1, (ratio - 0.1) / 0.8));
+      const ts = info.start + tRatio * Math.max(1000, info.end - info.start);
+      const d = new Date(ts);
+      const timeStr = d.toLocaleString(locale(), { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      cursor.hidden = false;
+      cursor.style.left = (ratio * 100) + "%";
+      if (live) live.textContent = inImpact ? timeStr : "";
+      tip.hidden = false;
+      const tipLeft = Math.max(115, Math.min(rect.width - 115, ratio * rect.width));
+      tip.style.left = tipLeft + "px";
+      const stLabel = inImpact ? info.label : t().status.operational;
+      const stCls = inImpact ? info.cls : "operational";
+      const rangeStr = formatLocalRangeShort(new Date(info.start).toISOString(), info.ongoing ? null : new Date(info.end).toISOString());
+      tip.innerHTML =
+        '<div class="st-scrubber-tip-time">' + escapeHtml(inImpact ? rangeStr : timeStr) + "</div>" +
+        '<div class="st-scrubber-tip-state ' + stCls + '"><span class="st-dot ' + stCls + '" aria-hidden="true"></span>' + escapeHtml(stLabel) + "</div>";
+    }
+
+    function onLeave() {
+      cursor.hidden = true;
+      tip.hidden = true;
+      if (live) live.textContent = "";
+    }
+
+    bar.addEventListener("pointermove", function (ev) { onMove(ev.clientX); });
+    bar.addEventListener("pointerleave", onLeave);
+    bar.addEventListener("pointerdown", function (ev) { onMove(ev.clientX); });
   }
 
   function renderStatus(data) {
@@ -735,7 +1135,6 @@
     const services = Array.isArray(data.services) ? data.services : [];
     const okCount = services.filter(function (s) { return s.status === "operational"; }).length;
     const schedCount = (data.scheduled_maintenance || []).length;
-    const activeCount = (data.active_incidents || []).length + (data.active_maintenance || []).length;
 
     const uptimes = services
       .map(function (s) { return typeof s.uptime_90d_pct === "number" ? s.uptime_90d_pct : s.uptime_pct; })
@@ -745,19 +1144,17 @@
     let overall = c.overall[data.overall] ? data.overall : "degraded";
     if (overall === "operational" && schedCount > 0) overall = "scheduled";
 
-    document.getElementById("overall-banner").className = "stv2-hero " + overall;
-    document.getElementById("overall-dot").className = "stv2-hero-dot " + overall;
+    document.getElementById("overall-banner").className = "st-banner " + overall;
+    const iconEl = document.getElementById("overall-icon");
+    iconEl.className = "st-banner-icon " + overall;
+    iconEl.innerHTML =
+      overall === "operational" ? CHECK_CIRCLE_SVG :
+      overall === "maintenance" ? WRENCH_SVG :
+      overall === "scheduled" ? CLOCK_SVG :
+      ALERT_SVG;
     document.getElementById("overall-text").textContent = c.overall[overall];
     document.getElementById("overall-summary").textContent = c.summary(okCount, services.length, avgUptime, schedCount);
     document.getElementById("updated-at").textContent = c.updated(relativeTime(data.generated_at));
-
-    const badge = document.getElementById("tab-active-badge");
-    if (activeCount > 0) {
-      badge.hidden = false;
-      badge.textContent = String(activeCount);
-    } else {
-      badge.hidden = true;
-    }
 
     const ageMin = data.generated_at ? (Date.now() - Date.parse(data.generated_at)) / 60000 : 999;
     const staleEl = document.getElementById("stale-warning");
@@ -771,21 +1168,28 @@
     renderNotices(data);
     renderServices(data);
     renderLegend();
-    renderRecentUpdates(data);
     syncServiceFilterOptions(data);
     renderHistory(data);
+
+    const route = parseRoute();
+    if (route.view === "detail") {
+      renderDetail(data, route.kind, route.id);
+    }
   }
 
   function renderError() {
     const c = t();
-    document.getElementById("overall-banner").className = "stv2-hero degraded";
-    document.getElementById("overall-dot").className = "stv2-hero-dot degraded";
+    document.getElementById("overall-banner").className = "st-banner degraded";
+    const iconEl = document.getElementById("overall-icon");
+    iconEl.className = "st-banner-icon degraded";
+    iconEl.innerHTML = ALERT_SVG;
     document.getElementById("overall-text").textContent = c.errorTitle;
     document.getElementById("overall-summary").textContent = c.errorSub;
     document.getElementById("updated-at").textContent = c.errorSub;
   }
 
   function showPopover(target) {
+    clearTimeout(hidePopoverTimer);
     const raw = target.getAttribute("data-bar");
     if (!raw) return;
     let info;
@@ -793,228 +1197,192 @@
     const day = info.day || {};
     const c = t();
     const st = c.status[day.status] ? day.status : "no_data";
-    const pop = document.getElementById("stv2-popover");
+    const pop = document.getElementById("st-popover");
 
     let eventsHtml = "";
     const evs = Array.isArray(day.events) ? day.events : [];
     if (evs.length) {
-      eventsHtml = '<div class="stv2-pop-events">' + evs.map(function (ev) {
-        const isMaint = ev.kind === "maintenance";
-        const isEm = isMaint && ev.mode === "emergency";
-        const title = isMaint
-          ? (isEm ? c.maintTitleEmergency : c.maintTitlePlanned)
-          : (ev.code ? ev.code + " · " + ev.title : ev.title);
-        const range = formatDateTimeRange(ev.started_at, ev.ended_at);
+      eventsHtml = '<div class="st-pop-events">' + evs.map(function (ev) {
+        const cls = eventImpactClass(ev);
+        const icon = ev.kind === "maintenance" ? WRENCH_SVG : ALERT_SVG;
+        const href = eventHash(ev);
+        const range = formatLocalRangeShort(ev.started_at, ev.ended_at);
         const dur = ev.duration_min ? formatDuration(ev.duration_min) : "";
-        const done = ev.status === "completed" || ev.status === "resolved";
-        const doneText = isMaint ? (done ? c.completedMaint : c.inProgress) : (done ? c.resolved : c.inProgress);
         return (
-          '<div class="stv2-pop-ev">' +
-            '<div class="stv2-pop-ev-title">' + (isMaint ? WRENCH_SVG : ALERT_SVG) + "<span>" + escapeHtml(title) + "</span></div>" +
-            (range ? '<div class="stv2-pop-ev-meta">' + escapeHtml(range) + "</div>" : "") +
-            (dur ? '<div class="stv2-pop-ev-meta">' + escapeHtml(c.duration + " · " + dur) + "</div>" : "") +
-            (ev.reason ? '<div class="stv2-pop-ev-reason">' + escapeHtml(ev.reason) + "</div>" : "") +
-            '<div class="stv2-pop-ev-state ' + (done ? "done" : "open") + '">' + (done ? CHECK_SVG + " " : "") + escapeHtml(doneText) + "</div>" +
-          "</div>"
+          '<a class="st-pop-event" href="' + escapeHtml(href) + '">' +
+            '<span class="st-pop-ev-ico ' + cls + '">' + icon + "</span>" +
+            '<span class="st-pop-ev-copy">' +
+              "<strong>" + escapeHtml(eventTitle(ev)) + "</strong>" +
+              '<span class="st-pop-ev-meta">' + escapeHtml([range, dur].filter(Boolean).join(" · ")) + "</span>" +
+            "</span>" +
+          "</a>"
         );
       }).join("") + "</div>";
+    } else if (day.status === "operational") {
+      eventsHtml = '<p class="st-pop-empty">' + escapeHtml(c.noIssuesDay) + "</p>";
     }
 
-    const uptimeLine =
-      typeof day.uptime_pct === "number"
-        ? '<span class="stv2-pop-pct">' + escapeHtml(day.uptime_pct.toFixed(2) + "%") + "</span>"
-        : "";
-
+    const pctStr = typeof day.uptime_pct === "number" ? day.uptime_pct.toFixed(2) + "%" : "";
     pop.innerHTML =
-      '<div class="stv2-pop-date">' + escapeHtml(day.date ? formatDateLong(day.date) : c.unknown) + "</div>" +
-      '<div class="stv2-pop-status">' +
-        '<span class="stv2-dot ' + st + '" aria-hidden="true"></span>' +
+      '<div class="st-pop-date">' + escapeHtml(formatDateLong(day.date)) + "</div>" +
+      '<div class="st-pop-head">' +
+        '<span class="st-dot ' + st + '" aria-hidden="true"></span>' +
         "<strong>" + escapeHtml(c.status[st]) + "</strong>" +
-        uptimeLine +
+        (pctStr ? '<span class="st-pop-pct">' + escapeHtml(pctStr) + "</span>" : "") +
       "</div>" +
       eventsHtml;
 
     pop.hidden = false;
     const rect = target.getBoundingClientRect();
     const popRect = pop.getBoundingClientRect();
-    const pad = 12;
+    const margin = 12;
     let left = rect.left + rect.width / 2 - popRect.width / 2;
-    left = Math.max(pad, Math.min(window.innerWidth - popRect.width - pad, left));
-    let top = rect.top - popRect.height - 10;
-    if (top < pad) {
-      top = rect.bottom + 10;
+    left = Math.max(margin, Math.min(window.innerWidth - popRect.width - margin, left));
+    let top = rect.bottom + 8;
+    if (top + popRect.height > window.innerHeight - margin) {
+      top = Math.max(margin, rect.top - popRect.height - 8);
     }
     pop.style.left = Math.round(left) + "px";
     pop.style.top = Math.round(top) + "px";
   }
 
-  function hidePopover() {
-    const pop = document.getElementById("stv2-popover");
-    if (pop) pop.hidden = true;
+  function scheduleHidePopover() {
+    clearTimeout(hidePopoverTimer);
+    hidePopoverTimer = setTimeout(function () {
+      if (!pinnedBar) hidePopover(true);
+    }, 180);
+  }
+
+  function hidePopover(force) {
+    if (!force && pinnedBar) return;
+    clearTimeout(hidePopoverTimer);
     pinnedBar = null;
+    const pop = document.getElementById("st-popover");
+    if (pop) pop.hidden = true;
   }
 
-  function switchTab(name, updateHash) {
-    activeTab = name === "history" ? "history" : "status";
-    const tabStatus = document.getElementById("tab-status");
-    const tabHistory = document.getElementById("tab-history");
-    const viewStatus = document.getElementById("view-status");
-    const viewHistory = document.getElementById("view-history");
-
-    const isHist = activeTab === "history";
-    tabStatus.classList.toggle("active", !isHist);
-    tabStatus.setAttribute("aria-selected", String(!isHist));
-    tabHistory.classList.toggle("active", isHist);
-    tabHistory.setAttribute("aria-selected", String(isHist));
-    viewStatus.hidden = isHist;
-    viewHistory.hidden = !isHist;
-    hidePopover();
-
-    if (updateHash && window.history && window.history.replaceState) {
-      try {
-        window.history.replaceState(null, "", window.location.pathname + window.location.search + "#" + activeTab);
-      } catch (e) {}
-    }
-  }
-
-  function syncButton() {
-    const c = t();
-    const btn = document.getElementById("refresh-btn");
-    btn.disabled = isLoading;
-    btn.textContent = isLoading ? c.loading : c.refresh;
-  }
-
-  async function fetchJson(url, headers) {
-    const resp = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), {
-      cache: "no-store",
-      headers: headers || {}
-    });
-    if (!resp.ok) throw new Error("HTTP " + resp.status);
-    return await resp.json();
+  async function fetchJson(url) {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
   }
 
   async function loadStatus() {
+    if (isLoading) return;
     isLoading = true;
-    syncButton();
+    const btn = document.getElementById("refresh-btn");
+    if (btn) btn.classList.add("is-spinning");
+
     try {
-      let best = null;
-      const results = await Promise.allSettled([
-        fetchJson(RAW_URL),
-        fetchJson(API_URL, { Accept: "application/vnd.github.raw+json" })
-      ]);
-      for (const r of results) {
-        if (r.status === "fulfilled" && r.value && r.value.services) {
-          if (!best || Date.parse(r.value.generated_at || 0) > Date.parse(best.generated_at || 0)) {
-            best = r.value;
-          }
-        }
+      let data;
+      try {
+        data = await fetchJson(RAW_URL + "?t=" + Date.now());
+      } catch (e) {
+        const envelope = await fetchJson(API_URL);
+        data = JSON.parse(atob(envelope.content.replace(/\n/g, "")));
       }
-      if (!best) throw new Error("Status feed unavailable");
-      lastData = best;
+      lastData = data;
       lastError = false;
-      renderStatus(best);
+      renderStatus(data);
     } catch (err) {
       lastError = true;
-      renderError();
+      if (!lastData) renderError();
     } finally {
       isLoading = false;
-      syncButton();
+      if (btn) btn.classList.remove("is-spinning");
     }
   }
 
-  // Event bindings
-  document.getElementById("tab-status").addEventListener("click", function () { switchTab("status", true); });
-  document.getElementById("tab-history").addEventListener("click", function () { switchTab("history", true); });
-  document.getElementById("open-history-btn").addEventListener("click", function () {
-    switchTab("history", true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
   document.getElementById("refresh-btn").addEventListener("click", loadStatus);
+  document.getElementById("open-history-btn").addEventListener("click", function () {
+    window.location.hash = "#history";
+  });
 
-  document.querySelectorAll(".stv2-filter-btn[data-kind]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      historyKind = btn.getAttribute("data-kind") || "all";
-      document.querySelectorAll(".stv2-filter-btn[data-kind]").forEach(function (b) {
-        b.classList.toggle("active", b === btn);
-      });
+  const filterButtons = document.querySelectorAll(".st-filter-btn[data-kind]");
+  for (let i = 0; i < filterButtons.length; i++) {
+    filterButtons[i].addEventListener("click", function () {
+      historyKind = this.getAttribute("data-kind") || "all";
+      for (let j = 0; j < filterButtons.length; j++) {
+        filterButtons[j].classList.toggle("active", filterButtons[j] === this);
+      }
       if (lastData) renderHistory(lastData);
     });
-  });
+  }
 
-  document.getElementById("history-service-filter").addEventListener("change", function (ev) {
-    historyService = ev.target.value || "all";
+  document.getElementById("history-service-filter").addEventListener("change", function () {
+    historyService = this.value || "all";
     if (lastData) renderHistory(lastData);
   });
 
-  const ledger = document.getElementById("services-ledger");
-  ledger.addEventListener("pointerover", function (ev) {
-    const bar = ev.target.closest && ev.target.closest(".stv2-bar[data-bar]");
-    if (bar && ev.pointerType !== "touch") showPopover(bar);
+  const ledgerEl = document.getElementById("services-ledger");
+  const popEl = document.getElementById("st-popover");
+
+  ledgerEl.addEventListener("pointerover", function (ev) {
+    if (ev.pointerType === "touch") return;
+    const bar = ev.target.closest(".st-bar[data-bar]");
+    if (bar && !pinnedBar) showPopover(bar);
   });
-  ledger.addEventListener("pointerout", function (ev) {
-    const bar = ev.target.closest && ev.target.closest(".stv2-bar[data-bar]");
-    if (bar && !pinnedBar && ev.pointerType !== "touch") {
-      const next = ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest(".stv2-bar[data-bar]");
-      if (!next) hidePopover();
+  ledgerEl.addEventListener("pointerout", function (ev) {
+    if (ev.pointerType === "touch") return;
+    const bar = ev.target.closest(".st-bar[data-bar]");
+    if (bar && !pinnedBar) scheduleHidePopover();
+  });
+  popEl.addEventListener("pointerenter", function () {
+    clearTimeout(hidePopoverTimer);
+  });
+  popEl.addEventListener("pointerleave", function () {
+    if (!pinnedBar) scheduleHidePopover();
+  });
+  popEl.addEventListener("click", function (ev) {
+    if (ev.target.closest("a")) {
+      hidePopover(true);
     }
   });
-  ledger.addEventListener("focusin", function (ev) {
-    const bar = ev.target.closest && ev.target.closest(".stv2-bar[data-bar]");
-    if (bar) showPopover(bar);
-  });
-  ledger.addEventListener("focusout", function (ev) {
-    const bar = ev.target.closest && ev.target.closest(".stv2-bar[data-bar]");
-    if (bar && !pinnedBar) hidePopover();
-  });
-  ledger.addEventListener("click", function (ev) {
-    const bar = ev.target.closest && ev.target.closest(".stv2-bar[data-bar]");
+  ledgerEl.addEventListener("click", function (ev) {
+    const bar = ev.target.closest(".st-bar[data-bar]");
     if (!bar) return;
     if (pinnedBar === bar) {
-      hidePopover();
-    } else {
-      pinnedBar = bar;
-      showPopover(bar);
+      hidePopover(true);
+      return;
     }
-  });
-  document.addEventListener("click", function (ev) {
-    if (pinnedBar && !ev.target.closest(".stv2-bar[data-bar]") && !ev.target.closest("#stv2-popover")) {
-      hidePopover();
-    }
-  });
-  document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape") hidePopover();
-  });
-  window.addEventListener("scroll", function () {
-    if (!document.getElementById("stv2-popover").hidden) hidePopover();
-  }, { passive: true });
-  window.addEventListener("resize", function () {
-    hidePopover();
-    const next = visibleDaysCount();
-    if (next !== lastWindowSize && lastData) {
-      lastWindowSize = next;
-      renderServices(lastData);
-    }
+    pinnedBar = bar;
+    showPopover(bar);
   });
 
+  document.addEventListener("click", function (ev) {
+    if (!pinnedBar) return;
+    if (ev.target.closest("#st-popover") || ev.target.closest(".st-bar[data-bar]")) return;
+    hidePopover(true);
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") hidePopover(true);
+  });
+
+  window.addEventListener("hashchange", applyRoute);
+  window.addEventListener("scroll", function () {
+    if (!pinnedBar) hidePopover(true);
+  }, { passive: true });
+  window.addEventListener("resize", function () {
+    const nextSize = visibleDaysCount();
+    if (nextSize !== lastWindowSize) {
+      lastWindowSize = nextSize;
+      if (lastData) renderServices(lastData);
+    }
+    hidePopover(true);
+  });
   window.addEventListener("tv:langchange", function () {
-    syncButton();
-    renderLegend();
+    hidePopover(true);
     if (lastData) {
       renderStatus(lastData);
     } else if (lastError) {
       renderError();
     } else {
-      document.getElementById("overall-text").textContent = t().checking;
-      document.getElementById("overall-summary").textContent = t().checkingSub;
-      document.getElementById("updated-at").textContent = t().feedLoad;
+      renderLegend();
     }
   });
 
-  if (window.location.hash === "#history") {
-    switchTab("history", false);
-  }
+  applyRoute();
   renderLegend();
-  syncButton();
   loadStatus();
   setInterval(loadStatus, 60000);
 })();
