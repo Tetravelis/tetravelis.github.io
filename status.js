@@ -67,7 +67,8 @@
     "partial_outage",
     "outage",
     "maintenance",
-    "scheduled"
+    "scheduled",
+    "no_data"
   ];
 
   const COPY = {
@@ -79,7 +80,7 @@
         outage: "Major outage",
         maintenance: "Maintenance",
         scheduled: "Scheduled maintenance",
-        no_data: "No data recorded"
+        no_data: "No data"
       },
       overall: {
         operational: "All systems operational",
@@ -184,6 +185,8 @@
       ongoing: "Ongoing",
       clickDetails: "View details",
       noIssuesDay: "No incidents reported",
+      monitoringStarted: function (d) { return "Monitoring started on " + d; },
+      noTelemetryDay: "No telemetry recorded for this day",
       singleComponent: "1 component",
       plannedTag: "Planned",
       emergencyTag: "Emergency"
@@ -307,6 +310,8 @@
       ongoing: "Идёт сейчас",
       clickDetails: "Подробнее",
       noIssuesDay: "Сбоев не зафиксировано",
+      monitoringStarted: function (d) { return "Мониторинг запущен " + d; },
+      noTelemetryDay: "За этот день данные мониторинга отсутствуют",
       singleComponent: "1 сервис",
       plannedTag: "Плановые",
       emergencyTag: "Экстренные"
@@ -406,6 +411,42 @@
     const parts = dateStr.split("-");
     const d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
     return d.toLocaleDateString(locale(), { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  }
+
+  function formatDateMedium(dateStr) {
+    if (!dateStr) return "";
+    const parts = dateStr.split("-");
+    const d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+    return d.toLocaleDateString(locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  }
+
+  function toLocalDateKey(dateOrIso) {
+    const d = dateOrIso instanceof Date ? dateOrIso : new Date(dateOrIso);
+    if (!isFinite(d.getTime())) return "";
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
+  function localDaysOverlapping(startIso, endIso, minKey, maxKey) {
+    if (!startIso) return [];
+    const sDate = new Date(startIso);
+    if (!isFinite(sDate.getTime())) return [];
+    const eDate = endIso ? new Date(endIso) : new Date();
+    const endMs = isFinite(eDate.getTime()) ? Math.max(sDate.getTime(), eDate.getTime()) : sDate.getTime();
+    const cur = new Date(sDate.getFullYear(), sDate.getMonth(), sDate.getDate());
+    const endObj = new Date(endMs);
+    const last = new Date(endObj.getFullYear(), endObj.getMonth(), endObj.getDate());
+    const out = [];
+    while (cur <= last) {
+      const key = toLocalDateKey(cur);
+      if ((!minKey || key >= minKey) && (!maxKey || key <= maxKey)) {
+        out.push(key);
+      }
+      cur.setDate(cur.getDate() + 1);
+    }
+    return out;
   }
 
   function formatPeriodRange(daysCount) {
@@ -737,7 +778,162 @@
     }).join("");
   }
 
-  function renderRowHtml(svc, maxDays) {
+  const DAY_RANK = {
+    no_data: -1,
+    operational: 0,
+    scheduled: 1,
+    maintenance: 2,
+    degraded: 3,
+    partial_outage: 4,
+    outage: 5
+  };
+
+  function buildLocalDays(svc, data) {
+    const rawDays = normalizeDays(svc);
+    const todayLocal = new Date();
+    const todayMidnight = new Date(todayLocal.getFullYear(), todayLocal.getMonth(), todayLocal.getDate());
+    const slots = [];
+    const byKey = {};
+    for (let i = 89; i >= 0; i--) {
+      const d = new Date(todayMidnight.getFullYear(), todayMidnight.getMonth(), todayMidnight.getDate() - i);
+      const key = toLocalDateKey(d);
+      const slot = {
+        date: key,
+        status: "no_data",
+        uptime_pct: null,
+        events: [],
+        _backendEventsCount: 0,
+        _shiftedTargets: {}
+      };
+      slots.push(slot);
+      byKey[key] = slot;
+    }
+    const minKey = slots[0].date;
+    const maxKey = slots[slots.length - 1].date;
+
+    const eventMap = {};
+    function registerEvent(ev, originDate) {
+      if (!ev || ev.scheduled || ev.status === "scheduled") return;
+      const evId = (ev.kind || "incident") + ":" + (ev.id || ev.code || ev.started_at || "");
+      if (!eventMap[evId]) {
+        eventMap[evId] = { ev: ev, origins: {} };
+      }
+      if (originDate) {
+        eventMap[evId].origins[originDate] = true;
+      }
+    }
+
+    for (let i = 0; i < rawDays.length; i++) {
+      const raw = rawDays[i];
+      if (!raw || !raw.date) continue;
+      const slot = byKey[raw.date];
+      const evs = Array.isArray(raw.events) ? raw.events : [];
+      if (slot) {
+        slot.status = raw.status || "no_data";
+        slot.uptime_pct = typeof raw.uptime_pct === "number" ? raw.uptime_pct : null;
+        slot._backendEventsCount = evs.length;
+      }
+      for (let j = 0; j < evs.length; j++) {
+        registerEvent(evs[j], raw.date);
+      }
+    }
+
+    if (byKey[maxKey] && byKey[maxKey].status === "no_data" && svc.status) {
+      byKey[maxKey].status = svc.status;
+      byKey[maxKey].uptime_pct = (svc.status === "operational" || svc.status === "maintenance") ? 100 : null;
+    }
+
+    if (data) {
+      const combined = buildCombinedEvents(data);
+      for (let i = 0; i < combined.length; i++) {
+        const ev = combined[i];
+        if (ev.service === svc.id) {
+          registerEvent(ev, null);
+        }
+      }
+    }
+
+    const evEntries = Object.keys(eventMap);
+    for (let i = 0; i < evEntries.length; i++) {
+      const entry = eventMap[evEntries[i]];
+      const ev = entry.ev;
+      const targetKeys = localDaysOverlapping(ev.started_at, ev.ended_at, minKey, maxKey);
+      for (let j = 0; j < targetKeys.length; j++) {
+        const tk = targetKeys[j];
+        if (byKey[tk]) {
+          byKey[tk].events.push(ev);
+        }
+      }
+      const originKeys = Object.keys(entry.origins);
+      for (let j = 0; j < originKeys.length; j++) {
+        const ok = originKeys[j];
+        if (byKey[ok] && targetKeys.indexOf(ok) === -1) {
+          for (let k = 0; k < targetKeys.length; k++) {
+            byKey[ok]._shiftedTargets[targetKeys[k]] = true;
+          }
+        }
+      }
+    }
+
+    // Reconcile days whose backend events all shifted to a different local calendar day.
+    for (let i = 0; i < slots.length; i++) {
+      const slot = slots[i];
+      if (slot._backendEventsCount > 0 && slot.events.length === 0) {
+        const shiftedKeys = Object.keys(slot._shiftedTargets);
+        if (shiftedKeys.length && typeof slot.uptime_pct === "number" && slot.uptime_pct < 100) {
+          for (let j = 0; j < shiftedKeys.length; j++) {
+            const targetSlot = byKey[shiftedKeys[j]];
+            if (!targetSlot) continue;
+            if (typeof targetSlot.uptime_pct !== "number" || slot.uptime_pct < targetSlot.uptime_pct) {
+              targetSlot.uptime_pct = slot.uptime_pct;
+            }
+          }
+        }
+        slot.status = "operational";
+        slot.uptime_pct = 100;
+      }
+    }
+
+    // Ensure every day with local events reflects at least the worst severity of its events.
+    for (let i = 0; i < slots.length; i++) {
+      const slot = slots[i];
+      if (!slot.events.length) continue;
+      let worst = slot.status || "no_data";
+      for (let j = 0; j < slot.events.length; j++) {
+        const ev = slot.events[j];
+        const evSt = ev.kind === "maintenance"
+          ? "maintenance"
+          : (ev.impact === "major" || ev.severity === "CRITICAL" ? "outage" : "degraded");
+        if ((DAY_RANK[evSt] || 0) > (DAY_RANK[worst] || -1)) {
+          worst = evSt;
+        }
+      }
+      slot.status = worst;
+      if (worst === "maintenance" && typeof slot.uptime_pct !== "number") {
+        slot.uptime_pct = 100;
+      }
+    }
+
+    let monitoringStart = null;
+    for (let i = 0; i < slots.length; i++) {
+      if (slots[i].status !== "no_data") {
+        monitoringStart = slots[i].date;
+        break;
+      }
+    }
+
+    const days = slots.map(function (s) {
+      return {
+        date: s.date,
+        status: s.status,
+        uptime_pct: s.uptime_pct,
+        events: s.events
+      };
+    });
+    return { days: days, monitoringStart: monitoringStart };
+  }
+
+  function renderRowHtml(svc, maxDays, data) {
     const c = t();
     const st = c.status[svc.status] ? svc.status : "degraded";
     const info = serviceInfo(svc.id);
@@ -748,18 +944,31 @@
         : (typeof svc.uptime_pct === "number" ? svc.uptime_pct : null);
     const uptimeStr = uptimeVal !== null ? uptimeVal.toFixed(2) + "%" : "n/a";
 
-    const allDays = normalizeDays(svc);
+    const localModel = buildLocalDays(svc, data);
+    const allDays = localModel.days;
+    const monitoringStart = localModel.monitoringStart;
     const shown = allDays.slice(-maxDays);
     const pad = Math.max(0, maxDays - shown.length);
 
     let barsHtml = "";
     for (let i = 0; i < pad; i++) {
-      barsHtml += '<span class="st-bar no_data" aria-label="' + escapeHtml(c.noData) + '"></span>';
+      const padPayload = escapeHtml(JSON.stringify({
+        service: svc.id,
+        day: { date: "", status: "no_data", uptime_pct: null, events: [] },
+        monitoringStart: monitoringStart
+      }));
+      barsHtml +=
+        '<button type="button" class="st-bar no_data" data-bar="' + padPayload + '" ' +
+        'aria-label="' + escapeHtml(c.status.no_data) + '"></button>';
     }
     for (let j = 0; j < shown.length; j++) {
       const day = shown[j];
       const dSt = c.status[day.status] ? day.status : "no_data";
-      const payload = escapeHtml(JSON.stringify({ service: svc.id, day: day }));
+      const payload = escapeHtml(JSON.stringify({
+        service: svc.id,
+        day: day,
+        monitoringStart: monitoringStart
+      }));
       barsHtml +=
         '<button type="button" class="st-bar ' + dSt + '" data-bar="' + payload + '" ' +
         'aria-label="' + escapeHtml((day.date ? formatDateLong(day.date) + ": " : "") + c.status[dSt]) + '"></button>';
@@ -784,7 +993,6 @@
           "</div>" +
           '<div class="st-row-meta">' +
             (latency ? '<span class="st-latency">' + escapeHtml(latency) + "</span>" : "") +
-            '<span class="st-uptime">' + escapeHtml(uptimeStr) + "</span>" +
             '<span class="st-state ' + st + '"><span class="st-dot ' + st + '" aria-hidden="true"></span>' + escapeHtml(c.status[st]) + "</span>" +
           "</div>" +
         "</div>" +
@@ -860,7 +1068,7 @@
             GROUP_CHEV_SVG +
           "</button>" +
           '<div class="st-group-rows" data-group-body="' + key + '"' + (isCollapsed ? " hidden" : "") + ">" +
-            rows.map(function (s) { return renderRowHtml(s, maxDays); }).join("") +
+            rows.map(function (s) { return renderRowHtml(s, maxDays, data); }).join("") +
           "</div>" +
         "</div>"
       );
@@ -1304,6 +1512,12 @@
       }).join("") + "</div>";
     } else if (day.status === "operational") {
       eventsHtml = '<p class="st-pop-empty">' + escapeHtml(c.noIssuesDay) + "</p>";
+    } else if (day.status === "no_data") {
+      const mStart = info.monitoringStart;
+      const noDataText = (mStart && (!day.date || day.date < mStart))
+        ? c.monitoringStarted(formatDateMedium(mStart))
+        : c.noTelemetryDay;
+      eventsHtml = '<p class="st-pop-empty">' + escapeHtml(noDataText) + "</p>";
     }
 
     const pctStr = typeof day.uptime_pct === "number" ? day.uptime_pct.toFixed(2) + "%" : "";

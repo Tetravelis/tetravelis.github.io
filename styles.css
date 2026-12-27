@@ -2488,7 +2488,7 @@ footer.coast-end::before {
 .st-dot.outage { background: #ff6b72; }
 .st-dot.maintenance { background: #46bdff; }
 .st-dot.scheduled { background: #b998ff; }
-.st-dot.no_data { background: rgba(194, 215, 222, 0.2); }
+.st-dot.no_data { background: #436270; }
 
 .st-bars {
   display: grid;
@@ -2508,8 +2508,13 @@ footer.coast-end::before {
 }
 
 .st-bar.no_data {
-  cursor: default;
+  cursor: pointer;
   background: rgba(194, 215, 222, 0.08);
+}
+
+.st-bar.no_data[data-bar]:hover,
+.st-bar.no_data[data-bar]:focus-visible {
+  background: rgba(194, 215, 222, 0.22);
 }
 
 .st-bar.operational { background: #37d996; }
