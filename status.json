@@ -1,0 +1,3575 @@
+{
+  "schema_version": 2,
+  "brand": "Tetravelis",
+  "generated_at": "2027-01-02T18:17:22.784828+00:00",
+  "overall": "operational",
+  "services": [
+    {
+      "id": "monitor",
+      "name": "Sivrek · Monitor",
+      "description": "Analytics, moderation, role hygiene, and channel tools",
+      "group": "bots",
+      "status": "operational",
+      "latency_ms": 17,
+      "uptime_pct": 100.0,
+      "uptime_90d_pct": 100.0,
+      "last_heartbeat_at": "2027-01-02T18:17:21.056149+00:00",
+      "active_maintenance": null,
+      "scheduled_maintenance": null,
+      "bars": [
+        {
+          "ts": 1797995840,
+          "status": "operational"
+        },
+        {
+          "ts": 1798027548,
+          "status": "operational"
+        },
+        {
+          "ts": 1798059262,
+          "status": "operational"
+        },
+        {
+          "ts": 1798090970,
+          "status": "operational"
+        },
+        {
+          "ts": 1798122693,
+          "status": "operational"
+        },
+        {
+          "ts": 1798154400,
+          "status": "operational"
+        },
+        {
+          "ts": 1798185814,
+          "status": "operational"
+        },
+        {
+          "ts": 1798217519,
+          "status": "operational"
+        },
+        {
+          "ts": 1798248446,
+          "status": "operational"
+        },
+        {
+          "ts": 1798280154,
+          "status": "operational"
+        },
+        {
+          "ts": 1798311689,
+          "status": "operational"
+        },
+        {
+          "ts": 1798343414,
+          "status": "operational"
+        },
+        {
+          "ts": 1798374840,
+          "status": "operational"
+        },
+        {
+          "ts": 1798406627,
+          "status": "operational"
+        },
+        {
+          "ts": 1798438360,
+          "status": "operational"
+        },
+        {
+          "ts": 1798470100,
+          "status": "operational"
+        },
+        {
+          "ts": 1798501844,
+          "status": "operational"
+        },
+        {
+          "ts": 1798533585,
+          "status": "operational"
+        },
+        {
+          "ts": 1798565030,
+          "status": "operational"
+        },
+        {
+          "ts": 1798596775,
+          "status": "operational"
+        },
+        {
+          "ts": 1798628526,
+          "status": "operational"
+        },
+        {
+          "ts": 1798660275,
+          "status": "operational"
+        },
+        {
+          "ts": 1798692023,
+          "status": "operational"
+        },
+        {
+          "ts": 1798723768,
+          "status": "operational"
+        },
+        {
+          "ts": 1798755215,
+          "status": "operational"
+        },
+        {
+          "ts": 1798786961,
+          "status": "operational"
+        },
+        {
+          "ts": 1798818710,
+          "status": "operational"
+        },
+        {
+          "ts": 1798850493,
+          "status": "operational"
+        },
+        {
+          "ts": 1798882245,
+          "status": "operational"
+        },
+        {
+          "ts": 1798913541,
+          "status": "operational"
+        }
+      ],
+      "days": [
+        {
+          "date": "2026-10-05",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-06",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-07",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-08",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-09",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-10",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-11",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-12",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-13",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-14",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-15",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-16",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-17",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-18",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-19",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-20",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-21",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-22",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-23",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-24",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-25",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-26",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-27",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-28",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-29",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-30",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-31",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-01",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-02",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-03",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-04",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-05",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-06",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-07",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-08",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-09",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-10",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-11",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-12",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-13",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-14",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-15",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-16",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-17",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-18",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-19",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-20",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-21",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-22",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-23",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-24",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-25",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-26",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-27",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-28",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-29",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-30",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-01",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-02",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-03",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-04",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-05",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-06",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-07",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-08",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-09",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-10",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-11",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-12",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-13",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-14",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-15",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-16",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-17",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-18",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-19",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-20",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-21",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-22",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-23",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-24",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-25",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-26",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-27",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-28",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-29",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-30",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-31",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2027-01-01",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2027-01-02",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "partners",
+      "name": "Lynvok · Partners",
+      "description": "Partnership tracking, scoring, and tier cards",
+      "group": "bots",
+      "status": "operational",
+      "latency_ms": 19,
+      "uptime_pct": 99.97,
+      "uptime_90d_pct": 99.97,
+      "last_heartbeat_at": "2027-01-02T18:17:21.257622+00:00",
+      "active_maintenance": null,
+      "scheduled_maintenance": null,
+      "bars": [
+        {
+          "ts": 1797995840,
+          "status": "operational"
+        },
+        {
+          "ts": 1798027548,
+          "status": "operational"
+        },
+        {
+          "ts": 1798059262,
+          "status": "operational"
+        },
+        {
+          "ts": 1798090970,
+          "status": "operational"
+        },
+        {
+          "ts": 1798122693,
+          "status": "operational"
+        },
+        {
+          "ts": 1798154400,
+          "status": "operational"
+        },
+        {
+          "ts": 1798185814,
+          "status": "operational"
+        },
+        {
+          "ts": 1798217519,
+          "status": "operational"
+        },
+        {
+          "ts": 1798248446,
+          "status": "degraded"
+        },
+        {
+          "ts": 1798280154,
+          "status": "operational"
+        },
+        {
+          "ts": 1798311689,
+          "status": "operational"
+        },
+        {
+          "ts": 1798343414,
+          "status": "operational"
+        },
+        {
+          "ts": 1798374840,
+          "status": "operational"
+        },
+        {
+          "ts": 1798406627,
+          "status": "operational"
+        },
+        {
+          "ts": 1798438360,
+          "status": "operational"
+        },
+        {
+          "ts": 1798470100,
+          "status": "operational"
+        },
+        {
+          "ts": 1798501844,
+          "status": "operational"
+        },
+        {
+          "ts": 1798533585,
+          "status": "operational"
+        },
+        {
+          "ts": 1798565030,
+          "status": "operational"
+        },
+        {
+          "ts": 1798596775,
+          "status": "operational"
+        },
+        {
+          "ts": 1798628526,
+          "status": "operational"
+        },
+        {
+          "ts": 1798660275,
+          "status": "operational"
+        },
+        {
+          "ts": 1798692023,
+          "status": "operational"
+        },
+        {
+          "ts": 1798723768,
+          "status": "operational"
+        },
+        {
+          "ts": 1798755215,
+          "status": "operational"
+        },
+        {
+          "ts": 1798786961,
+          "status": "operational"
+        },
+        {
+          "ts": 1798818710,
+          "status": "operational"
+        },
+        {
+          "ts": 1798850493,
+          "status": "operational"
+        },
+        {
+          "ts": 1798882245,
+          "status": "operational"
+        },
+        {
+          "ts": 1798913541,
+          "status": "maintenance"
+        }
+      ],
+      "days": [
+        {
+          "date": "2026-10-05",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-06",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-07",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-08",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-09",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-10",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-11",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-12",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-13",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-14",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-15",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-16",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-17",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-18",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-19",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-20",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-21",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-22",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-23",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-24",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-25",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-26",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-27",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-28",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-29",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-30",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-31",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-01",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-02",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-03",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-04",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-05",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-06",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-07",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-08",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-09",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-10",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-11",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-12",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-13",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-14",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-15",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-16",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-17",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-18",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-19",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-20",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-21",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-22",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-23",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-24",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-25",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-26",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-27",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-28",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-29",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-30",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-01",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-02",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-03",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-04",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-05",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-06",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-07",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-08",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-09",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-10",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-11",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-12",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-13",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-14",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-15",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-16",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-17",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-18",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-19",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-20",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-21",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-22",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-23",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-24",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-25",
+          "status": "degraded",
+          "uptime_pct": 99.65,
+          "events": [
+            {
+              "id": "MAINT-2",
+              "kind": "maintenance",
+              "mode": "planned",
+              "impact": "maintenance",
+              "code": "MAINT-2",
+              "title": "Scheduled maintenance",
+              "title_key": "maint_planned",
+              "reason": "Service update and restart",
+              "status": "completed",
+              "started_at": "2026-12-25T23:05:30.688381+00:00",
+              "ended_at": "2026-12-25T23:06:31.762683+00:00",
+              "duration_min": 1
+            },
+            {
+              "id": "MAINT-1",
+              "kind": "maintenance",
+              "mode": "planned",
+              "impact": "maintenance",
+              "code": "MAINT-1",
+              "title": "Scheduled maintenance",
+              "title_key": "maint_planned",
+              "reason": "Service update and restart",
+              "status": "completed",
+              "started_at": "2026-12-25T22:57:26.038612+00:00",
+              "ended_at": "2026-12-25T22:58:27.094631+00:00",
+              "duration_min": 1
+            },
+            {
+              "id": "INC-0002",
+              "kind": "incident",
+              "mode": null,
+              "impact": "minor",
+              "code": "INC-0002",
+              "title": "Service response delayed",
+              "title_key": "heartbeat_stale",
+              "reason": "",
+              "status": "resolved",
+              "started_at": "2026-12-25T22:13:59.993810+00:00",
+              "ended_at": "2026-12-25T22:22:41.068835+00:00",
+              "duration_min": 9
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-27",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-28",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-29",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-30",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-31",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2027-01-01",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2027-01-02",
+          "status": "maintenance",
+          "uptime_pct": 100.0,
+          "events": [
+            {
+              "id": "MAINT-3",
+              "kind": "maintenance",
+              "mode": "planned",
+              "impact": "maintenance",
+              "code": "MAINT-3",
+              "title": "Scheduled maintenance",
+              "title_key": "maint_planned",
+              "reason": "Lynvok partnership_v2 economy rework, testing, and preparation",
+              "status": "completed",
+              "started_at": "2027-01-02T16:23:37+00:00",
+              "ended_at": "2027-01-02T18:02:02.106637+00:00",
+              "duration_min": 98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy",
+      "name": "Avruni · Economy",
+      "description": "Server currency, progression, shop, and profiles",
+      "group": "bots",
+      "status": "operational",
+      "latency_ms": 17,
+      "uptime_pct": 100.0,
+      "uptime_90d_pct": 100.0,
+      "last_heartbeat_at": "2027-01-02T18:16:53.623886+00:00",
+      "active_maintenance": null,
+      "scheduled_maintenance": null,
+      "bars": [
+        {
+          "ts": 1797995840,
+          "status": "operational"
+        },
+        {
+          "ts": 1798027548,
+          "status": "operational"
+        },
+        {
+          "ts": 1798059262,
+          "status": "operational"
+        },
+        {
+          "ts": 1798090970,
+          "status": "operational"
+        },
+        {
+          "ts": 1798122693,
+          "status": "operational"
+        },
+        {
+          "ts": 1798154400,
+          "status": "operational"
+        },
+        {
+          "ts": 1798185814,
+          "status": "operational"
+        },
+        {
+          "ts": 1798217519,
+          "status": "operational"
+        },
+        {
+          "ts": 1798248446,
+          "status": "operational"
+        },
+        {
+          "ts": 1798280154,
+          "status": "operational"
+        },
+        {
+          "ts": 1798311689,
+          "status": "operational"
+        },
+        {
+          "ts": 1798343414,
+          "status": "operational"
+        },
+        {
+          "ts": 1798374840,
+          "status": "operational"
+        },
+        {
+          "ts": 1798406627,
+          "status": "operational"
+        },
+        {
+          "ts": 1798438360,
+          "status": "operational"
+        },
+        {
+          "ts": 1798470100,
+          "status": "operational"
+        },
+        {
+          "ts": 1798501844,
+          "status": "operational"
+        },
+        {
+          "ts": 1798533585,
+          "status": "operational"
+        },
+        {
+          "ts": 1798565030,
+          "status": "operational"
+        },
+        {
+          "ts": 1798596775,
+          "status": "operational"
+        },
+        {
+          "ts": 1798628526,
+          "status": "operational"
+        },
+        {
+          "ts": 1798660275,
+          "status": "operational"
+        },
+        {
+          "ts": 1798692023,
+          "status": "operational"
+        },
+        {
+          "ts": 1798723768,
+          "status": "operational"
+        },
+        {
+          "ts": 1798755215,
+          "status": "operational"
+        },
+        {
+          "ts": 1798786961,
+          "status": "operational"
+        },
+        {
+          "ts": 1798818710,
+          "status": "operational"
+        },
+        {
+          "ts": 1798850493,
+          "status": "operational"
+        },
+        {
+          "ts": 1798882245,
+          "status": "operational"
+        },
+        {
+          "ts": 1798913541,
+          "status": "operational"
+        }
+      ],
+      "days": [
+        {
+          "date": "2026-10-05",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-06",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-07",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-08",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-09",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-10",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-11",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-12",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-13",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-14",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-15",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-16",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-17",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-18",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-19",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-20",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-21",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-22",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-23",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-24",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-25",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-26",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-27",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-28",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-29",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-30",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-31",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-01",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-02",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-03",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-04",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-05",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-06",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-07",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-08",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-09",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-10",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-11",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-12",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-13",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-14",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-15",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-16",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-17",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-18",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-19",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-20",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-21",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-22",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-23",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-24",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-25",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-26",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-27",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-28",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-29",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-30",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-01",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-02",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-03",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-04",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-05",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-06",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-07",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-08",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-09",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-10",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-11",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-12",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-13",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-14",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-15",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-16",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-17",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-18",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-19",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-20",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-21",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-22",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-23",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-24",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-25",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-26",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-27",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-28",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-29",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-30",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-31",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2027-01-01",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2027-01-02",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "name": "Iskivu · Events",
+      "description": "Event scheduling, RSVP, and seasonal workflows",
+      "group": "bots",
+      "status": "operational",
+      "latency_ms": 17,
+      "uptime_pct": 100.0,
+      "uptime_90d_pct": 100.0,
+      "last_heartbeat_at": "2027-01-02T18:17:14.951905+00:00",
+      "active_maintenance": null,
+      "scheduled_maintenance": null,
+      "bars": [
+        {
+          "ts": 1797995840,
+          "status": "operational"
+        },
+        {
+          "ts": 1798027548,
+          "status": "operational"
+        },
+        {
+          "ts": 1798059262,
+          "status": "operational"
+        },
+        {
+          "ts": 1798090970,
+          "status": "operational"
+        },
+        {
+          "ts": 1798122693,
+          "status": "operational"
+        },
+        {
+          "ts": 1798154400,
+          "status": "operational"
+        },
+        {
+          "ts": 1798185814,
+          "status": "operational"
+        },
+        {
+          "ts": 1798217519,
+          "status": "operational"
+        },
+        {
+          "ts": 1798248446,
+          "status": "operational"
+        },
+        {
+          "ts": 1798280154,
+          "status": "operational"
+        },
+        {
+          "ts": 1798311689,
+          "status": "operational"
+        },
+        {
+          "ts": 1798343414,
+          "status": "operational"
+        },
+        {
+          "ts": 1798374840,
+          "status": "operational"
+        },
+        {
+          "ts": 1798406627,
+          "status": "operational"
+        },
+        {
+          "ts": 1798438360,
+          "status": "operational"
+        },
+        {
+          "ts": 1798470100,
+          "status": "operational"
+        },
+        {
+          "ts": 1798501844,
+          "status": "operational"
+        },
+        {
+          "ts": 1798533585,
+          "status": "operational"
+        },
+        {
+          "ts": 1798565030,
+          "status": "operational"
+        },
+        {
+          "ts": 1798596775,
+          "status": "operational"
+        },
+        {
+          "ts": 1798628526,
+          "status": "operational"
+        },
+        {
+          "ts": 1798660275,
+          "status": "operational"
+        },
+        {
+          "ts": 1798692023,
+          "status": "operational"
+        },
+        {
+          "ts": 1798723768,
+          "status": "operational"
+        },
+        {
+          "ts": 1798755215,
+          "status": "operational"
+        },
+        {
+          "ts": 1798786961,
+          "status": "operational"
+        },
+        {
+          "ts": 1798818710,
+          "status": "operational"
+        },
+        {
+          "ts": 1798850493,
+          "status": "operational"
+        },
+        {
+          "ts": 1798882245,
+          "status": "operational"
+        },
+        {
+          "ts": 1798913541,
+          "status": "operational"
+        }
+      ],
+      "days": [
+        {
+          "date": "2026-10-05",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-06",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-07",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-08",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-09",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-10",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-11",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-12",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-13",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-14",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-15",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-16",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-17",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-18",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-19",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-20",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-21",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-22",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-23",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-24",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-25",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-26",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-27",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-28",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-29",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-30",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-31",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-01",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-02",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-03",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-04",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-05",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-06",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-07",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-08",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-09",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-10",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-11",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-12",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-13",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-14",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-15",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-16",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-17",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-18",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-19",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-20",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-21",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-22",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-23",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-24",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-25",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-26",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-27",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-28",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-29",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-30",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-01",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-02",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-03",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-04",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-05",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-06",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-07",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-08",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-09",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-10",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-11",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-12",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-13",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-14",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-15",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-16",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-17",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-18",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-19",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-20",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-21",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-22",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-23",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-24",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-25",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-26",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-27",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-28",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-29",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-30",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-31",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2027-01-01",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2027-01-02",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "name": "Web Dashboard & API",
+      "description": "Browser control panel, Discord OAuth, and partner invite links",
+      "group": "platform",
+      "status": "operational",
+      "latency_ms": 1,
+      "uptime_pct": 100.0,
+      "uptime_90d_pct": 100.0,
+      "last_heartbeat_at": "2027-01-02T18:17:22.784828+00:00",
+      "active_maintenance": null,
+      "scheduled_maintenance": null,
+      "bars": [
+        {
+          "ts": 1797995840,
+          "status": "operational"
+        },
+        {
+          "ts": 1798027548,
+          "status": "operational"
+        },
+        {
+          "ts": 1798059262,
+          "status": "operational"
+        },
+        {
+          "ts": 1798090970,
+          "status": "operational"
+        },
+        {
+          "ts": 1798122693,
+          "status": "operational"
+        },
+        {
+          "ts": 1798154400,
+          "status": "operational"
+        },
+        {
+          "ts": 1798185814,
+          "status": "operational"
+        },
+        {
+          "ts": 1798217519,
+          "status": "operational"
+        },
+        {
+          "ts": 1798248446,
+          "status": "operational"
+        },
+        {
+          "ts": 1798280154,
+          "status": "operational"
+        },
+        {
+          "ts": 1798311689,
+          "status": "operational"
+        },
+        {
+          "ts": 1798343414,
+          "status": "operational"
+        },
+        {
+          "ts": 1798374840,
+          "status": "operational"
+        },
+        {
+          "ts": 1798406627,
+          "status": "operational"
+        },
+        {
+          "ts": 1798438360,
+          "status": "operational"
+        },
+        {
+          "ts": 1798470100,
+          "status": "operational"
+        },
+        {
+          "ts": 1798501844,
+          "status": "operational"
+        },
+        {
+          "ts": 1798533585,
+          "status": "operational"
+        },
+        {
+          "ts": 1798565030,
+          "status": "operational"
+        },
+        {
+          "ts": 1798596775,
+          "status": "operational"
+        },
+        {
+          "ts": 1798628526,
+          "status": "operational"
+        },
+        {
+          "ts": 1798660275,
+          "status": "operational"
+        },
+        {
+          "ts": 1798692023,
+          "status": "operational"
+        },
+        {
+          "ts": 1798723768,
+          "status": "operational"
+        },
+        {
+          "ts": 1798755215,
+          "status": "operational"
+        },
+        {
+          "ts": 1798786961,
+          "status": "operational"
+        },
+        {
+          "ts": 1798818710,
+          "status": "operational"
+        },
+        {
+          "ts": 1798850493,
+          "status": "operational"
+        },
+        {
+          "ts": 1798882245,
+          "status": "operational"
+        },
+        {
+          "ts": 1798913541,
+          "status": "operational"
+        }
+      ],
+      "days": [
+        {
+          "date": "2026-10-05",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-06",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-07",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-08",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-09",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-10",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-11",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-12",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-13",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-14",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-15",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-16",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-17",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-18",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-19",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-20",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-21",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-22",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-23",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-24",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-25",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-26",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-27",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-28",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-29",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-30",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-10-31",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-01",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-02",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-03",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-04",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-05",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-06",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-07",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-08",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-09",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-10",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-11",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-12",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-13",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-14",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-15",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-16",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-17",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-18",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-19",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-20",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-21",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-22",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-23",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-24",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-25",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-26",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-27",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-28",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-29",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-11-30",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-01",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-02",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-03",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-04",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-05",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-06",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-07",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-08",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-09",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-10",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-11",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-12",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-13",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-14",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-15",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-16",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-17",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-18",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-19",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-20",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-21",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-22",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-23",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-24",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-25",
+          "status": "no_data",
+          "uptime_pct": null,
+          "events": []
+        },
+        {
+          "date": "2026-12-26",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-27",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-28",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-29",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-30",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2026-12-31",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2027-01-01",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        },
+        {
+          "date": "2027-01-02",
+          "status": "operational",
+          "uptime_pct": 100.0,
+          "events": []
+        }
+      ]
+    }
+  ],
+  "active_incidents": [],
+  "recent_incidents": [
+    {
+      "id": "INC-0002",
+      "code": "INC-0002",
+      "service": "partners",
+      "affected_components": [
+        "partners"
+      ],
+      "severity": "CRITICAL",
+      "impact": "minor",
+      "status": "resolved",
+      "started_at": "2026-12-25T22:13:59.993810+00:00",
+      "resolved_at": "2026-12-25T22:22:41.068835+00:00",
+      "duration_min": 9,
+      "title": "Service response delayed",
+      "title_key": "heartbeat_stale",
+      "updates": [
+        {
+          "stage": "resolved",
+          "message": "Service is operating normally again.",
+          "message_key": "resolved_default",
+          "created_at": "2026-12-25T22:22:41.068835+00:00"
+        },
+        {
+          "stage": "investigating",
+          "message": "Service response delayed",
+          "message_key": "investigating_heartbeat_stale",
+          "created_at": "2026-12-25T22:13:59.993810+00:00"
+        }
+      ]
+    }
+  ],
+  "active_maintenance": [],
+  "scheduled_maintenance": [],
+  "maintenance_history": [
+    {
+      "id": 3,
+      "code": "MAINT-3",
+      "service": "partners",
+      "affected_components": [
+        "partners"
+      ],
+      "mode": "planned",
+      "status": "completed",
+      "started_at": "2027-01-02T16:23:37+00:00",
+      "ends_at": "2027-01-02T22:23:37+00:00",
+      "completed_at": "2027-01-02T18:02:02.106637+00:00",
+      "duration_min": 98,
+      "reason": "Lynvok partnership_v2 economy rework, testing, and preparation",
+      "updates": [
+        {
+          "stage": "completed",
+          "message": "Maintenance completed and service is operating normally.",
+          "message_key": "maint_completed",
+          "created_at": "2027-01-02T18:02:02.106637+00:00"
+        },
+        {
+          "stage": "in_progress",
+          "message": "Lynvok partnership_v2 economy rework, testing, and preparation",
+          "message_key": null,
+          "created_at": "2027-01-02T16:23:37+00:00"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "code": "MAINT-2",
+      "service": "partners",
+      "affected_components": [
+        "partners"
+      ],
+      "mode": "planned",
+      "status": "completed",
+      "started_at": "2026-12-25T23:05:30.688381+00:00",
+      "ends_at": "2026-12-25T23:06:31.762683+00:00",
+      "completed_at": "2026-12-25T23:06:31.762683+00:00",
+      "duration_min": 1,
+      "reason": "Service update and restart",
+      "updates": [
+        {
+          "stage": "completed",
+          "message": "Maintenance completed and service is operating normally.",
+          "message_key": "maint_completed",
+          "created_at": "2026-12-25T23:06:31.762683+00:00"
+        },
+        {
+          "stage": "in_progress",
+          "message": "Service update and restart",
+          "message_key": null,
+          "created_at": "2026-12-25T23:05:30.688381+00:00"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "code": "MAINT-1",
+      "service": "partners",
+      "affected_components": [
+        "partners"
+      ],
+      "mode": "planned",
+      "status": "completed",
+      "started_at": "2026-12-25T22:57:26.038612+00:00",
+      "ends_at": "2026-12-25T22:58:27.094631+00:00",
+      "completed_at": "2026-12-25T22:58:27.094631+00:00",
+      "duration_min": 1,
+      "reason": "Service update and restart",
+      "updates": [
+        {
+          "stage": "completed",
+          "message": "Maintenance completed and service is operating normally.",
+          "message_key": "maint_completed",
+          "created_at": "2026-12-25T22:58:27.094631+00:00"
+        },
+        {
+          "stage": "in_progress",
+          "message": "Service update and restart",
+          "message_key": null,
+          "created_at": "2026-12-25T22:57:26.038612+00:00"
+        }
+      ]
+    }
+  ]
+}
